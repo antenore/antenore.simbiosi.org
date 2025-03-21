@@ -1,5 +1,5 @@
 ---
-title: "Taming the AWS Access Key Beast: Implementing Secure CLI Access Patterns"
+title: "AWS Access Keys and Implementing Secure CLI Access Patterns"
 layout: post
 permalink: /blog/2025/03/taming-aws-access-key-beast-secure-cli-patterns/
 tags:

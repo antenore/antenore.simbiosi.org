@@ -1,5 +1,5 @@
 ---
-title: "Taming AWS Marketplace: Governance in Complex Multi-Account Environments"
+title: "AWS Marketplace in Multi-Account Environments"
 layout: post
 permalink: /blog/2025/03/aws-marketplace-governance/
 tags:
