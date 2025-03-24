@@ -24,6 +24,15 @@
     font-weight: 700;
     text-decoration: underline;
     text-decoration-thickness: 2px;
+    background-color: #ffffff; /* Ensuring white background for black text */
+}
+
+/* Fix for a.link.active in light mode */
+:not(.dark-theme) a.link.active {
+    color: #000000; /* Black text */
+    background-color: #ffffff; /* White background */
+    font-weight: 700;
+    border: 2px solid #0066cc; /* Border to make it stand out */
 }
 
 /* Footer links */
@@ -91,19 +100,45 @@ a:focus {
 
 /* Dark mode overrides */
 .dark-theme a {
-    color: #82B7F0; /* Light blue with 7:1 contrast ratio against dark background */
+    color: #ffffff; /* Pure white text for maximum contrast */
     text-decoration: underline;
+    text-decoration-thickness: 2px; /* Thicker underline for better visibility */
+    text-underline-offset: 2px; /* Space between text and underline */
 }
 
 .dark-theme a:hover,
 .dark-theme a:focus {
-    color: #a3cbf6;
+    color: #ffffff; /* White on hover/focus for maximum contrast */
+    background-color: #0066cc; /* Solid blue background on hover for distinction */
     text-decoration: underline;
+    border-radius: 2px; /* Rounded corners */
 }
 
+/* Fix for plain a tags and body text in footers and content areas */
+.dark-theme footer a,
+.dark-theme .content a,
+.dark-theme .footer a,
+.dark-theme p a, 
+.dark-theme li a,
+.dark-theme td a,
+.dark-theme h1 a, .dark-theme h2 a, .dark-theme h3 a, .dark-theme h4 a {
+    color: #ffffff; /* White text for maximum contrast */
+    font-weight: bold; /* Bold text for better visibility */
+}
+
+/* Body text needs more contrast in dark mode */
+.dark-theme body,
+.dark-theme p,
+.dark-theme li,
+.dark-theme div:not(.nav-home):not(.social-links) > span,
+.dark-theme td {
+    color: #ffffff; /* White text for better contrast against dark background */
+}
+
+/* Restore navigation styles with improved contrast */
 .dark-theme .nav a,
 .dark-theme .nav-home .link {
-    color: #82B7F0;
+    color: #ffffff; /* White text for maximum contrast */
     text-decoration: underline;
 }
 
@@ -111,31 +146,30 @@ a:focus {
 .dark-theme .nav a:focus,
 .dark-theme .nav-home .link:hover,
 .dark-theme .nav-home .link:focus {
-    color: #a3cbf6;
+    color: #ffffff; /* White for maximum contrast */
+    background-color: #0066cc; /* Blue background for hover state */
 }
 
 .dark-theme .nav a[aria-current="page"],
-.dark-theme .nav-home .link.active {
-    color: #ffffff;
+.dark-theme .nav-home .link.active,
+.dark-theme a.link.active {
+    color: #ffffff; /* White for maximum contrast */
+    background-color: #0066cc; /* Blue background for active state */
     font-weight: 700;
     text-decoration-thickness: 2px;
 }
 
 .dark-theme .social-links .link {
-    background-color: #222222;
-    color: #ffffff;
+    background-color: #333333; /* Darker background for better contrast */
+    color: #ffffff; /* White text */
     box-shadow: var(--elevation-1);
 }
 
 .dark-theme .social-links .link:hover,
 .dark-theme .social-links .link:focus {
-    background-color: #333333;
-    color: #82B7F0;
+    background-color: #0066cc; /* Blue background on hover for consistency */
+    color: #ffffff; /* White text for maximum contrast */
     box-shadow: var(--elevation-2);
-}
-
-/* Focus styles for keyboard navigation */
-*:focus-visible {
     outline: 2px solid var(--accent);
     outline-offset: 2px;
 }
@@ -155,4 +189,10 @@ a:focus {
 .skip-link:focus {
     top: 0;
     outline: none;
+}
+
+/* Focus styles for keyboard navigation */
+*:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
 }
