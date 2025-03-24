@@ -145,8 +145,7 @@ exclude:
     ".git",
     ".gitignore",
     "*.lock",
-    "*.log",
-    "*.md"
+    "*.log"
   ]
 
 sass:
