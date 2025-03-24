@@ -140,7 +140,15 @@ exclude:
     "Gemfile.lock",
     "FAQ.md",
     "vendor",
+    "ToDo.md",
+    ".htaccess",
+    ".git",
+    ".gitignore",
+    "*.lock",
+    "*.log",
+    "*.md"
   ]
+
 sass:
   sass_dir: assets/css
   style: compressed # You can use expanded for debugging
