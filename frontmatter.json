@@ -60,6 +60,11 @@
           "title": "externalLink",
           "name": "externalLink",
           "type": "string"
+        },
+        {
+          "title": "permalink",
+          "name": "permalink",
+          "type": "string"
         }
       ]
     }

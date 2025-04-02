@@ -3,8 +3,6 @@ title: About
 layout: page
 permalink: /about/
 ---
-![Profile Image]({{ site.url }}/{{ site.picture }})
-
 ## Who I Am
 
 Hey there! I'm Antenore Gatta - an Italian-Swiss cloud governance specialist, AWS enthusiast, FLOSS contributor, and proud father of five.
