@@ -1,6 +1,5 @@
 <!-- Support section for blog posts -->
 <div class="support-section">
-    <hr class="support-divider">
     <div class="support-content">
         <h4>Did you find this article helpful?</h4>
         <p>If you enjoyed this content and would like to support my work, you can:</p>
@@ -15,16 +14,11 @@
     /* Support section styling */
     .support-section {
         margin: 3rem 0 2rem 0;
-        padding: 1rem;
+        padding: 1.5rem;
         border-radius: 8px;
-        background-color: var(--background-alt);
-    }
-    
-    .support-divider {
-        margin: 0 0 1rem 0;
-        border: 0;
-        height: 1px;
-        background-color: var(--border);
+        background-color: var(--accent);
+        box-shadow: var(--elevation-2);
+        border: 1px solid var(--border);
     }
     
     .support-content {
@@ -32,13 +26,15 @@
     }
     
     .support-content h4 {
-        margin-bottom: 0.5rem;
-        color: var(--primary);
+        margin-bottom: 0.75rem;
+        color: white !important;
+        font-size: 1.3rem;
     }
     
     .support-content p {
-        margin-bottom: 1rem;
-        font-size: 0.95rem;
+        margin-bottom: 1.25rem;
+        font-size: 1rem;
+        color: white !important;
     }
     
     .support-buttons {
@@ -50,32 +46,38 @@
     
     .support-button {
         display: inline-block;
-        padding: 0.5rem 1rem;
+        padding: 0.6rem 1.2rem;
         border-radius: 4px;
         font-weight: bold;
-        text-decoration: none;
+        text-decoration: none !important;
         transition: all 0.3s ease;
+        border: 2px solid transparent;
+        background-color: white;
+        color: var(--accent) !important;
     }
     
     .support-button:hover,
     .support-button:focus {
         transform: translateY(-2px);
         box-shadow: var(--elevation-2);
+        text-decoration: none !important;
+        background-color: #f0f0f0;
     }
     
     .more-options-button {
-        background-color: var(--accent);
-        color: white;
+        background-color: white;
+        color: var(--accent) !important;
     }
     
     .more-options-button:hover,
     .more-options-button:focus {
-        background-color: var(--accent-hover);
+        background-color: #f0f0f0;
+        border-color: white;
     }
     
     .coffee-button {
         background-color: #FFDD00;
-        color: #000000;
+        color: #000000 !important;
     }
     
     .coffee-button:hover,
