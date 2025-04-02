@@ -1,0 +1,76 @@
+---
+layout: default
+title: Exercise Database
+permalink: /exercises-db/
+description: Interactive database of exercises with filtering and strength standards
+---
+
+<div class="content exercises-db">
+  <h1 class="title">{{ page.title }}</h1>
+
+  <div class="container">
+    <section class="search-panel">
+      <div class="search-bar">
+        <input type="text" id="search-input" placeholder="Search exercises...">
+      </div>
+      <div class="filters">
+        <div class="filter-group">
+          <div class="filter-title">Category</div>
+          <ul id="category-filters" class="checkbox-list">
+            <!-- Will be populated by JavaScript -->
+          </ul>
+        </div>
+        <div class="filter-group">
+          <div class="filter-title">Muscle Group</div>
+          <ul id="muscle-filters" class="checkbox-list">
+            <!-- Will be populated by JavaScript -->
+          </ul>
+        </div>
+        <div class="filter-group">
+          <div class="filter-title">Equipment</div>
+          <ul id="equipment-filters" class="checkbox-list">
+            <!-- Will be populated by JavaScript -->
+          </ul>
+        </div>
+        <div class="filter-group">
+          <div class="filter-title">Difficulty</div>
+          <ul id="difficulty-filters" class="checkbox-list">
+            <!-- Will be populated by JavaScript -->
+          </ul>
+        </div>
+      </div>
+      <div class="filter-buttons">
+        <button id="apply-filters" class="button primary-button">Apply Filters</button>
+        <button id="clear-filters" class="button secondary-button">Clear Filters</button>
+      </div>
+    </section>
+
+    <section class="results-section">
+      <div id="results-count" class="results-count">Loading exercises...</div>
+      <div id="loading-status" class="loading-status">Initializing...</div>
+      <div id="loading" class="loader"></div>
+      <div id="exercise-grid" class="exercise-grid">
+        <!-- Will be populated by JavaScript -->
+      </div>
+    </section>
+  </div>
+  
+  <!-- Support section -->
+  {% include support-section.html %}
+
+  <!-- Exercise Detail Modal -->
+  <div id="exercise-modal" class="modal">
+    <div class="modal-content">
+      <span class="close-modal" id="close-modal">&times;</span>
+      <div id="modal-content-container">
+        <!-- Will be populated by JavaScript -->
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Custom styles for the exercise database -->
+<link rel="stylesheet" href="/assets/css/exercises-db.css">
+
+<!-- JavaScript for the exercise database -->
+<script src="/assets/js/exercises-db.js" defer></script>

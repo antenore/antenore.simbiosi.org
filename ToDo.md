@@ -83,6 +83,8 @@
 - [x] Simplify Gemfile by removing unused gems (jekyll-gist, jekyll-spaceship)
 - [x] Add Ruby 3.4+ compatibility gems (csv, base64, bigdecimal, stringio)
 - [x] Implement directory security measures to prevent directory listing
+- [x] Integrate Exercise Database with theme styling and Jekyll structure
+- [x] Add support options with BuyMeACoffee, Liberapay and Codeium referral
 
 ## In Progress
 - [ ] Test accessibility improvements on various devices
@@ -96,35 +98,3 @@
 ### Accessibility Improvements
 - [ ] Fix heading hierarchy
 - [ ] Remove unused components from post layout
-
-## Medium-Term Goals
-
-### CSS and Design Improvements
-- [ ] Fix outdated links in footer
-- [ ] Test on various devices
-
-### Content Development
-- [ ] Create "Cloud Governance" category
-- [ ] Create "AWS" category
-- [ ] Reorganize existing tags
-- [ ] Plan and write first AWS article ("Introduction to AWS Organizations and Control Tower")
-
-## Future Considerations
-
-### Dark Mode Enhancement
-- [ ] Fix rendering inconsistencies
-
-### Multilingual Support (Optional)
-- [ ] Choose plugin compatible with GitLab
-- [ ] Configure directory structure
-- [ ] Translate UI elements (navigation, footer)
-
-### Content Strategy (If Needed)
-- [ ] Define publication frequency
-- [ ] Create editorial calendar
-- [ ] Implement privacy-respecting analytics solution
-
-## Success Metrics
-- [ ] New articles on AWS/cloud
-- [ ] Improved PageSpeed score
-- [ ] Increased visits to cloud/AWS sections

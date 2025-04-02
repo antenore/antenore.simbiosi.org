@@ -1,0 +1,471 @@
+/* Exercise Database Styles */
+
+/* Base styles that integrate with the site theme */
+.exercises-db {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1rem;
+}
+
+.exercises-db .container {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: none;
+    padding: 0;
+}
+
+/* Search Panel */
+.search-panel {
+    width: 100%;
+    padding: 1.5rem;
+    background-color: var(--background-alt);
+    border-radius: var(--border-radius);
+    box-shadow: var(--elevation-1);
+    margin-bottom: 2rem;
+}
+
+.search-bar {
+    margin-bottom: 1.5rem;
+}
+
+.search-bar input {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--border);
+    border-radius: var(--border-radius);
+    font-size: 1rem;
+    background-color: var(--background);
+    color: var(--primary);
+}
+
+.search-bar input:focus {
+    outline: 2px solid var(--accent);
+    border-color: var(--accent);
+}
+
+/* Filters - Vertical Layout */
+.filters {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.filter-group {
+    width: 100%;
+}
+
+.filter-title {
+    font-weight: bold;
+    margin-bottom: 0.5rem;
+    color: var(--primary);
+}
+
+.checkbox-list {
+    list-style: none;
+    max-height: 150px;
+    overflow-y: auto;
+    border: 1px solid var(--border);
+    border-radius: var(--border-radius);
+    padding: 0.5rem;
+    background-color: var(--background);
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.checkbox-list li {
+    margin-bottom: 0.5rem;
+    padding: 0.25rem 0;
+    width: 50%;
+}
+
+.checkbox-list label {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    padding: 0.25rem 0;
+}
+
+.checkbox-list input[type="checkbox"] {
+    margin-right: 0.75rem;
+    min-width: 16px;
+    height: 16px;
+}
+
+/* Filter Buttons */
+.filter-buttons {
+    display: flex;
+    gap: 1rem;
+}
+
+.button {
+    padding: 0.75rem 1.5rem;
+    border: none;
+    border-radius: var(--border-radius);
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.primary-button {
+    background-color: var(--accent);
+    color: white;
+}
+
+.primary-button:hover {
+    background-color: var(--accent-hover);
+    transform: translateY(-2px);
+}
+
+.secondary-button {
+    background-color: var(--background);
+    color: var(--primary);
+    border: 1px solid var(--border);
+}
+
+.secondary-button:hover {
+    background-color: var(--background-alt);
+    transform: translateY(-2px);
+}
+
+/* Results Section */
+.results-section {
+    width: 100%;
+}
+
+.results-count {
+    margin-bottom: 1rem;
+    font-weight: bold;
+    color: var(--primary);
+}
+
+.loader {
+    border: 5px solid var(--background-alt);
+    border-top: 5px solid var(--accent);
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    animation: spin 1s linear infinite;
+    margin: 2rem auto;
+    display: none;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Exercise Grid - Vertical Layout */
+.exercise-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.exercise-card {
+    background-color: var(--background);
+    border-radius: var(--border-radius);
+    box-shadow: var(--elevation-1);
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    cursor: pointer;
+    border: 1px solid var(--border);
+    width: 100%;
+}
+
+.exercise-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--elevation-2);
+    border-color: var(--accent);
+}
+
+.exercise-card-header {
+    padding: 1rem;
+    background-color: var(--accent);
+    color: white;
+}
+
+.exercise-card-header h3 {
+    margin: 0;
+    font-size: 1.2rem;
+    color: white;
+    font-weight: 600;
+}
+
+.exercise-card-body {
+    padding: 1.25rem;
+}
+
+.exercise-card-body p {
+    margin-bottom: 0.75rem;
+    font-size: 0.95rem;
+}
+
+.exercise-card-body strong {
+    font-weight: 600;
+    color: var(--primary);
+}
+
+.tags-container {
+    display: flex;
+    flex-wrap: wrap;
+    margin-top: 0.5rem;
+    margin-bottom: 0.75rem;
+    gap: 0.5rem;
+}
+
+.tag {
+    display: inline-block;
+    padding: 0.5rem 0.75rem;
+    background-color: var(--background-alt);
+    color: var(--primary);
+    border-radius: var(--border-radius);
+    font-size: 1rem;
+    font-weight: 500;
+    border: 1px solid var(--border);
+    text-align: center;
+}
+
+/* Modal */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0, 0, 0, 0.8);
+}
+
+.modal-content {
+    background-color: var(--background);
+    margin: 5% auto;
+    padding: 2rem;
+    border-radius: var(--border-radius);
+    box-shadow: var(--elevation-3);
+    max-width: 800px;
+    width: 90%;
+    position: relative;
+    max-height: 90vh;
+    overflow-y: auto;
+    border: 1px solid var(--border);
+}
+
+.close-modal {
+    position: absolute;
+    top: 1rem;
+    right: 1.5rem;
+    color: var(--primary);
+    font-size: 2rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+
+.close-modal:hover {
+    color: var(--accent);
+}
+
+.modal-header {
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--border);
+}
+
+.modal-header h2 {
+    margin: 0;
+    color: var(--primary);
+    font-size: 1.5rem;
+    font-weight: 600;
+}
+
+.modal-section {
+    margin-bottom: 2rem;
+}
+
+.modal-section h3 {
+    margin-bottom: 1rem;
+    color: var(--primary);
+    font-size: 1.25rem;
+    font-weight: 600;
+}
+
+.modal-section p {
+    margin-bottom: 1rem;
+    line-height: 1.5;
+    color: var(--primary);
+}
+
+.modal-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.modal-grid-item {
+    background-color: var(--background-alt);
+    padding: 1rem;
+    border-radius: var(--border-radius);
+    border: 1px solid var(--border);
+    font-weight: 500;
+    text-align: center;
+}
+
+/* Standards Table */
+.standards-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 1.5rem;
+    border: 1px solid var(--border);
+}
+
+.standards-table th, .standards-table td {
+    border: 1px solid var(--border);
+    padding: 0.75rem;
+    text-align: center;
+}
+
+.standards-table th {
+    background-color: var(--accent);
+    color: white;
+    font-weight: 600;
+}
+
+.standards-table tr:nth-child(even) {
+    background-color: var(--background-alt);
+}
+
+.standards-table tr:hover {
+    background-color: var(--background-alt);
+    border-color: var(--accent);
+}
+
+/* Strength Calculator */
+.calculator-form {
+    background-color: var(--background-alt);
+    padding: 1.5rem;
+    border-radius: var(--border-radius);
+    margin-bottom: 1.5rem;
+}
+
+.form-group {
+    margin-bottom: 1rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: bold;
+    color: var(--primary);
+}
+
+.form-group input, .form-group select {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid var(--border);
+    border-radius: var(--border-radius);
+    background-color: var(--background);
+    color: var(--primary);
+}
+
+.calculator-result {
+    margin-top: 1.5rem;
+    padding: 1rem;
+    background-color: var(--background);
+    border-radius: var(--border-radius);
+    border-left: 4px solid var(--accent);
+}
+
+.calculator-result h4 {
+    margin: 0 0 0.5rem 0;
+    color: var(--primary);
+}
+
+/* Loading indicators */
+.loading-status {
+    text-align: center;
+    margin: 1rem 0;
+    font-style: italic;
+    color: var(--primary);
+}
+
+.loader {
+    border: 5px solid var(--background-alt);
+    border-top: 5px solid var(--accent);
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    animation: spin 1s linear infinite;
+    margin: 2rem auto;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Loading Error Messages */
+.loading-error {
+    background-color: rgba(255, 0, 0, 0.1);
+    border: 1px solid rgba(255, 0, 0, 0.3);
+    border-radius: var(--border-radius);
+    padding: 0.75rem 1rem;
+    margin: 1rem 0;
+    color: var(--primary);
+    font-size: 0.95rem;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+    .filters {
+        flex-direction: column;
+    }
+    
+    .modal-content {
+        width: 95%;
+        padding: 1.5rem;
+    }
+    
+    .modal-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .standards-table {
+        font-size: 0.9rem;
+    }
+}
+
+/* Dark theme adjustments */
+.dark-theme .exercise-card {
+    background-color: var(--background-alt);
+}
+
+.dark-theme .checkbox-list {
+    background-color: var(--background);
+}
+
+.dark-theme .secondary-button {
+    background-color: var(--background-alt);
+    color: var(--primary);
+}
+
+.dark-theme .secondary-button:hover {
+    background-color: var(--background);
+}
+
+.dark-theme .modal-content {
+    background-color: var(--background);
+}
+
+.dark-theme .calculator-form {
+    background-color: var(--background-alt);
+}
+
+.dark-theme .calculator-result {
+    background-color: var(--background-alt);
+}
