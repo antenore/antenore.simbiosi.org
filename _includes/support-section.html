@@ -1,0 +1,92 @@
+<!-- Support section for blog posts -->
+<div class="support-section">
+    <hr class="support-divider">
+    <div class="support-content">
+        <h4>Did you find this article helpful?</h4>
+        <p>If you enjoyed this content and would like to support my work, you can:</p>
+        <div class="support-buttons">
+            <a href="{{ site.url }}/support/" class="support-button more-options-button" aria-label="More support options">Support Options</a>
+            <a href="https://buymeacoffee.com/f5a3yeqpu" class="support-button coffee-button" target="_blank" rel="noopener" aria-label="Buy me a coffee">Buy Me a Coffee</a>
+        </div>
+    </div>
+</div>
+
+<style>
+    /* Support section styling */
+    .support-section {
+        margin: 3rem 0 2rem 0;
+        padding: 1rem;
+        border-radius: 8px;
+        background-color: var(--background-alt);
+    }
+    
+    .support-divider {
+        margin: 0 0 1rem 0;
+        border: 0;
+        height: 1px;
+        background-color: var(--border);
+    }
+    
+    .support-content {
+        text-align: center;
+    }
+    
+    .support-content h4 {
+        margin-bottom: 0.5rem;
+        color: var(--primary);
+    }
+    
+    .support-content p {
+        margin-bottom: 1rem;
+        font-size: 0.95rem;
+    }
+    
+    .support-buttons {
+        display: flex;
+        justify-content: center;
+        gap: 1rem;
+        flex-wrap: wrap;
+    }
+    
+    .support-button {
+        display: inline-block;
+        padding: 0.5rem 1rem;
+        border-radius: 4px;
+        font-weight: bold;
+        text-decoration: none;
+        transition: all 0.3s ease;
+    }
+    
+    .support-button:hover,
+    .support-button:focus {
+        transform: translateY(-2px);
+        box-shadow: var(--elevation-2);
+    }
+    
+    .more-options-button {
+        background-color: var(--accent);
+        color: white;
+    }
+    
+    .more-options-button:hover,
+    .more-options-button:focus {
+        background-color: var(--accent-hover);
+    }
+    
+    .coffee-button {
+        background-color: #FFDD00;
+        color: #000000;
+    }
+    
+    .coffee-button:hover,
+    .coffee-button:focus {
+        background-color: #E5C700;
+    }
+    
+    /* Responsive adjustments */
+    @media (max-width: 480px) {
+        .support-buttons {
+            flex-direction: column;
+        }
+    }
+</style>

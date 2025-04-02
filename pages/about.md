@@ -55,3 +55,7 @@ Feel free to connect with me about AWS architecture, cloud governance, open sour
 - Linux/UNIX administration
 - CI/CD pipelines & DevOps practices
 - OpenShift & container security
+
+## Support My Work
+
+If you find my content or open-source contributions helpful, you can [support my work](/support/) through various options. Your support helps me dedicate more time to creating quality content and contributing to open-source projects.
