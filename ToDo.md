@@ -90,16 +90,37 @@
 - [x] Create vertical layout for Exercise Database for better mobile experience
 - [x] Add support buttons to project pages (Exercise Database and Diabetes Guide)
 - [x] Add Exercise Database to projects page
+- [x] Enhance Exercise Database with multiple categories per exercise
+- [x] Add isolation exercises and bodyweight exercises to the database
+- [x] Improve Exercise Database UI with better checkbox alignment and responsive design
+- [x] Implement visual distinction between primary and secondary muscles
+- [x] Fix caching mechanism in Exercise Database for better performance
+- [x] Improve modal display with better organization of exercise details
 
 ## In Progress
 - [ ] Test accessibility improvements on various devices
+- [ ] Consider adding more exercise categories (e.g., stretching, cardio)
+- [ ] Explore adding exercise images or animations
 
-## Immediate Focus
+## Future Enhancements
 
-### Performance Optimization
-- [ ] Run image optimization script on all assets
-- [ ] Implement preloading for critical images
+### Priority 1: Performance Optimization
+- [ ] Implement service worker for offline access
+- [ ] Add manifest.json for PWA capabilities
+- [ ] Optimize critical rendering path
+- [ ] Implement code splitting for JavaScript
+- [ ] Add preload hints for critical resources
 
-### Accessibility Improvements
-- [ ] Fix heading hierarchy
-- [ ] Remove unused components from post layout
+### Priority 2: Content and Features
+- [ ] Create dedicated page for certifications with logos and descriptions
+- [ ] Add project portfolio with case studies
+- [ ] Implement reading time estimate for blog posts
+- [ ] Add table of contents for longer posts
+- [ ] Create category pages with descriptions
+
+### Priority 3: User Experience
+- [ ] Implement search functionality
+- [ ] Add related posts based on tags
+- [ ] Create custom 404 page with search and popular posts
+- [ ] Add progress bar for blog posts
+- [ ] Implement syntax highlighting for code blocks
