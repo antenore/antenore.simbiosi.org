@@ -85,6 +85,11 @@
 - [x] Implement directory security measures to prevent directory listing
 - [x] Integrate Exercise Database with theme styling and Jekyll structure
 - [x] Add support options with BuyMeACoffee, Liberapay and Codeium referral
+- [x] Implement progressive loading system for Exercise Database
+- [x] Add local storage caching for faster loading of exercise data
+- [x] Create vertical layout for Exercise Database for better mobile experience
+- [x] Add support buttons to project pages (Exercise Database and Diabetes Guide)
+- [x] Add Exercise Database to projects page
 
 ## In Progress
 - [ ] Test accessibility improvements on various devices
