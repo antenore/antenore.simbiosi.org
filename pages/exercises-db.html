@@ -49,22 +49,27 @@ description: Interactive database of exercises with filtering and strength stand
       <div id="results-count" class="results-count">Loading exercises...</div>
       <div id="loading-status" class="loading-status">Initializing...</div>
       <div id="loading" class="loader"></div>
+      <div id="cache-indicator" class="cache-indicator"></div>
       <div id="exercise-grid" class="exercise-grid">
         <!-- Will be populated by JavaScript -->
       </div>
     </section>
-  </div>
-  
-  <!-- Support section -->
-  {% include support-section.html %}
 
-  <!-- Exercise Detail Modal -->
-  <div id="exercise-modal" class="modal">
-    <div class="modal-content">
-      <span class="close-modal" id="close-modal">&times;</span>
-      <div id="modal-content-container">
-        <!-- Will be populated by JavaScript -->
-      </div>
+    <section class="support-section">
+      {% include support-section.html %}
+    </section>
+  </div>
+</div>
+
+<!-- Modal for exercise details -->
+<div id="exercise-modal" class="modal">
+  <div class="modal-content">
+    <span class="close-modal" id="close-modal">&times;</span>
+    <div class="modal-header">
+      <h2 id="modal-title">Exercise Details</h2>
+    </div>
+    <div id="modal-content-container">
+      <!-- Will be populated by JavaScript -->
     </div>
   </div>
 </div>

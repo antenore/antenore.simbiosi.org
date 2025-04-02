@@ -1,112 +1,172 @@
-/* Exercise Database Styles */
+/* Exercise Database - Modern Design */
 
-/* Base styles that integrate with the site theme */
+/* Base container */
 .exercises-db {
     width: 100%;
     max-width: 1200px;
     margin: 0 auto;
-    padding: 0 1rem;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
 }
 
 .exercises-db .container {
     display: flex;
     flex-direction: column;
-    width: 100%;
-    max-width: none;
-    padding: 0;
+    gap: 2rem;
 }
 
-/* Search Panel */
+/* Search panel */
 .search-panel {
-    width: 100%;
+    background-color: var(--background);
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
     padding: 1.5rem;
-    background-color: var(--background-alt);
-    border-radius: var(--border-radius);
-    box-shadow: var(--elevation-1);
-    margin-bottom: 2rem;
+    margin-bottom: 1.5rem;
+    border: 1px solid var(--border);
 }
 
+/* Search bar */
 .search-bar {
     margin-bottom: 1.5rem;
 }
 
 .search-bar input {
     width: 100%;
-    padding: 0.75rem 1rem;
-    border: 1px solid var(--border);
-    border-radius: var(--border-radius);
+    box-sizing: border-box;
+    padding: 0.875rem 1.25rem;
+    border: 2px solid var(--border);
+    border-radius: 8px;
     font-size: 1rem;
     background-color: var(--background);
     color: var(--primary);
+    transition: border-color 0.2s ease;
 }
 
 .search-bar input:focus {
-    outline: 2px solid var(--accent);
+    outline: none;
     border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(var(--accent-rgb, 0, 120, 215), 0.2);
 }
 
-/* Filters - Vertical Layout */
+/* Filters section */
 .filters {
-    display: flex;
-    flex-direction: column;
+    display: grid;
+    grid-template-columns: repeat(1, 1fr);
     gap: 1.5rem;
-    margin-bottom: 1.5rem;
 }
 
 .filter-group {
-    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
 }
 
 .filter-title {
-    font-weight: bold;
-    margin-bottom: 0.5rem;
+    font-weight: 600;
+    font-size: 1rem;
     color: var(--primary);
+    margin-bottom: 0.5rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--border);
 }
 
+/* Custom checkbox styling */
 .checkbox-list {
     list-style: none;
-    max-height: 150px;
+    padding: 0;
+    margin: 0;
+    max-height: 180px;
     overflow-y: auto;
-    border: 1px solid var(--border);
-    border-radius: var(--border-radius);
-    padding: 0.5rem;
-    background-color: var(--background);
     display: flex;
-    flex-wrap: wrap;
+    flex-direction: column;
+    gap: 0.5rem;
+    scrollbar-width: thin;
+    scrollbar-color: var(--border) transparent;
+}
+
+.checkbox-list::-webkit-scrollbar {
+    width: 6px;
+}
+
+.checkbox-list::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.checkbox-list::-webkit-scrollbar-thumb {
+    background-color: var(--border);
+    border-radius: 3px;
 }
 
 .checkbox-list li {
-    margin-bottom: 0.5rem;
-    padding: 0.25rem 0;
-    width: 50%;
+    margin: 0;
+    padding: 0;
 }
 
 .checkbox-list label {
     display: flex;
     align-items: center;
+    padding: 0.5rem;
+    border-radius: 6px;
     cursor: pointer;
-    padding: 0.25rem 0;
+    transition: background-color 0.15s ease;
 }
 
+.checkbox-list label:hover {
+    background-color: var(--background-alt);
+}
+
+/* Custom checkbox appearance */
 .checkbox-list input[type="checkbox"] {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 18px;
+    height: 18px;
+    border: 2px solid var(--border);
+    border-radius: 4px;
     margin-right: 0.75rem;
-    min-width: 16px;
-    height: 16px;
+    position: relative;
+    background-color: var(--background);
+    cursor: pointer;
+    transition: all 0.2s ease;
 }
 
-/* Filter Buttons */
+.checkbox-list input[type="checkbox"]:checked {
+    background-color: var(--accent);
+    border-color: var(--accent);
+}
+
+.checkbox-list input[type="checkbox"]:checked::after {
+    content: '';
+    position: absolute;
+    left: 5px;
+    top: 2px;
+    width: 5px;
+    height: 10px;
+    border: solid white;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+}
+
+.checkbox-list input[type="checkbox"]:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(var(--accent-rgb, 0, 120, 215), 0.2);
+}
+
+/* Button styling */
 .filter-buttons {
     display: flex;
     gap: 1rem;
+    margin-top: 1.5rem;
 }
 
 .button {
     padding: 0.75rem 1.5rem;
     border: none;
-    border-radius: var(--border-radius);
-    font-weight: bold;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.95rem;
     cursor: pointer;
-    transition: all 0.3s ease;
+    transition: all 0.2s ease;
+    text-align: center;
 }
 
 .primary-button {
@@ -115,41 +175,53 @@
 }
 
 .primary-button:hover {
-    background-color: var(--accent-hover);
+    background-color: var(--accent-hover, #0056b3);
     transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
 }
 
 .secondary-button {
-    background-color: var(--background);
+    background-color: var(--background-alt);
     color: var(--primary);
     border: 1px solid var(--border);
 }
 
 .secondary-button:hover {
-    background-color: var(--background-alt);
+    background-color: var(--background);
     transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
 }
 
-/* Results Section */
+/* Results section */
 .results-section {
-    width: 100%;
+    margin-top: 1rem;
 }
 
 .results-count {
-    margin-bottom: 1rem;
-    font-weight: bold;
+    font-weight: 600;
+    margin: 1.5rem 0;
+    padding: 0.75rem 1rem;
+    background-color: var(--background-alt);
+    border-radius: 8px;
+    display: inline-block;
+}
+
+.loading-status {
+    text-align: center;
+    margin: 1rem 0;
+    font-style: italic;
     color: var(--primary);
 }
 
+/* Loading spinner */
 .loader {
-    border: 5px solid var(--background-alt);
-    border-top: 5px solid var(--accent);
+    border: 3px solid var(--background-alt);
+    border-top: 3px solid var(--accent);
     border-radius: 50%;
-    width: 50px;
-    height: 50px;
+    width: 40px;
+    height: 40px;
     animation: spin 1s linear infinite;
     margin: 2rem auto;
-    display: none;
 }
 
 @keyframes spin {
@@ -157,50 +229,55 @@
     100% { transform: rotate(360deg); }
 }
 
-/* Exercise Grid - Vertical Layout */
+/* Exercise grid */
 .exercise-grid {
-    display: flex;
-    flex-direction: column;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
     gap: 1.5rem;
 }
 
 .exercise-card {
     background-color: var(--background);
-    border-radius: var(--border-radius);
-    box-shadow: var(--elevation-1);
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
     overflow: hidden;
     transition: transform 0.3s ease, box-shadow 0.3s ease;
     cursor: pointer;
     border: 1px solid var(--border);
-    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
 }
 
 .exercise-card:hover {
     transform: translateY(-5px);
-    box-shadow: var(--elevation-2);
-    border-color: var(--accent);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
 }
 
 .exercise-card-header {
-    padding: 1rem;
+    padding: 1.25rem;
     background-color: var(--accent);
     color: white;
 }
 
 .exercise-card-header h3 {
     margin: 0;
-    font-size: 1.2rem;
-    color: white;
+    font-size: 1.25rem;
     font-weight: 600;
+    color: white;
 }
 
 .exercise-card-body {
-    padding: 1.25rem;
+    padding: 1.5rem;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
 }
 
 .exercise-card-body p {
-    margin-bottom: 0.75rem;
-    font-size: 0.95rem;
+    margin-bottom: 1rem;
+    font-size: 1rem;
+    line-height: 1.5;
 }
 
 .exercise-card-body strong {
@@ -208,27 +285,52 @@
     color: var(--primary);
 }
 
+/* Tags styling */
 .tags-container {
     display: flex;
     flex-wrap: wrap;
-    margin-top: 0.5rem;
-    margin-bottom: 0.75rem;
     gap: 0.5rem;
+    margin-top: 0.75rem;
+    margin-bottom: 1rem;
 }
 
 .tag {
     display: inline-block;
-    padding: 0.5rem 0.75rem;
+    padding: 0.4rem 0.8rem;
     background-color: var(--background-alt);
     color: var(--primary);
-    border-radius: var(--border-radius);
-    font-size: 1rem;
+    border-radius: 6px;
+    font-size: 0.85rem;
     font-weight: 500;
     border: 1px solid var(--border);
-    text-align: center;
+    transition: all 0.2s ease;
 }
 
-/* Modal */
+.tag:hover {
+    background-color: var(--accent);
+    color: white;
+    border-color: var(--accent);
+}
+
+.tag.primary {
+    background-color: rgba(var(--accent-rgb, 0, 120, 215), 0.2);
+    border-color: var(--accent);
+    font-weight: 600;
+}
+
+.tag.secondary {
+    background-color: var(--background-alt);
+    border-color: var(--border);
+    opacity: 0.85;
+}
+
+.tag.primary:hover, .tag.secondary:hover {
+    background-color: var(--accent);
+    color: white;
+    opacity: 1;
+}
+
+/* Modal styling */
 .modal {
     display: none;
     position: fixed;
@@ -238,32 +340,49 @@
     width: 100%;
     height: 100%;
     overflow: auto;
-    background-color: rgba(0, 0, 0, 0.8);
+    background-color: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(4px);
 }
 
 .modal-content {
     background-color: var(--background);
     margin: 5% auto;
     padding: 2rem;
-    border-radius: var(--border-radius);
-    box-shadow: var(--elevation-3);
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
     max-width: 800px;
     width: 90%;
     position: relative;
     max-height: 90vh;
     overflow-y: auto;
     border: 1px solid var(--border);
+    scrollbar-width: thin;
+    scrollbar-color: var(--border) transparent;
+}
+
+.modal-content::-webkit-scrollbar {
+    width: 8px;
+}
+
+.modal-content::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.modal-content::-webkit-scrollbar-thumb {
+    background-color: var(--border);
+    border-radius: 4px;
 }
 
 .close-modal {
     position: absolute;
-    top: 1rem;
+    top: 1.25rem;
     right: 1.5rem;
     color: var(--primary);
     font-size: 2rem;
     font-weight: bold;
     cursor: pointer;
     transition: color 0.2s ease;
+    line-height: 1;
 }
 
 .close-modal:hover {
@@ -279,8 +398,8 @@
 .modal-header h2 {
     margin: 0;
     color: var(--primary);
-    font-size: 1.5rem;
-    font-weight: 600;
+    font-size: 1.75rem;
+    font-weight: 700;
 }
 
 .modal-section {
@@ -292,41 +411,40 @@
     color: var(--primary);
     font-size: 1.25rem;
     font-weight: 600;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--border);
 }
 
 .modal-section p {
     margin-bottom: 1rem;
-    line-height: 1.5;
+    line-height: 1.6;
     color: var(--primary);
 }
 
-.modal-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-    gap: 1rem;
-    margin-bottom: 1.5rem;
+/* Muscle headings in modal */
+.muscle-heading {
+    margin: 0.75rem 0 0.5rem 0;
+    font-size: 0.95rem;
+    color: var(--primary);
 }
 
-.modal-grid-item {
-    background-color: var(--background-alt);
-    padding: 1rem;
-    border-radius: var(--border-radius);
-    border: 1px solid var(--border);
-    font-weight: 500;
-    text-align: center;
+.muscle-heading:first-of-type {
+    margin-top: 0;
 }
 
-/* Standards Table */
+/* Standards table */
 .standards-table {
     width: 100%;
     border-collapse: collapse;
     margin-bottom: 1.5rem;
     border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
 }
 
 .standards-table th, .standards-table td {
     border: 1px solid var(--border);
-    padding: 0.75rem;
+    padding: 0.75rem 1rem;
     text-align: center;
 }
 
@@ -342,130 +460,45 @@
 
 .standards-table tr:hover {
     background-color: var(--background-alt);
-    border-color: var(--accent);
 }
 
-/* Strength Calculator */
-.calculator-form {
-    background-color: var(--background-alt);
-    padding: 1.5rem;
-    border-radius: var(--border-radius);
-    margin-bottom: 1.5rem;
+/* Media queries for responsiveness */
+@media (min-width: 768px) {
+    .filters {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .filter-buttons {
+        justify-content: flex-end;
+    }
+    
+    .button {
+        min-width: 120px;
+    }
 }
 
-.form-group {
-    margin-bottom: 1rem;
+@media (min-width: 1024px) {
+    .filters {
+        grid-template-columns: repeat(4, 1fr);
+    }
 }
 
-.form-group label {
-    display: block;
-    margin-bottom: 0.5rem;
-    font-weight: bold;
-    color: var(--primary);
-}
-
-.form-group input, .form-group select {
-    width: 100%;
-    padding: 0.75rem;
-    border: 1px solid var(--border);
-    border-radius: var(--border-radius);
-    background-color: var(--background);
-    color: var(--primary);
-}
-
-.calculator-result {
-    margin-top: 1.5rem;
-    padding: 1rem;
-    background-color: var(--background);
-    border-radius: var(--border-radius);
-    border-left: 4px solid var(--accent);
-}
-
-.calculator-result h4 {
-    margin: 0 0 0.5rem 0;
-    color: var(--primary);
-}
-
-/* Loading indicators */
-.loading-status {
-    text-align: center;
-    margin: 1rem 0;
-    font-style: italic;
-    color: var(--primary);
-}
-
-.loader {
-    border: 5px solid var(--background-alt);
-    border-top: 5px solid var(--accent);
-    border-radius: 50%;
-    width: 50px;
-    height: 50px;
-    animation: spin 1s linear infinite;
-    margin: 2rem auto;
-}
-
-@keyframes spin {
-    0% { transform: rotate(0deg); }
-    100% { transform: rotate(360deg); }
-}
-
-/* Loading Error Messages */
+/* Loading error messages */
 .loading-error {
     background-color: rgba(255, 0, 0, 0.1);
     border: 1px solid rgba(255, 0, 0, 0.3);
-    border-radius: var(--border-radius);
-    padding: 0.75rem 1rem;
+    border-radius: 8px;
+    padding: 1rem 1.25rem;
     margin: 1rem 0;
     color: var(--primary);
     font-size: 0.95rem;
 }
 
-/* Responsive Adjustments */
-@media (max-width: 768px) {
-    .filters {
-        flex-direction: column;
-    }
-    
-    .modal-content {
-        width: 95%;
-        padding: 1.5rem;
-    }
-    
-    .modal-grid {
-        grid-template-columns: 1fr;
-    }
-    
-    .standards-table {
-        font-size: 0.9rem;
-    }
-}
-
-/* Dark theme adjustments */
-.dark-theme .exercise-card {
-    background-color: var(--background-alt);
-}
-
-.dark-theme .checkbox-list {
-    background-color: var(--background);
-}
-
-.dark-theme .secondary-button {
-    background-color: var(--background-alt);
-    color: var(--primary);
-}
-
-.dark-theme .secondary-button:hover {
-    background-color: var(--background);
-}
-
-.dark-theme .modal-content {
-    background-color: var(--background);
-}
-
-.dark-theme .calculator-form {
-    background-color: var(--background-alt);
-}
-
-.dark-theme .calculator-result {
-    background-color: var(--background-alt);
+/* Cache indicator */
+.cache-indicator {
+    text-align: center;
+    font-style: italic;
+    color: var(--secondary);
+    margin: 1rem 0;
+    font-size: 0.9rem;
 }

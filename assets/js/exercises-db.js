@@ -12,151 +12,175 @@
 /* Global variables */
 let allExercises = [];
 let filteredExercises = [];
-let allMuscles = new Set();
-let allEquipment = new Set();
-let allDifficulties = new Set();
-let allCategories = new Set();
-let exerciseCategories = {}; // Stores exercises by category
-let loadingProgress = { loaded: 0, total: 0 };
-let isInitialized = false;
+let categories = new Set();
+let muscles = new Set();
+let equipment = new Set();
+let difficulties = new Set();
+let cacheIndicator;
+let searchInput;
+let categoryFilters;
+let muscleFilters;
+let equipmentFilters;
+let difficultyFilters;
+let applyFiltersButton;
+let clearFiltersButton;
+let resultsCount;
+let loadingStatus;
+let loadingIndicator;
+let exerciseGrid;
+let exerciseModal;
+let closeModal;
+let modalTitle;
+let modalContentContainer;
 
 /* Exercise data sources */
 const exerciseSources = [
-    { path: '/assets/data/compound-lifts-data.json', displayName: 'Compound Lifts', categoryId: 'compound' },
-    // Add more sources as needed
-    // { path: '/assets/data/isolation-exercises.json', displayName: 'Isolation Exercises', categoryId: 'isolation' },
-    // { path: '/assets/data/bodyweight-exercises.json', displayName: 'Bodyweight Exercises', categoryId: 'bodyweight' },
+    { id: 'compound', url: '/assets/data/compound-lifts-data.json' },
+    { id: 'isolation', url: '/assets/data/isolation-exercises-data.json' },
+    { id: 'bodyweight', url: '/assets/data/bodyweight-exercises-data.json' }
+    // Add more sources here as needed
 ];
-
-/* DOM Elements */
-const searchInput = document.getElementById('search-input');
-const muscleFilters = document.getElementById('muscle-filters');
-const equipmentFilters = document.getElementById('equipment-filters');
-const difficultyFilters = document.getElementById('difficulty-filters');
-const categoryFilters = document.getElementById('category-filters');
-const applyFiltersButton = document.getElementById('apply-filters');
-const clearFiltersButton = document.getElementById('clear-filters');
-const resultsCount = document.getElementById('results-count');
-const exerciseGrid = document.getElementById('exercise-grid');
-const exerciseModal = document.getElementById('exercise-modal');
-const closeModal = document.getElementById('close-modal');
-const modalContent = document.getElementById('modal-content-container');
-const loader = document.getElementById('loading');
-const loadingStatus = document.getElementById('loading-status');
 
 /* Initialize the application */
 document.addEventListener('DOMContentLoaded', function() {
+    /* Get DOM elements */
+    initializeDOMReferences();
+    /* Initialize database */
     initializeExerciseDatabase();
-    setupEventListeners();
 });
+
+/* Initialize DOM references */
+function initializeDOMReferences() {
+    /* Search and filters */
+    searchInput = document.getElementById('search-input');
+    categoryFilters = document.getElementById('category-filters');
+    muscleFilters = document.getElementById('muscle-filters');
+    equipmentFilters = document.getElementById('equipment-filters');
+    difficultyFilters = document.getElementById('difficulty-filters');
+    
+    /* Buttons */
+    applyFiltersButton = document.getElementById('apply-filters');
+    clearFiltersButton = document.getElementById('clear-filters');
+    
+    /* Results and loading */
+    resultsCount = document.getElementById('results-count');
+    loadingStatus = document.getElementById('loading-status');
+    loadingIndicator = document.getElementById('loading');
+    exerciseGrid = document.getElementById('exercise-grid');
+    cacheIndicator = document.getElementById('cache-indicator');
+    
+    /* Modal */
+    exerciseModal = document.getElementById('exercise-modal');
+    closeModal = document.getElementById('close-modal');
+    modalTitle = document.getElementById('modal-title');
+    modalContentContainer = document.getElementById('modal-content-container');
+}
 
 /* Initialize the exercise database with progressive loading */
 function initializeExerciseDatabase() {
     /* Show loading indicators */
-    loader.style.display = 'block';
+    loadingIndicator.style.display = 'block';
     loadingStatus.textContent = 'Loading exercise data...';
-    
-    /* Start loading exercise data */
-    loadExerciseData();
-}
 
-/* Load exercise data from JSON with caching */
-function loadExerciseData() {
-    /* 
-     * In a production environment, you would fetch this data from a server
-     * For demonstration purposes, the data is included in separate JSON files
-     */
-    loadingProgress.total = exerciseSources.length;
-    loadingProgress.loaded = 0;
-    
-    /* Try to load from cache first */
-    const cachedData = loadFromCache();
-    if (cachedData) {
-        processAllCachedData(cachedData);
-        return;
+    /* Check for cached data first */
+    try {
+        const cachedData = loadFromCache();
+        if (cachedData && cachedData.exercises && cachedData.exercises.length > 0) {
+            processAllCachedData(cachedData);
+            return;
+        }
+    } catch (error) {
+        console.error('Error loading from cache:', error);
+        /* Clear potentially corrupted cache */
+        try {
+            localStorage.removeItem('exerciseDbCache');
+        } catch (e) {
+            /* Ignore errors when clearing cache */
+        }
     }
-    
+
     /* Load each source file */
     const loadPromises = exerciseSources.map(source => {
         return fetchExerciseFile(source);
     });
-    
-    /* Process results as they come in */
-    Promise.allSettled(loadPromises).then(() => {
-        /* Save to cache when all loading attempts are complete */
-        if (allExercises.length > 0) {
-            saveToCache();
-        }
+
+    Promise.all(loadPromises).then(() => {
+        /* All files loaded, update UI */
+        updateUI();
+        /* Cache the data for future use */
+        saveToCache();
     });
 }
 
 /* Fetch a single exercise file */
 function fetchExerciseFile(source) {
-    return fetch(source.path)
+    return fetch(source.url)
         .then(response => {
             if (!response.ok) {
-                throw new Error(`Failed to load ${source.displayName}`);
+                throw new Error(`Failed to load ${source.id}`);
             }
             return response.json();
         })
         .then(data => {
             /* Process the data */
-            processExerciseData(data, source.categoryId);
-            loadingProgress.loaded++;
+            processExerciseData(data, source.id);
             updateLoadingStatus();
             return { success: true, source };
         })
         .catch(error => {
-            console.error(`Error loading ${source.displayName}:`, error);
-            loadingProgress.loaded++;
+            console.error(`Error loading ${source.id}:`, error);
             updateLoadingStatus();
-            
+
             /* Show error for this source but continue with others */
             const errorMessage = document.createElement('div');
             errorMessage.className = 'loading-error';
-            errorMessage.textContent = `Failed to load ${source.displayName}. ${error.message}`;
+            errorMessage.textContent = `Failed to load ${source.id}. ${error.message}`;
             resultsCount.parentNode.insertBefore(errorMessage, resultsCount.nextSibling);
-            
+
             return { success: false, source, error };
         });
 }
 
-/* Save data to local storage cache */
+/* Save data to cache */
 function saveToCache() {
     try {
+        /* Convert Sets to Arrays for storage */
         const cacheData = {
             timestamp: Date.now(),
             exercises: allExercises,
-            categories: Object.fromEntries(allCategories.entries()),
-            muscles: Object.fromEntries(allMuscles.entries()),
-            equipment: Object.fromEntries(allEquipment.entries()),
-            difficulties: Object.fromEntries(allDifficulties.entries()),
+            categories: Array.from(categories),
+            muscles: Array.from(muscles),
+            equipment: Array.from(equipment),
+            difficulties: Array.from(difficulties)
         };
+
+        /* Store in localStorage */
         localStorage.setItem('exerciseDbCache', JSON.stringify(cacheData));
+        cacheIndicator.textContent = 'Loaded from cache';
+        console.log('Exercise data saved to cache');
     } catch (error) {
         console.error('Error saving to cache:', error);
     }
 }
 
-/* Load data from local storage cache */
+/* Load data from cache */
 function loadFromCache() {
     try {
-        const cacheData = localStorage.getItem('exerciseDbCache');
-        if (!cacheData) return null;
-        
-        const parsedData = JSON.parse(cacheData);
-        
-        /* Check if cache is fresh (less than 24 hours old) */
-        const cacheAge = Date.now() - parsedData.timestamp;
-        const cacheMaxAge = 24 * 60 * 60 * 1000; /* 24 hours */
-        
+        const cachedDataString = localStorage.getItem('exerciseDbCache');
+        if (!cachedDataString) return null;
+
+        const cachedData = JSON.parse(cachedDataString);
+        const timestamp = cachedData.timestamp;
+        const now = Date.now();
+        const cacheAge = now - timestamp;
+        const cacheMaxAge = 24 * 60 * 60 * 1000; // 24 hours
+
         if (cacheAge > cacheMaxAge) {
-            /* Cache is stale, clear it */
-            localStorage.removeItem('exerciseDbCache');
+            console.log('Cache expired, fetching fresh data');
             return null;
         }
-        
-        return parsedData;
+
+        return cachedData;
     } catch (error) {
         console.error('Error loading from cache:', error);
         return null;
@@ -167,108 +191,501 @@ function loadFromCache() {
 function processAllCachedData(cachedData) {
     /* Restore exercises */
     allExercises = cachedData.exercises;
-    
+
     /* Restore filter sets */
-    allCategories = new Set(Object.values(cachedData.categories));
-    allMuscles = new Set(Object.values(cachedData.muscles));
-    allEquipment = new Set(Object.values(cachedData.equipment));
-    allDifficulties = new Set(Object.values(cachedData.difficulties));
-    
-    /* Rebuild category mapping */
-    exerciseCategories = {};
-    allExercises.forEach(exercise => {
-        if (!exerciseCategories[exercise.categoryId]) {
-            exerciseCategories[exercise.categoryId] = [];
-        }
-        exerciseCategories[exercise.categoryId].push(exercise);
-    });
-    
+    categories = new Set(cachedData.categories || []);
+    muscles = new Set(cachedData.muscles || []);
+    equipment = new Set(cachedData.equipment || []);
+    difficulties = new Set(cachedData.difficulties || []);
+
     /* Update UI with cached data */
     loadingStatus.textContent = 'Loaded from cache';
+    cacheIndicator.textContent = 'Loaded from cache';
     updateUI();
-    
+
     /* Hide loader */
-    loader.style.display = 'none';
+    loadingIndicator.style.display = 'none';
 }
 
-/* Process the loaded exercise data */
-function processExerciseData(data, categoryId) {
-    /* Make sure allExercises is the array of exercises from the JSON */
+/* Process exercise data from a source */
+function processExerciseData(data, sourceId) {
     const exercises = data.exercises || [];
-    
-    /* Add category ID to each exercise */
     exercises.forEach(exercise => {
-        exercise.categoryId = categoryId;
-    });
-    
-    /* Add exercises to the category */
-    if (!exerciseCategories[categoryId]) {
-        exerciseCategories[categoryId] = [];
-    }
-    exerciseCategories[categoryId].push(...exercises);
-    
-    /* Add exercises to the global array */
-    allExercises.push(...exercises);
-    
-    /* Extract unique values for filters */
-    exercises.forEach(exercise => {
-        /* Add equipment (can be a string, not an array) */
-        if (exercise.equipment) {
-            allEquipment.add(exercise.equipment);
+        /* Handle both single category and multiple categories */
+        if (exercise.categories) {
+            /* New format with multiple categories */
+            exercise.categories.forEach(category => categories.add(category));
+        } else if (exercise.category) {
+            /* Old format with single category */
+            exercise.categoryId = exercise.category;
+            categories.add(exercise.category);
+        } else {
+            /* Fallback to source ID if no category specified */
+            exercise.categoryId = sourceId;
+            categories.add(sourceId);
         }
-        
-        /* Add difficulty */
-        if (exercise.difficulty) {
-            allDifficulties.add(exercise.difficulty);
-        }
-        
-        /* Add muscles (these are objects with a name property) */
+
+        /* Process muscles */
         if (exercise.muscles && Array.isArray(exercise.muscles)) {
             exercise.muscles.forEach(muscle => {
-                if (muscle && muscle.name) {
-                    allMuscles.add(muscle.name);
+                if (typeof muscle === 'object' && muscle.name) {
+                    muscles.add(muscle.name);
+                } else if (typeof muscle === 'string') {
+                    muscles.add(muscle);
                 }
             });
         }
-        
-        /* Add category */
-        allCategories.add(categoryId);
+
+        /* Process equipment */
+        if (exercise.equipment) {
+            if (Array.isArray(exercise.equipment)) {
+                exercise.equipment.forEach(item => equipment.add(item));
+            } else {
+                equipment.add(exercise.equipment);
+            }
+        }
+
+        /* Process difficulty */
+        if (exercise.difficulty) {
+            difficulties.add(exercise.difficulty);
+        }
     });
+
+    allExercises = allExercises.concat(exercises);
+}
+
+/* Apply filters to exercises */
+function applyFilters() {
+    const searchTerm = searchInput.value.toLowerCase();
+    const selectedCategories = getSelectedValues(categoryFilters);
+    const selectedMuscles = getSelectedValues(muscleFilters);
+    const selectedEquipment = getSelectedValues(equipmentFilters);
+    const selectedDifficulties = getSelectedValues(difficultyFilters);
+
+    filteredExercises = allExercises.filter(exercise => {
+        /* Search term filter */
+        if (searchTerm && !exercise.name.toLowerCase().includes(searchTerm) &&
+            !(exercise.description && exercise.description.toLowerCase().includes(searchTerm))) {
+            return false;
+        }
+
+        /* Category filter - handle both single and multiple categories */
+        if (selectedCategories.length > 0) {
+            if (exercise.categories) {
+                /* New format with multiple categories */
+                if (!exercise.categories.some(category => selectedCategories.includes(category))) {
+                    return false;
+                }
+            } else if (exercise.category) {
+                /* Old format with single category */
+                if (!selectedCategories.includes(exercise.category)) {
+                    return false;
+                }
+            } else if (exercise.categoryId) {
+                /* Fallback to categoryId */
+                if (!selectedCategories.includes(exercise.categoryId)) {
+                    return false;
+                }
+            } else {
+                return false;
+            }
+        }
+
+        /* Muscle filter */
+        if (selectedMuscles.length > 0 && exercise.muscles) {
+            let muscleMatch = false;
+            for (const muscle of exercise.muscles) {
+                const muscleName = typeof muscle === 'object' ? muscle.name : muscle;
+                if (selectedMuscles.includes(muscleName)) {
+                    muscleMatch = true;
+                    break;
+                }
+            }
+            if (!muscleMatch) return false;
+        }
+
+        /* Equipment filter */
+        if (selectedEquipment.length > 0) {
+            if (Array.isArray(exercise.equipment)) {
+                if (!exercise.equipment.some(item => selectedEquipment.includes(item))) {
+                    return false;
+                }
+            } else if (!selectedEquipment.includes(exercise.equipment)) {
+                return false;
+            }
+        }
+
+        /* Difficulty filter */
+        if (selectedDifficulties.length > 0 &&
+            !(exercise.difficulty && selectedDifficulties.includes(exercise.difficulty))) {
+            return false;
+        }
+
+        return true;
+    });
+
+    displayExercises();
+}
+
+/* Get selected values from a filter group */
+function getSelectedValues(container) {
+    const checkboxes = container.querySelectorAll('input[type="checkbox"]:checked');
+    return Array.from(checkboxes).map(checkbox => checkbox.value);
+}
+
+/* Display filtered exercises */
+function displayExercises() {
+    exerciseGrid.innerHTML = '';
+
+    if (filteredExercises.length === 0) {
+        resultsCount.textContent = 'No exercises found matching your filters';
+        return;
+    }
+
+    resultsCount.textContent = `Showing ${filteredExercises.length} of ${allExercises.length} exercises`;
+
+    filteredExercises.forEach(exercise => {
+        const card = createExerciseCard(exercise);
+        exerciseGrid.appendChild(card);
+    });
+}
+
+/* Create an exercise card */
+function createExerciseCard(exercise) {
+    const card = document.createElement('div');
+    card.className = 'exercise-card';
+    card.dataset.id = exercise.id;
+
+    const header = document.createElement('div');
+    header.className = 'exercise-card-header';
+
+    const title = document.createElement('h3');
+    title.textContent = exercise.name;
+    header.appendChild(title);
+
+    const body = document.createElement('div');
+    body.className = 'exercise-card-body';
+
+    /* Add categories */
+    if (exercise.categories || exercise.category || exercise.categoryId) {
+        const categoriesTitle = document.createElement('p');
+        categoriesTitle.innerHTML = '<strong>Categories:</strong>';
+        body.appendChild(categoriesTitle);
+
+        const tagsContainer = document.createElement('div');
+        tagsContainer.className = 'tags-container';
+
+        if (exercise.categories && Array.isArray(exercise.categories)) {
+            exercise.categories.forEach(category => {
+                const tag = document.createElement('span');
+                tag.className = 'tag';
+                tag.textContent = category;
+                tagsContainer.appendChild(tag);
+            });
+        } else if (exercise.category) {
+            const tag = document.createElement('span');
+            tag.className = 'tag';
+            tag.textContent = exercise.category;
+            tagsContainer.appendChild(tag);
+        } else if (exercise.categoryId) {
+            const tag = document.createElement('span');
+            tag.className = 'tag';
+            tag.textContent = exercise.categoryId;
+            tagsContainer.appendChild(tag);
+        }
+
+        body.appendChild(tagsContainer);
+    }
+
+    /* Add difficulty */
+    if (exercise.difficulty) {
+        const difficulty = document.createElement('p');
+        difficulty.innerHTML = `<strong>Difficulty:</strong> ${exercise.difficulty}`;
+        body.appendChild(difficulty);
+    }
+
+    /* Add muscles */
+    if (exercise.muscles && exercise.muscles.length > 0) {
+        const musclesTitle = document.createElement('p');
+        musclesTitle.innerHTML = '<strong>Muscles:</strong>';
+        body.appendChild(musclesTitle);
+
+        const musclesContainer = document.createElement('div');
+        musclesContainer.className = 'tags-container';
+
+        exercise.muscles.forEach(muscle => {
+            const muscleName = typeof muscle === 'object' ? muscle.name : muscle;
+            const activation = typeof muscle === 'object' ? muscle.activation_level : null;
+
+            const tag = document.createElement('span');
+            tag.className = 'tag';
+            if (activation) {
+                tag.classList.add(activation);
+            }
+            tag.textContent = muscleName;
+            musclesContainer.appendChild(tag);
+        });
+
+        body.appendChild(musclesContainer);
+    }
+
+    /* Add equipment */
+    if (exercise.equipment) {
+        const equipmentTitle = document.createElement('p');
+        equipmentTitle.innerHTML = '<strong>Equipment:</strong>';
+        body.appendChild(equipmentTitle);
+
+        const tagsContainer = document.createElement('div');
+        tagsContainer.className = 'tags-container';
+
+        if (Array.isArray(exercise.equipment)) {
+            exercise.equipment.forEach(item => {
+                const tag = document.createElement('span');
+                tag.className = 'tag';
+                tag.textContent = item;
+                tagsContainer.appendChild(tag);
+            });
+        } else {
+            const tag = document.createElement('span');
+            tag.className = 'tag';
+            tag.textContent = exercise.equipment;
+            tagsContainer.appendChild(tag);
+        }
+
+        body.appendChild(tagsContainer);
+    }
+
+    card.appendChild(header);
+    card.appendChild(body);
+
+    /* Add click event to show modal */
+    card.addEventListener('click', () => showExerciseDetails(exercise));
+
+    return card;
+}
+
+/* Show exercise details in modal */
+function showExerciseDetails(exercise) {
+    /* Clear previous content */
+    modalContentContainer.innerHTML = '';
     
-    /* Update UI after each file is loaded */
-    updateUI();
+    /* Set modal title */
+    modalTitle.textContent = exercise.name;
+    
+    /* Description */
+    if (exercise.description) {
+        const descriptionSection = document.createElement('div');
+        descriptionSection.className = 'modal-section';
+        
+        const descriptionTitle = document.createElement('h3');
+        descriptionTitle.textContent = 'Description';
+        descriptionSection.appendChild(descriptionTitle);
+        
+        const descriptionText = document.createElement('p');
+        descriptionText.textContent = exercise.description;
+        descriptionSection.appendChild(descriptionText);
+        
+        modalContentContainer.appendChild(descriptionSection);
+    }
+    
+    /* Instructions */
+    if (exercise.instructions) {
+        const instructionsSection = document.createElement('div');
+        instructionsSection.className = 'modal-section';
+        
+        const instructionsTitle = document.createElement('h3');
+        instructionsTitle.textContent = 'Instructions';
+        instructionsSection.appendChild(instructionsTitle);
+        
+        if (Array.isArray(exercise.instructions)) {
+            const instructionsList = document.createElement('ol');
+            exercise.instructions.forEach(instruction => {
+                const listItem = document.createElement('li');
+                listItem.textContent = instruction;
+                instructionsList.appendChild(listItem);
+            });
+            instructionsSection.appendChild(instructionsList);
+        } else {
+            /* Handle string format with possible numbered instructions */
+            const instructionsText = document.createElement('div');
+            
+            /* Check if instructions contain numbered steps */
+            if (typeof exercise.instructions === 'string' && exercise.instructions.match(/^\d+\.\s/m)) {
+                const instructionsList = document.createElement('ol');
+                const steps = exercise.instructions.split('\n').filter(step => step.trim() !== '');
+                
+                steps.forEach(step => {
+                    const listItem = document.createElement('li');
+                    /* Remove the numbering prefix */
+                    listItem.textContent = step.replace(/^\d+\.\s/, '');
+                    instructionsList.appendChild(listItem);
+                });
+                
+                instructionsText.appendChild(instructionsList);
+            } else {
+                instructionsText.innerHTML = exercise.instructions;
+            }
+            
+            instructionsSection.appendChild(instructionsText);
+        }
+        
+        modalContentContainer.appendChild(instructionsSection);
+    }
+    
+    /* Muscles */
+    if (exercise.muscles && exercise.muscles.length > 0) {
+        const musclesSection = document.createElement('div');
+        musclesSection.className = 'modal-section';
+        
+        const musclesTitle = document.createElement('h3');
+        musclesTitle.textContent = 'Muscles Worked';
+        musclesSection.appendChild(musclesTitle);
+        
+        const musclesContainer = document.createElement('div');
+        musclesContainer.className = 'tags-container';
+        
+        /* Group muscles by activation level */
+        const primaryMuscles = [];
+        const secondaryMuscles = [];
+        
+        exercise.muscles.forEach(muscle => {
+            const muscleName = typeof muscle === 'object' ? muscle.name : muscle;
+            const activation = typeof muscle === 'object' ? muscle.activation_level : null;
+            
+            if (activation === 'primary') {
+                primaryMuscles.push(muscleName);
+            } else if (activation === 'secondary') {
+                secondaryMuscles.push(muscleName);
+            } else {
+                /* If no activation level specified, treat as primary */
+                primaryMuscles.push(muscleName);
+            }
+        });
+        
+        /* Add primary muscles with heading */
+        if (primaryMuscles.length > 0) {
+            const primaryHeading = document.createElement('p');
+            primaryHeading.innerHTML = '<strong>Primary:</strong>';
+            primaryHeading.className = 'muscle-heading';
+            musclesSection.appendChild(primaryHeading);
+            
+            const primaryContainer = document.createElement('div');
+            primaryContainer.className = 'tags-container';
+            
+            primaryMuscles.forEach(muscle => {
+                const tag = document.createElement('span');
+                tag.className = 'tag primary';
+                tag.textContent = muscle;
+                primaryContainer.appendChild(tag);
+            });
+            
+            musclesSection.appendChild(primaryContainer);
+        }
+        
+        /* Add secondary muscles with heading */
+        if (secondaryMuscles.length > 0) {
+            const secondaryHeading = document.createElement('p');
+            secondaryHeading.innerHTML = '<strong>Secondary:</strong>';
+            secondaryHeading.className = 'muscle-heading';
+            musclesSection.appendChild(secondaryHeading);
+            
+            const secondaryContainer = document.createElement('div');
+            secondaryContainer.className = 'tags-container';
+            
+            secondaryMuscles.forEach(muscle => {
+                const tag = document.createElement('span');
+                tag.className = 'tag secondary';
+                tag.textContent = muscle;
+                secondaryContainer.appendChild(tag);
+            });
+            
+            musclesSection.appendChild(secondaryContainer);
+        }
+        
+        modalContentContainer.appendChild(musclesSection);
+    }
+    
+    /* Equipment */
+    if (exercise.equipment) {
+        const equipmentSection = document.createElement('div');
+        equipmentSection.className = 'modal-section';
+        
+        const equipmentTitle = document.createElement('h3');
+        equipmentTitle.textContent = 'Equipment';
+        equipmentSection.appendChild(equipmentTitle);
+        
+        const equipmentContainer = document.createElement('div');
+        equipmentContainer.className = 'tags-container';
+        
+        if (Array.isArray(exercise.equipment)) {
+            exercise.equipment.forEach(item => {
+                const tag = document.createElement('span');
+                tag.className = 'tag';
+                tag.textContent = item;
+                equipmentContainer.appendChild(tag);
+            });
+        } else {
+            const tag = document.createElement('span');
+            tag.className = 'tag';
+            tag.textContent = exercise.equipment;
+            equipmentContainer.appendChild(tag);
+        }
+        
+        equipmentSection.appendChild(equipmentContainer);
+        modalContentContainer.appendChild(equipmentSection);
+    }
+    
+    /* Show the modal */
+    exerciseModal.style.display = 'block';
+    document.body.style.overflow = 'hidden';
+}
+
+/* Update loading status */
+function updateLoadingStatus() {
+    const progress = (allExercises.length / exerciseSources.length) * 100;
+    loadingStatus.textContent = `Loading... ${progress.toFixed(0)}%`;
+    if (progress >= 100) {
+        loadingIndicator.style.display = 'none';
+    }
+}
+
+/* Update UI */
+function updateUI() {
+    populateFilterOptions();
+    setupEventListeners();
+    applyFilters();
 }
 
 /* Populate the filter options based on available data */
 function populateFilterOptions() {
     /* Sort the sets alphabetically */
-    const sortedMuscles = Array.from(allMuscles).sort();
-    const sortedEquipment = Array.from(allEquipment).sort();
-    const sortedDifficulties = Array.from(allDifficulties).sort();
-    const sortedCategories = Array.from(allCategories).sort();
-    
+    const sortedCategories = Array.from(categories).sort();
+    const sortedMuscles = Array.from(muscles).sort();
+    const sortedEquipment = Array.from(equipment).sort();
+    const sortedDifficulties = Array.from(difficulties).sort();
+
+    populateCheckboxList(categoryFilters, sortedCategories, 'category');
     populateCheckboxList(muscleFilters, sortedMuscles, 'muscle');
     populateCheckboxList(equipmentFilters, sortedEquipment, 'equipment');
     populateCheckboxList(difficultyFilters, sortedDifficulties, 'difficulty');
-    populateCheckboxList(categoryFilters, sortedCategories, 'category');
 }
 
 /* Helper function to populate a checkbox list */
 function populateCheckboxList(element, items, prefix) {
     element.innerHTML = '';
-    
+
     items.forEach(item => {
         const li = document.createElement('li');
-        
+
         const checkbox = document.createElement('input');
         checkbox.type = 'checkbox';
         checkbox.id = `${prefix}-${item.replace(/\s+/g, '-').toLowerCase()}`;
         checkbox.value = item;
-        
+
         const label = document.createElement('label');
         label.htmlFor = checkbox.id;
         label.textContent = item;
-        
+
         li.appendChild(checkbox);
         li.appendChild(label);
         element.appendChild(li);
@@ -281,23 +698,23 @@ function setupEventListeners() {
     searchInput.addEventListener('input', debounce(() => {
         applyFilters();
     }, 300));
-    
+
     /* Apply filters button */
     applyFiltersButton.addEventListener('click', () => {
         applyFilters();
     });
-    
+
     /* Clear filters button */
     clearFiltersButton.addEventListener('click', () => {
         clearFilters();
     });
-    
+
     /* Close modal */
     closeModal.addEventListener('click', () => {
         exerciseModal.style.display = 'none';
         document.body.style.overflow = 'auto';
     });
-    
+
     /* Close modal when clicking outside */
     window.addEventListener('click', (event) => {
         if (event.target === exerciseModal) {
@@ -310,604 +727,29 @@ function setupEventListeners() {
 /* Debounce function to limit how often a function can be called */
 function debounce(func, wait) {
     let timeout;
-    
+
     return function executedFunction(...args) {
         const later = () => {
             clearTimeout(timeout);
             func(...args);
         };
-        
+
         clearTimeout(timeout);
         timeout = setTimeout(later, wait);
     };
-}
-
-/* Apply selected filters */
-function applyFilters() {
-    /* Show loader */
-    loader.style.display = 'block';
-    exerciseGrid.innerHTML = '';
-    
-    /* Get filter values */
-    const searchText = searchInput.value.toLowerCase();
-    const selectedMuscles = getCheckedValues(muscleFilters);
-    const selectedEquipment = getCheckedValues(equipmentFilters);
-    const selectedDifficulties = getCheckedValues(difficultyFilters);
-    const selectedCategories = getCheckedValues(categoryFilters);
-    
-    /* Filter exercises */
-    filteredExercises = allExercises.filter(exercise => {
-        /* Filter by search text */
-        const matchesSearch = searchText === '' || 
-            exercise.name.toLowerCase().includes(searchText) || 
-            (exercise.description && exercise.description.toLowerCase().includes(searchText));
-        
-        /* Filter by muscles - muscles are objects with a name property */
-        let matchesMuscles = true;
-        if (selectedMuscles.length > 0 && exercise.muscles) {
-            const exerciseMuscles = exercise.muscles.map(m => m.name);
-            matchesMuscles = selectedMuscles.some(muscle => 
-                exerciseMuscles.includes(muscle)
-            );
-        }
-        
-        /* Filter by equipment - equipment is a string */
-        const matchesEquipment = selectedEquipment.length === 0 || 
-            (exercise.equipment && selectedEquipment.includes(exercise.equipment));
-        
-        /* Filter by difficulty */
-        const matchesDifficulty = selectedDifficulties.length === 0 || 
-            (exercise.difficulty && selectedDifficulties.includes(exercise.difficulty));
-        
-        /* Filter by category */
-        const matchesCategory = selectedCategories.length === 0 || 
-            (exercise.categoryId && selectedCategories.includes(exercise.categoryId));
-        
-        return matchesSearch && matchesMuscles && matchesEquipment && matchesDifficulty && matchesCategory;
-    });
-    
-    /* Update results count */
-    resultsCount.textContent = `Showing ${filteredExercises.length} of ${allExercises.length} exercises`;
-    
-    /* Display filtered exercises */
-    displayExercises();
-    
-    /* Hide loader */
-    loader.style.display = 'none';
-}
-
-/* Get checked values from a checkbox list */
-function getCheckedValues(element) {
-    const checkboxes = element.querySelectorAll('input[type="checkbox"]:checked');
-    const values = [];
-    
-    checkboxes.forEach(checkbox => {
-        values.push(checkbox.value);
-    });
-    
-    return values;
 }
 
 /* Clear all filters */
 function clearFilters() {
     /* Clear search input */
     searchInput.value = '';
-    
+
     /* Uncheck all checkboxes */
     const checkboxes = document.querySelectorAll('.checkbox-list input[type="checkbox"]');
     checkboxes.forEach(checkbox => {
         checkbox.checked = false;
     });
-    
+
     /* Apply filters (show all) */
-    applyFilters();
-}
-
-/* Display exercises in the grid */
-function displayExercises() {
-    exerciseGrid.innerHTML = '';
-    
-    if (filteredExercises.length === 0) {
-        const noResults = document.createElement('div');
-        noResults.className = 'no-results';
-        noResults.textContent = 'No exercises match your filters. Try adjusting your search criteria.';
-        exerciseGrid.appendChild(noResults);
-        return;
-    }
-    
-    filteredExercises.forEach(exercise => {
-        const card = createExerciseCard(exercise);
-        exerciseGrid.appendChild(card);
-    });
-}
-
-/* Create an exercise card element */
-function createExerciseCard(exercise) {
-    const card = document.createElement('div');
-    card.className = 'exercise-card';
-    card.setAttribute('data-id', exercise.id);
-    
-    /* Card header */
-    const header = document.createElement('div');
-    header.className = 'exercise-card-header';
-    
-    const title = document.createElement('h3');
-    title.textContent = exercise.name;
-    header.appendChild(title);
-    
-    /* Card body */
-    const body = document.createElement('div');
-    body.className = 'exercise-card-body';
-    
-    /* Difficulty */
-    if (exercise.difficulty) {
-        const difficulty = document.createElement('p');
-        difficulty.innerHTML = `<strong>Difficulty:</strong> ${exercise.difficulty}`;
-        body.appendChild(difficulty);
-    }
-    
-    /* Primary muscles */
-    if (exercise.muscles && exercise.muscles.length > 0) {
-        const musclesContainer = document.createElement('div');
-        musclesContainer.className = 'muscles-container';
-        
-        const musclesLabel = document.createElement('p');
-        musclesLabel.innerHTML = '<strong>Muscles:</strong>';
-        musclesContainer.appendChild(musclesLabel);
-        
-        const musclesList = document.createElement('div');
-        musclesList.className = 'tags-container';
-        
-        exercise.muscles.forEach(muscle => {
-            const tag = document.createElement('span');
-            tag.className = 'tag';
-            tag.textContent = muscle.name;
-            musclesList.appendChild(tag);
-        });
-        
-        musclesContainer.appendChild(musclesList);
-        body.appendChild(musclesContainer);
-    }
-    
-    /* Equipment */
-    if (exercise.equipment) {
-        const equipmentContainer = document.createElement('div');
-        equipmentContainer.className = 'equipment-container';
-        
-        const equipmentLabel = document.createElement('p');
-        equipmentLabel.innerHTML = '<strong>Equipment:</strong>';
-        equipmentContainer.appendChild(equipmentLabel);
-        
-        const equipmentList = document.createElement('div');
-        equipmentList.className = 'tags-container';
-        
-        const tag = document.createElement('span');
-        tag.className = 'tag';
-        tag.textContent = exercise.equipment;
-        equipmentList.appendChild(tag);
-        
-        equipmentContainer.appendChild(equipmentList);
-        body.appendChild(equipmentContainer);
-    }
-    
-    /* Add click event to show details */
-    card.addEventListener('click', () => {
-        showExerciseDetails(exercise);
-    });
-    
-    /* Assemble card */
-    card.appendChild(header);
-    card.appendChild(body);
-    
-    return card;
-}
-
-/* Show exercise details in modal */
-function showExerciseDetails(exercise) {
-    /* Clear previous content */
-    modalContent.innerHTML = '';
-    
-    /* Create modal header */
-    const header = document.createElement('div');
-    header.className = 'modal-header';
-    
-    const title = document.createElement('h2');
-    title.textContent = exercise.name;
-    header.appendChild(title);
-    
-    modalContent.appendChild(header);
-    
-    /* Create description section */
-    if (exercise.description) {
-        const descriptionSection = document.createElement('div');
-        descriptionSection.className = 'modal-section';
-        
-        const descriptionTitle = document.createElement('h3');
-        descriptionTitle.textContent = 'Description';
-        descriptionSection.appendChild(descriptionTitle);
-        
-        const description = document.createElement('p');
-        description.textContent = exercise.description;
-        descriptionSection.appendChild(description);
-        
-        modalContent.appendChild(descriptionSection);
-    }
-    
-    /* Create muscles section */
-    if (exercise.muscles && exercise.muscles.length > 0) {
-        const musclesSection = document.createElement('div');
-        musclesSection.className = 'modal-section';
-        
-        const musclesTitle = document.createElement('h3');
-        musclesTitle.textContent = 'Target Muscles';
-        musclesSection.appendChild(musclesTitle);
-        
-        const musclesGrid = document.createElement('div');
-        musclesGrid.className = 'modal-grid';
-        
-        exercise.muscles.forEach(muscle => {
-            const muscleItem = document.createElement('div');
-            muscleItem.className = 'modal-grid-item';
-            muscleItem.textContent = muscle.name;
-            musclesGrid.appendChild(muscleItem);
-        });
-        
-        musclesSection.appendChild(musclesGrid);
-        modalContent.appendChild(musclesSection);
-    }
-    
-    /* Create equipment section */
-    if (exercise.equipment) {
-        const equipmentSection = document.createElement('div');
-        equipmentSection.className = 'modal-section';
-        
-        const equipmentTitle = document.createElement('h3');
-        equipmentTitle.textContent = 'Required Equipment';
-        equipmentSection.appendChild(equipmentTitle);
-        
-        const equipmentGrid = document.createElement('div');
-        equipmentGrid.className = 'modal-grid';
-        
-        const equipItem = document.createElement('div');
-        equipItem.className = 'modal-grid-item';
-        equipItem.textContent = exercise.equipment;
-        equipmentGrid.appendChild(equipItem);
-        
-        equipmentSection.appendChild(equipmentGrid);
-        modalContent.appendChild(equipmentSection);
-    }
-    
-    /* Create instructions section */
-    if (exercise.instructions) {
-        const instructionsSection = document.createElement('div');
-        instructionsSection.className = 'modal-section';
-        
-        const instructionsTitle = document.createElement('h3');
-        instructionsTitle.textContent = 'Instructions';
-        instructionsSection.appendChild(instructionsTitle);
-        
-        const instructionsList = document.createElement('ol');
-        
-        /* Handle both string and array formats for instructions */
-        if (Array.isArray(exercise.instructions)) {
-            /* If instructions is an array, iterate through it */
-            exercise.instructions.forEach(instruction => {
-                const instructionItem = document.createElement('li');
-                instructionItem.textContent = instruction;
-                instructionsList.appendChild(instructionItem);
-            });
-        } else if (typeof exercise.instructions === 'string') {
-            /* If instructions is a string, split by newline or numbered items */
-            const instructionsText = exercise.instructions;
-            
-            /* Check if the instructions are already numbered (e.g., "1. Step one\n2. Step two") */
-            if (instructionsText.match(/^\d+\.\s/m)) {
-                /* Split by newline and create list items */
-                const instructionItems = instructionsText.split('\n').filter(item => item.trim() !== '');
-                
-                instructionItems.forEach(item => {
-                    const instructionItem = document.createElement('li');
-                    /* Remove the numbering (e.g., "1. ") from the beginning */
-                    instructionItem.textContent = item.replace(/^\d+\.\s/, '');
-                    instructionsList.appendChild(instructionItem);
-                });
-            } else {
-                /* If not numbered, just create a single list item */
-                const instructionItem = document.createElement('li');
-                instructionItem.textContent = instructionsText;
-                instructionsList.appendChild(instructionItem);
-            }
-        }
-        
-        instructionsSection.appendChild(instructionsList);
-        modalContent.appendChild(instructionsSection);
-    }
-    
-    /* Create tips section */
-    if (exercise.tips) {
-        const tipsSection = document.createElement('div');
-        tipsSection.className = 'modal-section';
-        
-        const tipsTitle = document.createElement('h3');
-        tipsTitle.textContent = 'Tips';
-        tipsSection.appendChild(tipsTitle);
-        
-        const tipsList = document.createElement('ul');
-        
-        /* Handle both string and array formats for tips */
-        if (Array.isArray(exercise.tips)) {
-            /* If tips is an array, iterate through it */
-            exercise.tips.forEach(tip => {
-                const tipItem = document.createElement('li');
-                tipItem.textContent = tip;
-                tipsList.appendChild(tipItem);
-            });
-        } else if (typeof exercise.tips === 'string') {
-            /* If tips is a string, split by newline */
-            const tipsText = exercise.tips;
-            
-            /* Split by newline and create list items */
-            const tipItems = tipsText.split('\n').filter(item => item.trim() !== '');
-            
-            if (tipItems.length > 0) {
-                tipItems.forEach(item => {
-                    const tipItem = document.createElement('li');
-                    /* Remove bullet points if they exist */
-                    tipItem.textContent = item.replace(/^[-•*]\s/, '');
-                    tipsList.appendChild(tipItem);
-                });
-            } else {
-                /* If no newlines, just create a single list item */
-                const tipItem = document.createElement('li');
-                tipItem.textContent = tipsText;
-                tipsList.appendChild(tipItem);
-            }
-        }
-        
-        tipsSection.appendChild(tipsList);
-        modalContent.appendChild(tipsSection);
-    }
-    
-    /* Create standards section if available */
-    if (exercise.standards) {
-        const standardsSection = document.createElement('div');
-        standardsSection.className = 'modal-section';
-        
-        const standardsTitle = document.createElement('h3');
-        standardsTitle.textContent = 'Strength Standards';
-        standardsSection.appendChild(standardsTitle);
-        
-        const standardsDescription = document.createElement('p');
-        standardsDescription.textContent = 'These standards represent approximate strength levels for different training experience levels. Standards are shown as percentages of bodyweight.';
-        standardsSection.appendChild(standardsDescription);
-        
-        /* Create standards table */
-        const table = document.createElement('table');
-        table.className = 'standards-table';
-        
-        /* Table header */
-        const thead = document.createElement('thead');
-        const headerRow = document.createElement('tr');
-        
-        const levelHeader = document.createElement('th');
-        levelHeader.textContent = 'Level';
-        headerRow.appendChild(levelHeader);
-        
-        if (exercise.standards.male) {
-            const maleHeader = document.createElement('th');
-            maleHeader.textContent = 'Male (% of BW)';
-            headerRow.appendChild(maleHeader);
-        }
-        
-        if (exercise.standards.female) {
-            const femaleHeader = document.createElement('th');
-            femaleHeader.textContent = 'Female (% of BW)';
-            headerRow.appendChild(femaleHeader);
-        }
-        
-        thead.appendChild(headerRow);
-        table.appendChild(thead);
-        
-        /* Table body */
-        const tbody = document.createElement('tbody');
-        
-        const levels = ['Beginner', 'Novice', 'Intermediate', 'Advanced', 'Elite'];
-        
-        levels.forEach(level => {
-            const levelKey = level.toLowerCase();
-            
-            /* Skip if no data for this level */
-            if ((!exercise.standards.male || !exercise.standards.male[levelKey]) && 
-                (!exercise.standards.female || !exercise.standards.female[levelKey])) {
-                return;
-            }
-            
-            const row = document.createElement('tr');
-            
-            const levelCell = document.createElement('td');
-            levelCell.textContent = level;
-            row.appendChild(levelCell);
-            
-            if (exercise.standards.male) {
-                const maleCell = document.createElement('td');
-                maleCell.textContent = exercise.standards.male[levelKey] ? 
-                    `${exercise.standards.male[levelKey]}×` : 'N/A';
-                row.appendChild(maleCell);
-            }
-            
-            if (exercise.standards.female) {
-                const femaleCell = document.createElement('td');
-                femaleCell.textContent = exercise.standards.female[levelKey] ? 
-                    `${exercise.standards.female[levelKey]}×` : 'N/A';
-                row.appendChild(femaleCell);
-            }
-            
-            tbody.appendChild(row);
-        });
-        
-        table.appendChild(tbody);
-        standardsSection.appendChild(table);
-        
-        /* Add calculator section */
-        const calculatorSection = document.createElement('div');
-        calculatorSection.className = 'calculator-section';
-        
-        const calculatorTitle = document.createElement('h4');
-        calculatorTitle.textContent = 'Calculate Your Target Weight';
-        calculatorSection.appendChild(calculatorTitle);
-        
-        const calculatorDescription = document.createElement('p');
-        calculatorDescription.textContent = 'Enter your bodyweight and select your gender and target level to calculate the weight you should aim for.';
-        calculatorSection.appendChild(calculatorDescription);
-        
-        /* Create calculator form */
-        const calculatorForm = document.createElement('div');
-        calculatorForm.className = 'calculator-form';
-        
-        /* Bodyweight input */
-        const bodyweightGroup = document.createElement('div');
-        bodyweightGroup.className = 'form-group';
-        
-        const bodyweightLabel = document.createElement('label');
-        bodyweightLabel.htmlFor = 'bodyweight';
-        bodyweightLabel.textContent = 'Your Bodyweight (kg)';
-        bodyweightGroup.appendChild(bodyweightLabel);
-        
-        const bodyweightInput = document.createElement('input');
-        bodyweightInput.type = 'number';
-        bodyweightInput.id = 'bodyweight';
-        bodyweightInput.min = '30';
-        bodyweightInput.max = '200';
-        bodyweightInput.step = '0.1';
-        bodyweightInput.placeholder = 'Enter your bodyweight';
-        bodyweightGroup.appendChild(bodyweightInput);
-        
-        calculatorForm.appendChild(bodyweightGroup);
-        
-        /* Gender select */
-        const genderGroup = document.createElement('div');
-        genderGroup.className = 'form-group';
-        
-        const genderLabel = document.createElement('label');
-        genderLabel.htmlFor = 'gender';
-        genderLabel.textContent = 'Gender';
-        genderGroup.appendChild(genderLabel);
-        
-        const genderSelect = document.createElement('select');
-        genderSelect.id = 'gender';
-        
-        const maleOption = document.createElement('option');
-        maleOption.value = 'male';
-        maleOption.textContent = 'Male';
-        genderSelect.appendChild(maleOption);
-        
-        const femaleOption = document.createElement('option');
-        femaleOption.value = 'female';
-        femaleOption.textContent = 'Female';
-        genderSelect.appendChild(femaleOption);
-        
-        genderGroup.appendChild(genderSelect);
-        calculatorForm.appendChild(genderGroup);
-        
-        /* Level select */
-        const levelGroup = document.createElement('div');
-        levelGroup.className = 'form-group';
-        
-        const levelLabel = document.createElement('label');
-        levelLabel.htmlFor = 'level';
-        levelLabel.textContent = 'Target Level';
-        levelGroup.appendChild(levelLabel);
-        
-        const levelSelect = document.createElement('select');
-        levelSelect.id = 'level';
-        
-        levels.forEach(level => {
-            const levelKey = level.toLowerCase();
-            const option = document.createElement('option');
-            option.value = levelKey;
-            option.textContent = level;
-            levelSelect.appendChild(option);
-        });
-        
-        levelGroup.appendChild(levelSelect);
-        calculatorForm.appendChild(levelGroup);
-        
-        /* Calculate button */
-        const calculateButton = document.createElement('button');
-        calculateButton.id = 'calculate-button';
-        calculateButton.className = 'button primary-button';
-        calculateButton.textContent = 'Calculate';
-        calculatorForm.appendChild(calculateButton);
-        
-        /* Result container */
-        const resultContainer = document.createElement('div');
-        resultContainer.id = 'calculator-result';
-        resultContainer.className = 'calculator-result';
-        resultContainer.style.display = 'none';
-        calculatorForm.appendChild(resultContainer);
-        
-        /* Add event listener to calculate button */
-        calculateButton.addEventListener('click', () => {
-            calculateStrengthLevel(exercise);
-        });
-        
-        calculatorSection.appendChild(calculatorForm);
-        standardsSection.appendChild(calculatorSection);
-        
-        modalContent.appendChild(standardsSection);
-    }
-    
-    /* Show modal */
-    exerciseModal.style.display = 'block';
-    document.body.style.overflow = 'hidden';
-}
-
-/* Calculate strength level based on inputs */
-function calculateStrengthLevel(exercise) {
-    const bodyweight = parseFloat(document.getElementById('bodyweight').value);
-    const gender = document.getElementById('gender').value;
-    const level = document.getElementById('level').value;
-    const resultContainer = document.getElementById('calculator-result');
-    
-    /* Validate inputs */
-    if (isNaN(bodyweight) || bodyweight <= 0) {
-        alert('Please enter a valid bodyweight');
-        return;
-    }
-    
-    /* Check if standards exist for the selected gender */
-    if (!exercise.standards || !exercise.standards[gender] || !exercise.standards[gender][level]) {
-        resultContainer.innerHTML = `<h4>Result</h4><p>No standards available for ${gender} at ${level} level for this exercise.</p>`;
-        resultContainer.style.display = 'block';
-        return;
-    }
-    
-    /* Calculate target weight */
-    const ratio = exercise.standards[gender][level];
-    const targetWeight = (bodyweight * ratio).toFixed(1);
-    
-    /* Display result */
-    resultContainer.innerHTML = `
-        <h4>Result</h4>
-        <p>For a ${bodyweight} kg ${gender} to reach the <strong>${level}</strong> level:</p>
-        <p><strong>Target Weight: ${targetWeight} kg</strong></p>
-        <p>This is approximately ${ratio}× your bodyweight.</p>
-    `;
-    
-    resultContainer.style.display = 'block';
-}
-
-/* Update loading status */
-function updateLoadingStatus() {
-    const progress = (loadingProgress.loaded / loadingProgress.total) * 100;
-    loadingStatus.textContent = `Loading... ${progress.toFixed(0)}%`;
-    if (progress === 100) {
-        loader.style.display = 'none';
-    }
-}
-
-/* Update UI after each file is loaded */
-function updateUI() {
-    populateFilterOptions();
     applyFilters();
 }

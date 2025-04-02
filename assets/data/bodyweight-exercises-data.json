@@ -1,0 +1,329 @@
+{
+  "exercises": [
+    {
+      "id": "push_up",
+      "name": "Push-Up",
+      "description": "A classic bodyweight exercise that primarily targets the chest, shoulders, and triceps.",
+      "categories": ["bodyweight", "compound"],
+      "equipment": "bodyweight",
+      "difficulty": "beginner",
+      "instructions": ["Start in a plank position with hands slightly wider than shoulder-width apart", "Keep your body in a straight line from head to heels", "Lower your body until your chest nearly touches the floor", "Push yourself back up to the starting position", "Keep your core engaged throughout the movement"],
+      "muscles": [
+        {
+          "id": "pectoralis_major",
+          "name": "Pectoralis Major",
+          "activation_level": "primary"
+        },
+        {
+          "id": "triceps_brachii",
+          "name": "Triceps Brachii",
+          "activation_level": "primary"
+        },
+        {
+          "id": "anterior_deltoid",
+          "name": "Anterior Deltoid",
+          "activation_level": "primary"
+        },
+        {
+          "id": "core",
+          "name": "Core",
+          "activation_level": "secondary"
+        }
+      ]
+    },
+    {
+      "id": "pull_up",
+      "name": "Pull-Up",
+      "description": "A challenging bodyweight exercise that primarily targets the back and biceps.",
+      "categories": ["bodyweight", "compound"],
+      "equipment": "pull-up bar",
+      "difficulty": "intermediate",
+      "instructions": ["Hang from a pull-up bar with hands slightly wider than shoulder-width apart", "Start with arms fully extended", "Pull yourself up until your chin clears the bar", "Lower yourself back down with control", "Avoid swinging or using momentum"],
+      "muscles": [
+        {
+          "id": "latissimus_dorsi",
+          "name": "Latissimus Dorsi",
+          "activation_level": "primary"
+        },
+        {
+          "id": "biceps_brachii",
+          "name": "Biceps Brachii",
+          "activation_level": "primary"
+        },
+        {
+          "id": "rhomboids",
+          "name": "Rhomboids",
+          "activation_level": "secondary"
+        },
+        {
+          "id": "trapezius",
+          "name": "Trapezius",
+          "activation_level": "secondary"
+        },
+        {
+          "id": "forearms",
+          "name": "Forearms",
+          "activation_level": "secondary"
+        }
+      ]
+    },
+    {
+      "id": "bodyweight_squat",
+      "name": "Bodyweight Squat",
+      "description": "A fundamental bodyweight exercise that targets the lower body muscles.",
+      "categories": ["bodyweight", "compound", "legs"],
+      "equipment": "bodyweight",
+      "difficulty": "beginner",
+      "instructions": ["Stand with feet shoulder-width apart", "Keep your chest up and back straight", "Lower your body by bending at the knees and hips", "Continue until thighs are at least parallel to the ground", "Push through your heels to return to the starting position"],
+      "muscles": [
+        {
+          "id": "quadriceps",
+          "name": "Quadriceps",
+          "activation_level": "primary"
+        },
+        {
+          "id": "gluteus_maximus",
+          "name": "Gluteus Maximus",
+          "activation_level": "primary"
+        },
+        {
+          "id": "hamstrings",
+          "name": "Hamstrings",
+          "activation_level": "secondary"
+        },
+        {
+          "id": "adductors",
+          "name": "Adductors",
+          "activation_level": "secondary"
+        },
+        {
+          "id": "core",
+          "name": "Core",
+          "activation_level": "secondary"
+        }
+      ]
+    },
+    {
+      "id": "plank",
+      "name": "Plank",
+      "description": "An isometric core exercise that strengthens the abdominals, back, and shoulders.",
+      "categories": ["bodyweight", "core"],
+      "equipment": "bodyweight",
+      "difficulty": "beginner",
+      "instructions": ["Start in a push-up position, then bend your elbows and rest your weight on your forearms", "Keep your body in a straight line from head to heels", "Engage your core by pulling your belly button toward your spine", "Hold the position for the desired time", "Avoid sagging hips or raising your buttocks"],
+      "muscles": [
+        {
+          "id": "core",
+          "name": "Core",
+          "activation_level": "primary"
+        },
+        {
+          "id": "erector_spinae",
+          "name": "Erector Spinae",
+          "activation_level": "secondary"
+        },
+        {
+          "id": "anterior_deltoid",
+          "name": "Anterior Deltoid",
+          "activation_level": "secondary"
+        }
+      ]
+    },
+    {
+      "id": "lunge",
+      "name": "Lunge",
+      "description": "A unilateral lower body exercise that targets the quadriceps, hamstrings, and glutes.",
+      "categories": ["bodyweight", "compound", "legs"],
+      "equipment": "bodyweight",
+      "difficulty": "beginner",
+      "instructions": ["Stand with feet hip-width apart", "Take a step forward with one leg", "Lower your body until both knees are bent at approximately 90 degrees", "Your back knee should hover just above the ground", "Push through your front heel to return to the starting position", "Repeat with the other leg"],
+      "muscles": [
+        {
+          "id": "quadriceps",
+          "name": "Quadriceps",
+          "activation_level": "primary"
+        },
+        {
+          "id": "gluteus_maximus",
+          "name": "Gluteus Maximus",
+          "activation_level": "primary"
+        },
+        {
+          "id": "hamstrings",
+          "name": "Hamstrings",
+          "activation_level": "primary"
+        },
+        {
+          "id": "adductors",
+          "name": "Adductors",
+          "activation_level": "secondary"
+        },
+        {
+          "id": "core",
+          "name": "Core",
+          "activation_level": "secondary"
+        }
+      ]
+    },
+    {
+      "id": "dip",
+      "name": "Dip",
+      "description": "A bodyweight exercise that primarily targets the triceps, chest, and shoulders.",
+      "categories": ["bodyweight", "compound", "arms"],
+      "equipment": "parallel bars",
+      "difficulty": "intermediate",
+      "instructions": ["Grip parallel bars with your palms facing inward", "Lift yourself up with arms fully extended", "Lower your body by bending your elbows until your upper arms are parallel to the ground", "Push yourself back up to the starting position", "Keep your elbows close to your body for more triceps focus, or flare them out for more chest focus"],
+      "muscles": [
+        {
+          "id": "triceps_brachii",
+          "name": "Triceps Brachii",
+          "activation_level": "primary"
+        },
+        {
+          "id": "pectoralis_major",
+          "name": "Pectoralis Major",
+          "activation_level": "primary"
+        },
+        {
+          "id": "anterior_deltoid",
+          "name": "Anterior Deltoid",
+          "activation_level": "secondary"
+        },
+        {
+          "id": "core",
+          "name": "Core",
+          "activation_level": "secondary"
+        }
+      ]
+    },
+    {
+      "id": "mountain_climber",
+      "name": "Mountain Climber",
+      "description": "A dynamic bodyweight exercise that targets the core while providing cardiovascular benefits.",
+      "categories": ["bodyweight", "core", "cardio"],
+      "equipment": "bodyweight",
+      "difficulty": "beginner",
+      "instructions": ["Start in a push-up position with arms fully extended", "Keep your body in a straight line from head to heels", "Bring one knee toward your chest", "Quickly switch legs, bringing the other knee forward while extending the first leg back", "Continue alternating legs in a running motion", "Maintain a tight core throughout the exercise"],
+      "muscles": [
+        {
+          "id": "core",
+          "name": "Core",
+          "activation_level": "primary"
+        },
+        {
+          "id": "hip_flexors",
+          "name": "Hip Flexors",
+          "activation_level": "primary"
+        },
+        {
+          "id": "quadriceps",
+          "name": "Quadriceps",
+          "activation_level": "secondary"
+        },
+        {
+          "id": "anterior_deltoid",
+          "name": "Anterior Deltoid",
+          "activation_level": "secondary"
+        }
+      ]
+    },
+    {
+      "id": "burpee",
+      "name": "Burpee",
+      "description": "A full-body exercise that combines a squat, push-up, and jump for strength and cardio benefits.",
+      "categories": ["bodyweight", "compound", "cardio"],
+      "equipment": "bodyweight",
+      "difficulty": "intermediate",
+      "instructions": ["Start in a standing position", "Drop into a squat position and place your hands on the ground", "Kick your feet back into a push-up position", "Perform a push-up (optional)", "Jump your feet back to the squat position", "Jump up explosively with arms overhead", "Land and immediately begin the next repetition"],
+      "muscles": [
+        {
+          "id": "quadriceps",
+          "name": "Quadriceps",
+          "activation_level": "primary"
+        },
+        {
+          "id": "pectoralis_major",
+          "name": "Pectoralis Major",
+          "activation_level": "primary"
+        },
+        {
+          "id": "core",
+          "name": "Core",
+          "activation_level": "primary"
+        },
+        {
+          "id": "gluteus_maximus",
+          "name": "Gluteus Maximus",
+          "activation_level": "secondary"
+        },
+        {
+          "id": "triceps_brachii",
+          "name": "Triceps Brachii",
+          "activation_level": "secondary"
+        },
+        {
+          "id": "anterior_deltoid",
+          "name": "Anterior Deltoid",
+          "activation_level": "secondary"
+        }
+      ]
+    },
+    {
+      "id": "glute_bridge",
+      "name": "Glute Bridge",
+      "description": "A bodyweight exercise that targets the glutes and hamstrings.",
+      "categories": ["bodyweight", "isolation", "legs"],
+      "equipment": "bodyweight",
+      "difficulty": "beginner",
+      "instructions": ["Lie on your back with knees bent and feet flat on the floor", "Place your arms at your sides with palms facing down", "Push through your heels to lift your hips off the ground", "Squeeze your glutes at the top of the movement", "Lower your hips back to the starting position with control"],
+      "muscles": [
+        {
+          "id": "gluteus_maximus",
+          "name": "Gluteus Maximus",
+          "activation_level": "primary"
+        },
+        {
+          "id": "hamstrings",
+          "name": "Hamstrings",
+          "activation_level": "primary"
+        },
+        {
+          "id": "erector_spinae",
+          "name": "Erector Spinae",
+          "activation_level": "secondary"
+        },
+        {
+          "id": "core",
+          "name": "Core",
+          "activation_level": "secondary"
+        }
+      ]
+    },
+    {
+      "id": "russian_twist",
+      "name": "Russian Twist",
+      "description": "A core exercise that targets the obliques and abdominal muscles.",
+      "categories": ["bodyweight", "isolation", "core"],
+      "equipment": "bodyweight",
+      "difficulty": "beginner",
+      "instructions": ["Sit on the floor with knees bent and feet either flat or elevated", "Lean back slightly to engage your core", "Clasp your hands together in front of your chest", "Rotate your torso to one side, bringing your hands toward the floor", "Rotate to the opposite side in a controlled motion", "Continue alternating sides"],
+      "muscles": [
+        {
+          "id": "obliques",
+          "name": "Obliques",
+          "activation_level": "primary"
+        },
+        {
+          "id": "rectus_abdominis",
+          "name": "Rectus Abdominis",
+          "activation_level": "primary"
+        },
+        {
+          "id": "hip_flexors",
+          "name": "Hip Flexors",
+          "activation_level": "secondary"
+        }
+      ]
+    }
+  ]
+}
