@@ -59,15 +59,27 @@ export const handler = async (event, context) => {
         // Continue execution, we'll handle missing data later
       }
       
-      // If we found comment data, process it regardless of merge status
-      if (commentData) {
-        console.log('Processing comment data extracted from merge request description');
-        return await processCommentData(commentData);
+      /* Check if the merge request is in 'merged' state before processing comment data */
+      if (mergeStatus === 'merged' && commentData) {
+        /* Check if this is the initial merge action or a comment on an already merged request */
+        if (mergeAction === 'merge') {
+          console.log('Processing comment data from newly merged request');
+          return await processCommentData(commentData);
+        } else {
+          console.log(`Skipping processing for action '${mergeAction}' on already merged request`);
+          return {
+            statusCode: 200,
+            body: JSON.stringify({
+              message: `Webhook received for action '${mergeAction}' on already merged request`,
+              status: 'skipped'
+            })
+          };
+        }
       }
       
-      // If no comment data found and not merged, just return success
+      // If not merged or no comment data found, log and return success
       if (mergeStatus !== 'merged') {
-        console.log(`Merge request is not in 'merged' state (current: ${mergeStatus}) and no comment data found. Skipping notification.`);
+        console.log(`Merge request is not in 'merged' state (current: ${mergeStatus}). Skipping notification.`);
         
         // If it's a closed or rejected merge request, send admin notification
         if (['closed', 'rejected'].includes(mergeStatus)) {
