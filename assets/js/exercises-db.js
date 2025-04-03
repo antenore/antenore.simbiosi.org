@@ -85,7 +85,7 @@ function initializeExerciseDatabase() {
     /* Check for cached data first */
     try {
         const cachedData = loadFromCache();
-        if (cachedData && cachedData.exercises && cachedData.exercises.length > 0) {
+        if (cachedData && cachedData.exercises && Array.isArray(cachedData.exercises) && cachedData.exercises.length > 0) {
             processAllCachedData(cachedData);
             return;
         }
@@ -109,6 +109,10 @@ function initializeExerciseDatabase() {
         updateUI();
         /* Cache the data for future use */
         saveToCache();
+    }).catch(error => {
+        console.error('Error loading exercise files:', error);
+        loadingStatus.textContent = 'Error loading data. Please try again.';
+        loadingIndicator.style.display = 'none';
     });
 }
 
@@ -156,7 +160,7 @@ function saveToCache() {
 
         /* Store in localStorage */
         localStorage.setItem('exerciseDbCache', JSON.stringify(cacheData));
-        cacheIndicator.textContent = 'Loaded from cache';
+        cacheIndicator.textContent = 'Cache updated';
         console.log('Exercise data saved to cache');
     } catch (error) {
         console.error('Error saving to cache:', error);
@@ -190,21 +194,31 @@ function loadFromCache() {
 /* Process all cached data */
 function processAllCachedData(cachedData) {
     /* Restore exercises */
-    allExercises = cachedData.exercises;
+    allExercises = cachedData.exercises || [];
 
     /* Restore filter sets */
-    categories = new Set(cachedData.categories || []);
-    muscles = new Set(cachedData.muscles || []);
-    equipment = new Set(cachedData.equipment || []);
-    difficulties = new Set(cachedData.difficulties || []);
+    try {
+        categories = new Set(Array.isArray(cachedData.categories) ? cachedData.categories : []);
+        muscles = new Set(Array.isArray(cachedData.muscles) ? cachedData.muscles : []);
+        equipment = new Set(Array.isArray(cachedData.equipment) ? cachedData.equipment : []);
+        difficulties = new Set(Array.isArray(cachedData.difficulties) ? cachedData.difficulties : []);
+    } catch (error) {
+        console.error('Error restoring filter sets from cache:', error);
+        /* Initialize empty sets if there's an error */
+        categories = new Set();
+        muscles = new Set();
+        equipment = new Set();
+        difficulties = new Set();
+    }
 
     /* Update UI with cached data */
-    loadingStatus.textContent = 'Loaded from cache';
-    cacheIndicator.textContent = 'Loaded from cache';
     updateUI();
-
+    cacheIndicator.textContent = 'Loaded from cache';
+    console.log('Data loaded from cache');
+    
     /* Hide loader */
     loadingIndicator.style.display = 'none';
+    loadingStatus.textContent = '';
 }
 
 /* Process exercise data from a source */

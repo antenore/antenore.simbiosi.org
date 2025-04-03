@@ -58,18 +58,18 @@ If you find my content, open-source contributions, or technical guides helpful, 
     flex: 1 1 300px;
     padding: 1.5rem;
     border-radius: 8px;
-    background-color: var(--accent);
+    background-color: var(--accent) !important;
     box-shadow: var(--elevation-2);
     text-align: center;
 }
 
 .support-option h3 {
-    color: white !important;
+    color: var(--primary) !important;
     margin-top: 0;
 }
 
 .support-option p {
-    color: white !important;
+    color: var(--primary) !important;
     margin-bottom: 1.5rem;
 }
 
@@ -104,13 +104,14 @@ If you find my content, open-source contributions, or technical guides helpful, 
 }
 
 .codeium-button {
-    background-color: white;
-    color: var(--accent) !important;
+    background-color: var(--accent);
+    color: var(--background) !important;
 }
 
 .codeium-button:hover,
 .codeium-button:focus {
     background-color: #f0f0f0;
+    color: var(--accent) !important;
 }
 
 .support-message {
