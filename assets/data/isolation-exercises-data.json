@@ -24,7 +24,25 @@
           "name": "Forearms",
           "activation_level": "secondary"
         }
-      ]
+      ],
+      "strength_standards": {
+        "male": {
+          "level_type": "multiplier",
+          "beginner": 0.15,
+          "novice": 0.25,
+          "intermediate": 0.35,
+          "advanced": 0.45,
+          "elite": 0.55
+        },
+        "female": {
+          "level_type": "multiplier",
+          "beginner": 0.1,
+          "novice": 0.15,
+          "intermediate": 0.25,
+          "advanced": 0.35,
+          "elite": 0.45
+        }
+      }
     },
     {
       "id": "tricep_pushdown",
@@ -45,7 +63,25 @@
           "name": "Forearms",
           "activation_level": "secondary"
         }
-      ]
+      ],
+      "strength_standards": {
+        "male": {
+          "level_type": "multiplier",
+          "beginner": 0.2,
+          "novice": 0.3,
+          "intermediate": 0.4,
+          "advanced": 0.5,
+          "elite": 0.6
+        },
+        "female": {
+          "level_type": "multiplier",
+          "beginner": 0.15,
+          "novice": 0.2,
+          "intermediate": 0.3,
+          "advanced": 0.4,
+          "elite": 0.5
+        }
+      }
     },
     {
       "id": "lateral_raise",
@@ -71,7 +107,25 @@
           "name": "Trapezius",
           "activation_level": "secondary"
         }
-      ]
+      ],
+      "strength_standards": {
+        "male": {
+          "level_type": "multiplier",
+          "beginner": 0.1,
+          "novice": 0.15,
+          "intermediate": 0.2,
+          "advanced": 0.25,
+          "elite": 0.3
+        },
+        "female": {
+          "level_type": "multiplier",
+          "beginner": 0.05,
+          "novice": 0.1,
+          "intermediate": 0.15,
+          "advanced": 0.2,
+          "elite": 0.25
+        }
+      }
     },
     {
       "id": "leg_extension",
@@ -87,7 +141,25 @@
           "name": "Quadriceps",
           "activation_level": "primary"
         }
-      ]
+      ],
+      "strength_standards": {
+        "male": {
+          "level_type": "multiplier",
+          "beginner": 0.3,
+          "novice": 0.4,
+          "intermediate": 0.6,
+          "advanced": 0.7,
+          "elite": 0.8
+        },
+        "female": {
+          "level_type": "multiplier",
+          "beginner": 0.2,
+          "novice": 0.3,
+          "intermediate": 0.4,
+          "advanced": 0.5,
+          "elite": 0.6
+        }
+      }
     },
     {
       "id": "leg_curl",
@@ -108,13 +180,31 @@
           "name": "Calves",
           "activation_level": "secondary"
         }
-      ]
+      ],
+      "strength_standards": {
+        "male": {
+          "level_type": "multiplier",
+          "beginner": 0.3,
+          "novice": 0.4,
+          "intermediate": 0.6,
+          "advanced": 0.7,
+          "elite": 0.8
+        },
+        "female": {
+          "level_type": "multiplier",
+          "beginner": 0.2,
+          "novice": 0.3,
+          "intermediate": 0.4,
+          "advanced": 0.5,
+          "elite": 0.6
+        }
+      }
     },
     {
       "id": "chest_fly",
       "name": "Chest Fly",
       "description": "An isolation exercise that targets the pectoral muscles using dumbbells or a cable machine.",
-      "categories": ["isolation", "chest"],
+      "categories": ["isolation", "chest", "push"],
       "equipment": ["dumbbell", "cable"],
       "difficulty": "intermediate",
       "instructions": ["Lie on a flat bench with a dumbbell in each hand", "Extend your arms above your chest with palms facing each other", "Lower the weights in an arc motion until you feel a stretch in your chest", "Keep a slight bend in your elbows throughout the movement", "Return to the starting position by bringing the weights back together"],
@@ -129,7 +219,25 @@
           "name": "Anterior Deltoid",
           "activation_level": "secondary"
         }
-      ]
+      ],
+      "strength_standards": {
+        "male": {
+          "level_type": "multiplier",
+          "beginner": 0.15,
+          "novice": 0.25,
+          "intermediate": 0.35,
+          "advanced": 0.45,
+          "elite": 0.55
+        },
+        "female": {
+          "level_type": "multiplier",
+          "beginner": 0.1,
+          "novice": 0.15,
+          "intermediate": 0.25,
+          "advanced": 0.3,
+          "elite": 0.35
+        }
+      }
     },
     {
       "id": "calf_raise",
@@ -150,7 +258,25 @@
           "name": "Soleus",
           "activation_level": "primary"
         }
-      ]
+      ],
+      "strength_standards": {
+        "male": {
+          "level_type": "multiplier",
+          "beginner": 0.3,
+          "novice": 0.4,
+          "intermediate": 0.6,
+          "advanced": 0.7,
+          "elite": 0.8
+        },
+        "female": {
+          "level_type": "multiplier",
+          "beginner": 0.2,
+          "novice": 0.3,
+          "intermediate": 0.4,
+          "advanced": 0.5,
+          "elite": 0.6
+        }
+      }
     },
     {
       "id": "face_pull",
@@ -181,7 +307,25 @@
           "name": "Rotator Cuff",
           "activation_level": "secondary"
         }
-      ]
+      ],
+      "strength_standards": {
+        "male": {
+          "level_type": "multiplier",
+          "beginner": 0.15,
+          "novice": 0.25,
+          "intermediate": 0.35,
+          "advanced": 0.45,
+          "elite": 0.55
+        },
+        "female": {
+          "level_type": "multiplier",
+          "beginner": 0.1,
+          "novice": 0.15,
+          "intermediate": 0.25,
+          "advanced": 0.3,
+          "elite": 0.35
+        }
+      }
     },
     {
       "id": "lat_pulldown",
@@ -212,7 +356,25 @@
           "name": "Posterior Deltoid",
           "activation_level": "secondary"
         }
-      ]
+      ],
+      "strength_standards": {
+        "male": {
+          "level_type": "multiplier",
+          "beginner": 0.3,
+          "novice": 0.4,
+          "intermediate": 0.6,
+          "advanced": 0.7,
+          "elite": 0.8
+        },
+        "female": {
+          "level_type": "multiplier",
+          "beginner": 0.2,
+          "novice": 0.3,
+          "intermediate": 0.4,
+          "advanced": 0.5,
+          "elite": 0.6
+        }
+      }
     },
     {
       "id": "seated_row",
@@ -243,7 +405,25 @@
           "name": "Biceps Brachii",
           "activation_level": "secondary"
         }
-      ]
+      ],
+      "strength_standards": {
+        "male": {
+          "level_type": "multiplier",
+          "beginner": 0.3,
+          "novice": 0.4,
+          "intermediate": 0.6,
+          "advanced": 0.7,
+          "elite": 0.8
+        },
+        "female": {
+          "level_type": "multiplier",
+          "beginner": 0.2,
+          "novice": 0.3,
+          "intermediate": 0.4,
+          "advanced": 0.5,
+          "elite": 0.6
+        }
+      }
     }
   ]
 }

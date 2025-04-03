@@ -4,7 +4,7 @@
       "id": "barbell_squat",
       "name": "Barbell Squat",
       "description": "A compound lower-body exercise that primarily develops quadriceps, hamstrings, and glutes strength while engaging the entire body for stability.",
-      "category": "compound",
+      "categories": ["compound", "legs"],
       "equipment": "barbell",
       "difficulty": "intermediate",
       "instructions": "1. Position a barbell on a rack at approximately shoulder height\n2. Step under the bar and position it across your upper back/traps (high bar) or lower on your rear delts (low bar)\n3. Grasp the bar with a comfortable grip and unrack it\n4. Step back from the rack with feet shoulder-width or slightly wider apart\n5. Initiate the movement by breaking at the hips and knees simultaneously\n6. Lower until thighs are at least parallel to the ground (or lower depending on mobility)\n7. Drive through your heels to return to the starting position\n8. Keep your chest up and back neutral throughout the movement",
@@ -43,19 +43,19 @@
       "strength_standards": {
         "male": {
           "level_type": "multiplier",
-          "beginner": 0.75,
-          "novice": 1.25,
-          "intermediate": 1.75,
+          "beginner": 1.0,
+          "novice": 1.5,
+          "intermediate": 2.0,
           "advanced": 2.25,
-          "elite": 2.75
+          "elite": 2.5
         },
         "female": {
           "level_type": "multiplier",
-          "beginner": 0.5,
-          "novice": 0.75,
-          "intermediate": 1.25,
-          "advanced": 1.75,
-          "elite": 2.25
+          "beginner": 0.7,
+          "novice": 1.0,
+          "intermediate": 1.3,
+          "advanced": 1.6,
+          "elite": 1.8
         }
       }
     },
@@ -63,7 +63,7 @@
       "id": "deadlift",
       "name": "Deadlift",
       "description": "A fundamental compound movement that works the entire posterior chain, developing overall strength and power from the ground up.",
-      "category": "compound",
+      "categories": ["compound", "back", "legs"],
       "equipment": "barbell",
       "difficulty": "intermediate",
       "instructions": "1. Position yourself with feet hip-width apart, with the barbell over midfoot\n2. Hinge at the hips and grip the bar just outside your legs\n3. Lower your hips and set your back in a neutral position\n4. Take a deep breath, brace your core, and engage your lats\n5. Drive through your heels, pushing the floor away while keeping the bar close to your body\n6. As the bar passes your knees, drive your hips forward\n7. Stand tall at the top, with shoulders back and hips fully extended\n8. Return the weight to the floor by hinging at the hips and controlling the descent",
@@ -120,16 +120,16 @@
           "beginner": 1.0,
           "novice": 1.5,
           "intermediate": 2.0,
-          "advanced": 2.5,
-          "elite": 3.0
+          "advanced": 2.25,
+          "elite": 2.5
         },
         "female": {
           "level_type": "multiplier",
-          "beginner": 0.75,
+          "beginner": 0.7,
           "novice": 1.0,
-          "intermediate": 1.5,
-          "advanced": 2.0,
-          "elite": 2.5
+          "intermediate": 1.3,
+          "advanced": 1.6,
+          "elite": 1.8
         }
       }
     },
@@ -137,7 +137,7 @@
       "id": "bench_press",
       "name": "Bench Press",
       "description": "A fundamental upper-body compound exercise that develops chest, shoulder, and triceps strength.",
-      "category": "compound",
+      "categories": ["compound", "chest", "push"],
       "equipment": "barbell",
       "difficulty": "intermediate",
       "instructions": "1. Lie on a flat bench with feet firmly planted on the ground\n2. Position your eyes directly under the barbell\n3. Grip the bar slightly wider than shoulder-width apart\n4. Unrack the bar and position it over your chest with arms extended\n5. Lower the bar with control to mid-chest level\n6. Touch the chest lightly without bouncing\n7. Press the bar back up to the starting position, extending your arms fully\n8. Keep your shoulders retracted and back flat against the bench throughout",
@@ -176,19 +176,19 @@
       "strength_standards": {
         "male": {
           "level_type": "multiplier",
-          "beginner": 0.5,
-          "novice": 0.75,
+          "beginner": 0.6,
+          "novice": 0.8,
           "intermediate": 1.0,
-          "advanced": 1.5,
-          "elite": 2.0
+          "advanced": 1.25,
+          "elite": 1.5
         },
         "female": {
           "level_type": "multiplier",
           "beginner": 0.3,
           "novice": 0.5,
-          "intermediate": 0.75,
-          "advanced": 1.0,
-          "elite": 1.5
+          "intermediate": 0.7,
+          "advanced": 0.85,
+          "elite": 1.0
         }
       }
     },
@@ -196,14 +196,19 @@
       "id": "overhead_press",
       "name": "Overhead Press",
       "description": "A compound upper-body movement that targets the shoulders, upper chest, and triceps while engaging the core for stability.",
-      "category": "compound",
+      "categories": ["compound", "shoulders", "push"],
       "equipment": "barbell",
       "difficulty": "intermediate",
-      "instructions": "1. Start with the barbell racked at shoulder height\n2. Grip the bar with hands just outside shoulder width\n3. Unrack the bar and position it at the front of your shoulders\n4. Engage your core and slightly tuck your pelvis to maintain a neutral spine\n5. Press the bar directly overhead, moving your head slightly back as the bar passes your face\n6. At the top, the bar should be directly over your shoulders and mid-foot\n7. Lower the bar with control back to the starting position at your shoulders\n8. Keep your elbows under the bar throughout the movement",
+      "instructions": "1. Set up a barbell at shoulder height in a rack\n2. Grip the bar with hands just outside shoulder width\n3. Unrack the bar and step back, feet shoulder-width apart\n4. Position the bar on the front of your shoulders, elbows pointing down and forward\n5. Brace your core and slightly tuck your chin\n6. Press the bar overhead, moving your head back slightly as the bar passes your face\n7. Continue pressing until your arms are fully extended overhead\n8. Lower the bar with control back to the starting position",
       "muscles": [
         {
-          "id": "deltoids",
-          "name": "Deltoids",
+          "id": "anterior_deltoid",
+          "name": "Anterior Deltoid",
+          "activation_level": "primary"
+        },
+        {
+          "id": "lateral_deltoid",
+          "name": "Lateral Deltoid",
           "activation_level": "primary"
         },
         {
@@ -222,11 +227,6 @@
           "activation_level": "secondary"
         },
         {
-          "id": "serratus_anterior",
-          "name": "Serratus Anterior",
-          "activation_level": "secondary"
-        },
-        {
           "id": "core",
           "name": "Core",
           "activation_level": "secondary"
@@ -235,19 +235,19 @@
       "strength_standards": {
         "male": {
           "level_type": "multiplier",
-          "beginner": 0.3,
-          "novice": 0.5,
-          "intermediate": 0.7,
-          "advanced": 0.9,
-          "elite": 1.2
+          "beginner": 0.6,
+          "novice": 0.8,
+          "intermediate": 1.0,
+          "advanced": 1.25,
+          "elite": 1.5
         },
         "female": {
           "level_type": "multiplier",
-          "beginner": 0.2,
-          "novice": 0.3,
-          "intermediate": 0.5,
-          "advanced": 0.7,
-          "elite": 0.9
+          "beginner": 0.3,
+          "novice": 0.5,
+          "intermediate": 0.7,
+          "advanced": 0.85,
+          "elite": 1.0
         }
       }
     },
@@ -255,7 +255,7 @@
       "id": "barbell_row",
       "name": "Barbell Row",
       "description": "A compound back exercise that strengthens the entire posterior chain with emphasis on the upper and mid-back muscles.",
-      "category": "compound",
+      "categories": ["compound", "back", "pull"],
       "equipment": "barbell",
       "difficulty": "intermediate",
       "instructions": "1. Stand with feet shoulder-width apart, barbell on the floor in front of you\n2. Hinge at the hips to grip the bar with hands slightly wider than shoulder width\n3. Keep your back flat and maintain a slight bend in the knees\n4. Lift the bar off the ground, keeping your torso angled at approximately 45 degrees\n5. Pull the bar towards your lower ribcage/upper abs\n6. Squeeze your shoulder blades together at the top\n7. Lower the bar with control back to the starting position\n8. Maintain a strong, stable core and neutral spine throughout",
@@ -312,16 +312,16 @@
           "beginner": 0.5,
           "novice": 0.7,
           "intermediate": 0.9,
-          "advanced": 1.2,
-          "elite": 1.5
+          "advanced": 1.1,
+          "elite": 1.2
         },
         "female": {
           "level_type": "multiplier",
           "beginner": 0.3,
-          "novice": 0.5,
-          "intermediate": 0.7,
-          "advanced": 0.9,
-          "elite": 1.1
+          "novice": 0.4,
+          "intermediate": 0.6,
+          "advanced": 0.7,
+          "elite": 0.8
         }
       }
     },
@@ -329,7 +329,7 @@
       "id": "pull_up",
       "name": "Pull-Up",
       "description": "A compound bodyweight exercise that builds upper body strength with focus on the back, biceps, and shoulders.",
-      "category": "compound",
+      "categories": ["compound", "back", "pull", "bodyweight"],
       "equipment": "bodyweight",
       "difficulty": "intermediate",
       "instructions": "1. Hang from a pull-up bar with hands slightly wider than shoulder-width apart, palms facing away\n2. Start from a dead hang with arms fully extended\n3. Engage your core and pull your shoulder blades down and back\n4. Pull your body up until your chin clears the bar\n5. Focus on driving your elbows down towards your hips\n6. Lower yourself with control back to the starting position\n7. Maintain tension throughout the movement\n8. Avoid excessive swinging or kipping",
@@ -399,7 +399,7 @@
           "beginner": 1,
           "novice": 3,
           "intermediate": 7,
-          "advanced": 10,
+          "advanced": 12,
           "elite": 15
         }
       }
@@ -408,7 +408,7 @@
       "id": "dip",
       "name": "Dip",
       "description": "A compound bodyweight exercise that targets the chest, triceps, and shoulders while requiring significant core stability.",
-      "category": "compound",
+      "categories": ["compound", "chest", "push", "bodyweight"],
       "equipment": "bodyweight",
       "difficulty": "intermediate",
       "instructions": "1. Position yourself between parallel bars with arms fully extended\n2. Maintain an upright posture or lean slightly forward (more forward lean shifts emphasis to chest)\n3. Lower your body by bending at the elbows until they reach about 90 degrees\n4. Keep your shoulders down and away from your ears throughout the movement\n5. Push through the palms to extend the elbows and return to the starting position\n6. Maintain control throughout the exercise\n7. Keep core engaged to prevent excessive swinging\n8. For chest emphasis, lean forward; for triceps emphasis, stay more upright",
@@ -472,7 +472,7 @@
       "id": "barbell_lunge",
       "name": "Barbell Lunge",
       "description": "A compound lower-body exercise that develops unilateral strength, balance, and coordination.",
-      "category": "compound",
+      "categories": ["compound", "legs", "unilateral"],
       "equipment": "barbell",
       "difficulty": "intermediate",
       "instructions": "1. Place a barbell across your upper back, resting on your trapezius muscles\n2. Stand upright with feet hip-width apart\n3. Take a controlled step forward, making a stride roughly the length of your leg\n4. Lower your body by flexing the front knee until your rear knee nearly touches the ground\n5. Keep your torso upright and core engaged throughout the movement\n6. Drive through the heel of your front foot to return to the starting position\n7. Complete all reps on one leg before switching, or alternate legs\n8. Maintain proper alignment with knee tracking over the toe",
@@ -536,7 +536,7 @@
       "id": "barbell_hip_thrust",
       "name": "Barbell Hip Thrust",
       "description": "A compound exercise that isolates and maximizes glute activation while also working the hamstrings and lower back.",
-      "category": "compound",
+      "categories": ["compound", "glutes", "legs"],
       "equipment": "barbell",
       "difficulty": "intermediate",
       "instructions": "1. Sit on the ground with your upper back against a bench, knees bent and feet flat on the floor\n2. Place a padded barbell across your hips\n3. Roll the bar into position just above your pelvis\n4. Drive through your heels, extending your hips upward\n5. At the top position, your body should form a straight line from shoulders to knees\n6. Squeeze your glutes at the top of the movement\n7. Lower your hips back to the starting position with control\n8. Keep your chin tucked and spine neutral throughout the exercise",
@@ -595,7 +595,7 @@
       "id": "front_squat",
       "name": "Front Squat",
       "description": "A compound lower-body exercise that places greater emphasis on the quadriceps while reducing stress on the lower back compared to back squats.",
-      "category": "compound",
+      "categories": ["compound", "legs"],
       "equipment": "barbell",
       "difficulty": "intermediate",
       "instructions": "1. Position a barbell on a rack at upper chest height\n2. Step under the bar and position it across the front of your shoulders\n3. Create a secure 'rack' position with elbows high and shoulders supporting the bar\n4. Unrack the bar and step back with feet shoulder-width apart\n5. Initiate the movement by breaking at the hips and knees simultaneously\n6. Maintain an upright torso as you descend until thighs are at least parallel to floor\n7. Drive through your heels to return to the starting position\n8. Keep your elbows high throughout the movement to prevent the bar from rolling forward",
@@ -639,19 +639,19 @@
       "strength_standards": {
         "male": {
           "level_type": "multiplier",
-          "beginner": 0.5,
-          "novice": 0.8,
-          "intermediate": 1.25,
-          "advanced": 1.75,
-          "elite": 2.25
+          "beginner": 0.8,
+          "novice": 1.2,
+          "intermediate": 1.6,
+          "advanced": 2.0,
+          "elite": 2.2
         },
         "female": {
           "level_type": "multiplier",
-          "beginner": 0.4,
-          "novice": 0.6,
-          "intermediate": 1.0,
-          "advanced": 1.4,
-          "elite": 1.8
+          "beginner": 0.6,
+          "novice": 0.9,
+          "intermediate": 1.2,
+          "advanced": 1.5,
+          "elite": 1.7
         }
       }
     }

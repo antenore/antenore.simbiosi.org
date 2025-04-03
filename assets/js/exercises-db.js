@@ -24,6 +24,7 @@ let equipmentFilters;
 let difficultyFilters;
 let applyFiltersButton;
 let clearFiltersButton;
+let clearCacheButton;
 let resultsCount;
 let loadingStatus;
 let loadingIndicator;
@@ -32,6 +33,11 @@ let exerciseModal;
 let closeModal;
 let modalTitle;
 let modalContentContainer;
+let weightInput;
+let weightUnitSelect;
+let genderSelect;
+let userWeight = 0;
+let weightUnit = 'kg';
 
 /* Exercise data sources */
 const exerciseSources = [
@@ -44,44 +50,83 @@ const exerciseSources = [
 /* Initialize the application */
 document.addEventListener('DOMContentLoaded', function() {
     /* Get DOM elements */
-    initializeDOMReferences();
+    if (!getDomElements()) {
+        console.error('Failed to initialize DOM elements');
+        return;
+    }
     /* Initialize database */
     initializeExerciseDatabase();
 });
 
-/* Initialize DOM references */
-function initializeDOMReferences() {
-    /* Search and filters */
+/* Get DOM elements */
+function getDomElements() {
+    cacheIndicator = document.getElementById('cache-indicator');
     searchInput = document.getElementById('search-input');
     categoryFilters = document.getElementById('category-filters');
     muscleFilters = document.getElementById('muscle-filters');
     equipmentFilters = document.getElementById('equipment-filters');
     difficultyFilters = document.getElementById('difficulty-filters');
-    
-    /* Buttons */
     applyFiltersButton = document.getElementById('apply-filters');
     clearFiltersButton = document.getElementById('clear-filters');
-    
-    /* Results and loading */
+    clearCacheButton = document.getElementById('clear-cache-button');
     resultsCount = document.getElementById('results-count');
     loadingStatus = document.getElementById('loading-status');
     loadingIndicator = document.getElementById('loading');
     exerciseGrid = document.getElementById('exercise-grid');
-    cacheIndicator = document.getElementById('cache-indicator');
-    
-    /* Modal */
     exerciseModal = document.getElementById('exercise-modal');
     closeModal = document.getElementById('close-modal');
     modalTitle = document.getElementById('modal-title');
     modalContentContainer = document.getElementById('modal-content-container');
+    weightInput = document.getElementById('user-weight');
+    weightUnitSelect = document.getElementById('weight-unit');
+    genderSelect = document.getElementById('user-gender');
+
+    /* Check if all required elements exist */
+    if (!cacheIndicator || !searchInput || !categoryFilters || !muscleFilters ||
+        !equipmentFilters || !difficultyFilters || !applyFiltersButton ||
+        !clearFiltersButton || !resultsCount || !loadingStatus || !loadingIndicator ||
+        !exerciseGrid || !exerciseModal || !closeModal || !modalTitle ||
+        !modalContentContainer) {
+        console.error('Required DOM elements not found');
+        return false;
+    }
+    
+    /* Initialize weight and gender variables */
+    if (weightInput && weightUnitSelect && genderSelect) {
+        /* Load saved values */
+        const savedWeight = localStorage.getItem('exerciseDbUserWeight');
+        const savedUnit = localStorage.getItem('exerciseDbWeightUnit');
+        const savedGender = localStorage.getItem('exerciseDbUserGender');
+        
+        if (savedWeight) {
+            weightInput.value = savedWeight;
+            userWeight = parseFloat(savedWeight);
+        }
+        
+        if (savedUnit) {
+            weightUnitSelect.value = savedUnit;
+            weightUnit = savedUnit;
+        }
+        
+        if (savedGender) {
+            genderSelect.value = savedGender;
+        }
+    } else {
+        console.warn('User details elements not found in the DOM');
+    }
+
+    return true;
 }
 
-/* Initialize the exercise database with progressive loading */
+/* Initialize database */
 function initializeExerciseDatabase() {
     /* Show loading indicators */
     loadingIndicator.style.display = 'block';
     loadingStatus.textContent = 'Loading exercise data...';
 
+    /* Reset exercise array to prevent duplicates */
+    allExercises = [];
+    
     /* Check for cached data first */
     try {
         const cachedData = loadFromCache();
@@ -105,10 +150,8 @@ function initializeExerciseDatabase() {
     });
 
     Promise.all(loadPromises).then(() => {
-        /* All files loaded, update UI */
-        updateUI();
-        /* Cache the data for future use */
-        saveToCache();
+        /* All files loaded, process data and update UI */
+        processAllData();
     }).catch(error => {
         console.error('Error loading exercise files:', error);
         loadingStatus.textContent = 'Error loading data. Please try again.';
@@ -151,6 +194,7 @@ function saveToCache() {
         /* Convert Sets to Arrays for storage */
         const cacheData = {
             timestamp: Date.now(),
+            version: 1, // Increment this when making schema changes
             exercises: allExercises,
             categories: Array.from(categories),
             muscles: Array.from(muscles),
@@ -179,8 +223,12 @@ function loadFromCache() {
         const cacheAge = now - timestamp;
         const cacheMaxAge = 24 * 60 * 60 * 1000; // 24 hours
 
-        if (cacheAge > cacheMaxAge) {
-            console.log('Cache expired, fetching fresh data');
+        /* Force cache refresh if categories have been updated */
+        const cacheVersion = cachedData.version || 0;
+        const currentVersion = 1; // Increment this when making schema changes
+        
+        if (cacheAge > cacheMaxAge || cacheVersion < currentVersion) {
+            console.log('Cache expired or version outdated, fetching fresh data');
             return null;
         }
 
@@ -195,6 +243,20 @@ function loadFromCache() {
 function processAllCachedData(cachedData) {
     /* Restore exercises */
     allExercises = cachedData.exercises || [];
+    
+    /* Remove duplicate exercises based on ID */
+    const uniqueExercises = [];
+    const exerciseIds = new Set();
+    
+    allExercises.forEach(exercise => {
+        if (!exerciseIds.has(exercise.id)) {
+            exerciseIds.add(exercise.id);
+            uniqueExercises.push(exercise);
+        }
+    });
+    
+    /* Replace with deduplicated array */
+    allExercises = uniqueExercises;
 
     /* Restore filter sets */
     try {
@@ -555,9 +617,6 @@ function showExerciseDetails(exercise) {
         musclesTitle.textContent = 'Muscles Worked';
         musclesSection.appendChild(musclesTitle);
         
-        const musclesContainer = document.createElement('div');
-        musclesContainer.className = 'tags-container';
-        
         /* Group muscles by activation level */
         const primaryMuscles = [];
         const secondaryMuscles = [];
@@ -649,9 +708,137 @@ function showExerciseDetails(exercise) {
         modalContentContainer.appendChild(equipmentSection);
     }
     
+    /* Strength Standards */
+    if (exercise.strength_standards) {
+        const strengthSection = document.createElement('div');
+        strengthSection.className = 'modal-section';
+        
+        const strengthTitle = document.createElement('h3');
+        strengthTitle.textContent = 'Strength Standards';
+        strengthSection.appendChild(strengthTitle);
+        
+        /* Use the global variables for weight and unit */
+        /* Get current gender selection */
+        const gender = genderSelect ? genderSelect.value : 'male';
+        
+        if (!userWeight || userWeight <= 0) {
+            const noWeightText = document.createElement('p');
+            noWeightText.textContent = 'Enter your weight above to see strength standards for this exercise.';
+            strengthSection.appendChild(noWeightText);
+        } else {
+            const standards = calculateStrengthStandards(exercise, gender);
+            
+            if (standards) {
+                const table = document.createElement('table');
+                table.className = 'strength-standards-table';
+                
+                /* Create header row */
+                const headerRow = document.createElement('tr');
+                const levelHeader = document.createElement('th');
+                levelHeader.textContent = 'Level';
+                headerRow.appendChild(levelHeader);
+                
+                const valueHeader = document.createElement('th');
+                valueHeader.textContent = standards.unit === 'reps' ? 'Repetitions' : `Weight (${standards.unit})`;
+                headerRow.appendChild(valueHeader);
+                
+                table.appendChild(headerRow);
+                
+                /* Create rows for each level */
+                const levels = ['beginner', 'novice', 'intermediate', 'advanced', 'elite'];
+                levels.forEach(level => {
+                    if (standards[level]) {
+                        const row = document.createElement('tr');
+                        
+                        const levelCell = document.createElement('td');
+                        levelCell.textContent = level.charAt(0).toUpperCase() + level.slice(1);
+                        row.appendChild(levelCell);
+                        
+                        const valueCell = document.createElement('td');
+                        valueCell.textContent = standards[level];
+                        row.appendChild(valueCell);
+                        
+                        table.appendChild(row);
+                    }
+                });
+                
+                strengthSection.appendChild(table);
+                
+                /* Add note about calculation */
+                const noteText = document.createElement('p');
+                noteText.className = 'strength-note';
+                if (standards.unit === 'reps') {
+                    noteText.textContent = `Based on typical progression for ${gender}s.`;
+                } else {
+                    noteText.textContent = `Based on a body weight of ${userWeight} ${weightUnit} for ${gender}s.`;
+                }
+                strengthSection.appendChild(noteText);
+            } else {
+                const noStandardsText = document.createElement('p');
+                noStandardsText.textContent = 'No strength standards available for this exercise.';
+                strengthSection.appendChild(noStandardsText);
+            }
+        }
+        
+        modalContentContainer.appendChild(strengthSection);
+    }
+    
     /* Show the modal */
     exerciseModal.style.display = 'block';
     document.body.style.overflow = 'hidden';
+}
+
+/* Handle weight input and unit changes */
+/* Calculate strength standards based on user weight */
+function calculateStrengthStandards(exercise, gender) {
+    if (!exercise.strength_standards || !exercise.strength_standards[gender]) {
+        return null;
+    }
+    
+    /* Get user weight in kg */
+    let weightInKg = userWeight;
+    if (weightUnit === 'lbs') {
+        weightInKg = userWeight / 2.20462; // Convert lbs to kg
+    }
+    
+    /* If no weight entered, return null */
+    if (!weightInKg || weightInKg <= 0) {
+        return null;
+    }
+    
+    const standards = exercise.strength_standards[gender];
+    const result = {};
+    
+    /* Handle different types of standards */
+    if (standards.level_type === 'multiplier') {
+        /* For multiplier type, multiply user weight by the standard */
+        result.beginner = Math.round(weightInKg * standards.beginner);
+        result.novice = Math.round(weightInKg * standards.novice);
+        result.intermediate = Math.round(weightInKg * standards.intermediate);
+        result.advanced = Math.round(weightInKg * standards.advanced);
+        result.elite = Math.round(weightInKg * standards.elite);
+        result.unit = 'kg';
+        
+        /* Convert to lbs if needed */
+        if (weightUnit === 'lbs') {
+            result.beginner = Math.round(result.beginner * 2.20462);
+            result.novice = Math.round(result.novice * 2.20462);
+            result.intermediate = Math.round(result.intermediate * 2.20462);
+            result.advanced = Math.round(result.advanced * 2.20462);
+            result.elite = Math.round(result.elite * 2.20462);
+            result.unit = 'lbs';
+        }
+    } else if (standards.level_type === 'reps') {
+        /* For reps type, just use the standard values directly */
+        result.beginner = standards.beginner;
+        result.novice = standards.novice;
+        result.intermediate = standards.intermediate;
+        result.advanced = standards.advanced;
+        result.elite = standards.elite;
+        result.unit = 'reps';
+    }
+    
+    return result;
 }
 
 /* Update loading status */
@@ -708,34 +895,60 @@ function populateCheckboxList(element, items, prefix) {
 
 /* Set up event listeners */
 function setupEventListeners() {
-    /* Search input with debounce */
-    searchInput.addEventListener('input', debounce(() => {
+    /* Search input */
+    searchInput.addEventListener('input', debounce(function() {
         applyFilters();
     }, 300));
-
-    /* Apply filters button */
-    applyFiltersButton.addEventListener('click', () => {
+    
+    /* Filter buttons */
+    applyFiltersButton.addEventListener('click', function() {
         applyFilters();
     });
-
-    /* Clear filters button */
-    clearFiltersButton.addEventListener('click', () => {
+    
+    clearFiltersButton.addEventListener('click', function() {
         clearFilters();
     });
-
-    /* Close modal */
-    closeModal.addEventListener('click', () => {
+    
+    clearCacheButton.addEventListener('click', function() {
+        localStorage.removeItem('exerciseDbCache');
+        cacheIndicator.textContent = 'Cache cleared';
+        console.log('Cache cleared');
+        initializeExerciseDatabase();
+    });
+    
+    /* Modal close */
+    closeModal.addEventListener('click', function() {
         exerciseModal.style.display = 'none';
         document.body.style.overflow = 'auto';
     });
-
+    
     /* Close modal when clicking outside */
-    window.addEventListener('click', (event) => {
+    window.addEventListener('click', function(event) {
         if (event.target === exerciseModal) {
             exerciseModal.style.display = 'none';
             document.body.style.overflow = 'auto';
         }
     });
+    
+    /* Weight and gender inputs */
+    if (weightInput && weightUnitSelect && genderSelect) {
+        weightInput.addEventListener('input', function() {
+            userWeight = parseFloat(this.value) || 0;
+            /* Save to localStorage */
+            localStorage.setItem('exerciseDbUserWeight', userWeight);
+        });
+        
+        weightUnitSelect.addEventListener('change', function() {
+            weightUnit = this.value;
+            /* Save to localStorage */
+            localStorage.setItem('exerciseDbWeightUnit', weightUnit);
+        });
+        
+        genderSelect.addEventListener('change', function() {
+            /* Save to localStorage */
+            localStorage.setItem('exerciseDbUserGender', this.value);
+        });
+    }
 }
 
 /* Debounce function to limit how often a function can be called */
@@ -766,4 +979,36 @@ function clearFilters() {
 
     /* Apply filters (show all) */
     applyFilters();
+}
+
+/* Process all loaded data and update UI */
+function processAllData() {
+    /* Remove duplicate exercises based on ID */
+    const uniqueExercises = [];
+    const exerciseIds = new Set();
+    
+    allExercises.forEach(exercise => {
+        if (!exerciseIds.has(exercise.id)) {
+            exerciseIds.add(exercise.id);
+            uniqueExercises.push(exercise);
+        }
+    });
+    
+    /* Replace with deduplicated array */
+    allExercises = uniqueExercises;
+    
+    /* Sort exercises by name */
+    allExercises.sort((a, b) => a.name.localeCompare(b.name));
+
+    /* Update UI */
+    updateUI();
+    cacheIndicator.textContent = 'Fresh data loaded';
+    console.log('All data loaded and processed');
+
+    /* Save to cache */
+    saveToCache();
+
+    /* Hide loader */
+    loadingIndicator.style.display = 'none';
+    loadingStatus.textContent = '';
 }

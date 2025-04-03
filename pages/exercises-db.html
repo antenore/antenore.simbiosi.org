@@ -39,9 +39,31 @@ description: Interactive database of exercises with filtering and strength stand
           </ul>
         </div>
       </div>
-      <div class="filter-buttons">
-        <button id="apply-filters" class="button primary-button">Apply Filters</button>
-        <button id="clear-filters" class="button secondary-button">Clear Filters</button>
+      <div class="filter-section">
+        <div class="filter-title">Actions</div>
+        <div class="action-buttons">
+          <button id="apply-filters" class="button primary-button">Apply Filters</button>
+          <button id="clear-filters" class="button secondary-button">Clear Filters</button>
+          <button id="clear-cache-button" class="button secondary-button">Clear Cache</button>
+        </div>
+      </div>
+      <div class="weight-input-container">
+        <div class="filter-title">Your Details</div>
+        <div class="weight-input-wrapper">
+          <input type="number" id="user-weight" min="1" max="500" placeholder="Enter weight">
+          <select id="weight-unit">
+            <option value="kg">kg</option>
+            <option value="lbs">lbs</option>
+          </select>
+        </div>
+        <div class="gender-selector">
+          <label for="user-gender">Gender:</label>
+          <select id="user-gender">
+            <option value="male">Male</option>
+            <option value="female">Female</option>
+          </select>
+        </div>
+        <p class="weight-help-text">Used for strength standards calculation</p>
       </div>
     </section>
 

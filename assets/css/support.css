@@ -1,0 +1,77 @@
+/* Support page styling */
+
+.support-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    margin: 2rem 0;
+}
+
+.support-option {
+    flex: 1 1 300px;
+    padding: 1.5rem;
+    border-radius: 8px;
+    background-color: var(--accent) !important;
+    box-shadow: var(--elevation-2);
+    text-align: center;
+}
+
+.support-option h3 {
+    color: var(--primary) !important;
+    margin-top: 0;
+}
+
+.support-option p {
+    color: var(--primary) !important;
+    margin-bottom: 1.5rem;
+}
+
+.support-button {
+    display: inline-block;
+    padding: 0.6rem 1.2rem;
+    margin-top: 0.5rem;
+    border-radius: 4px;
+    font-weight: bold;
+    text-decoration: none !important;
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+    background-color: var(--background);
+}
+
+.support-button:hover,
+.support-button:focus {
+    transform: translateY(-2px);
+    box-shadow: var(--elevation-2);
+    text-decoration: none !important;
+    background-color: #f0f0f0;
+    color: var(--accent) !important;
+}
+
+.coffee-button {
+    background-color: #FFDD00;
+    color: #000000 !important;
+}
+
+.coffee-button:hover,
+.coffee-button:focus {
+    background-color: #E5C700;
+    color: var(--accent) !important;
+}
+
+.codeium-button {
+    background-color: var(--accent);
+    color: var(--background) !important;
+}
+
+.codeium-button:hover,
+.codeium-button:focus {
+    background-color: #f0f0f0;
+    color: var(--accent) !important;
+}
+
+.support-message {
+    text-align: center;
+    margin: 2rem 0;
+    font-style: italic;
+    color: var(--text);
+}
