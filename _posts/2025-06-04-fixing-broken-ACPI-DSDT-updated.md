@@ -24,6 +24,7 @@ keywords:
     - iasl linux
     - acpi override linux
 image: /assets/images/acpi-dsdt-guide.webp
+headerImage: true
 canonical_url: https://antenore.simbiosi.org/fixing-broken-acpi-dsdt-linux/
 ---
 
