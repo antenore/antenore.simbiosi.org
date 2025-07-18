@@ -1,0 +1,12 @@
+.DS_Store
+_site
+.sass-cache
+Gemfile.lock
+.bundle
+vendor/
+ctags
+node_modules
+package-lock.json
+package.json
+.vscode
+.vscode/settings.json
