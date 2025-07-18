@@ -4,6 +4,7 @@ layout: null
 /*
  * SolarBlog - Minimalist Black & White Theme with Material Design Touches
  * Based on the original SolarCV theme with major updates for accessibility and simplicity
+ * Version: 2.0 - Modern Responsive Layout
  */
 
 // Import normalize first for consistent cross-browser rendering
@@ -70,9 +71,12 @@ layout: null
   --breakpoint-tablet: 1050px;
   --breakpoint-content: 780px;
 
-  // Layout dimensions
-  --content-width-normal: 560px;
-  --content-width-large: 810px;
+  // Layout dimensions - Modern responsive approach
+  --content-width-narrow: 65ch;        // ~520px - optimal for reading
+  --content-width-normal: 75ch;        // ~600px - normal content
+  --content-width-wide: 90ch;          // ~720px - wide content
+  --content-width-full: min(95vw, 1200px); // Full width for apps
+  --container-padding: clamp(1rem, 2vw, 2rem);
   --spacing-unit: 1rem;
 }
 
@@ -192,33 +196,65 @@ a {
   }
 }
 
-// Layout
+// Modern Layout System
 .wrapper {
-  height: 100%;
-  width: 100%;
-}
-
-.normal {
-  width: 100%;
-  max-width: 800px;
-  margin: 0 auto;
-}
-
-.large {
-  width: 100%;
-  max-width: 1000px;
-  margin: 0 auto;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
 }
 
 .content-container {
+  flex: 1;
   width: 100%;
-  max-width: var(--content-width);
+  max-width: none; /* Remove width constraint - let content decide */
   margin: 0 auto;
-  padding: var(--space-2) 0;
+  padding: 0 var(--container-padding);
 }
 
+// Content type specific widths
 .content {
+  width: 100%;
+  margin: 0 auto;
   padding: var(--space-2) 0;
+  
+  // Default content width (good for most pages)
+  &.page {
+    max-width: var(--content-width-normal);
+  }
+  
+  // Blog posts - optimized for reading
+  &.post {
+    max-width: var(--content-width-narrow);
+  }
+  
+  // Wide layouts for apps/tools
+  &.wide {
+    max-width: var(--content-width-full) !important;
+  }
+  
+  // Projects page - bit wider for project cards
+  &.projects {
+    max-width: var(--content-width-wide);
+  }
+}
+
+// Responsive adjustments - mobile first
+@media screen and (max-width: 768px) {
+  .content-container {
+    padding: 0 var(--space-1);
+  }
+  
+  .content {
+    padding: var(--space-1) 0;
+    
+    &.page, &.post, &.wide, &.projects {
+      max-width: none; // Full width on mobile
+    }
+  }
+}
+
+// Additional content styling
+.content {
   background-color: var(--background);
   line-height: var(--line-height);
   transition: background-color 0.3s ease;
@@ -336,8 +372,8 @@ a {
     list-style: none;
     padding: 0;
     margin: 0 auto;
-    width: 90%;
-    max-width: var(--content-width);
+    width: 100%;
+    max-width: min(95vw, 1200px);
     justify-content: flex-start;
   }
   
@@ -406,7 +442,8 @@ a {
   .nav-home {
     .list {
       justify-content: space-between;
-      width: 95%;
+      width: 100%;
+      max-width: 95vw;
     }
   }
   
@@ -468,9 +505,9 @@ a {
   border-top: 1px solid var(--border);
   
   .container {
-    max-width: var(--content-width);
+    max-width: min(95vw, 1200px); /* Allow full width */
     margin: 0 auto;
-    padding: 0 var(--space-2);
+    padding: 0 var(--container-padding);
   }
   
   a {

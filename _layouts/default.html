@@ -110,20 +110,20 @@ layout: compress
     <!-- Include cookie consent banner -->
     {% include cookie-consent.html %}
 
-    <div class="wrapper {% if site.width == "normal" %}normal{% elsif site.width == "large" %}large{% endif %}">
+    <div class="wrapper">
+        <!-- Unified header for all pages -->
+        {% include header.html %}
+
+        <!-- Enhanced navigation -->
+        {% include nav.html %}
+
         <div class="content-container">
-            <!-- Unified header for all pages -->
-            {% include header.html %}
-
-            <!-- Enhanced navigation -->
-            {% include nav.html %}
-
-            <main id="main-content" class="content {% if page.layout == "post" %}post{% else %}page{% endif %} {{ page.title | slugify }}">
+            <main id="main-content" class="content {% if page.layout == "post" %}post{% else %}page{% endif %} {{ page.title | slugify }}{% if page.wide %} wide{% endif %}">
                 {{ content }}
             </main>
-
-            {% include footer.html %}
         </div>
+
+        {% include footer.html %}
     </div>
 
     <!-- Theme toggle script -->

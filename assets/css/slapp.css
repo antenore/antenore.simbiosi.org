@@ -1,28 +1,39 @@
-:root {
+/* StrengthLog Analyzer - Inherit theme from main site */
+.strengthlog-analyzer-content {
     --primary-color: #2563eb;
     --primary-hover: #1d4ed8;
     --success-color: #10b981;
     --warning-color: #f59e0b;
     --danger-color: #ef4444;
-    --background: #f8fafc;
-    --card-background: #ffffff;
-    --text-primary: #1e293b;
-    --text-secondary: #64748b;
-    --border-color: #e2e8f0;
-    --shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
-    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    /* Use main site's theme variables */
+    --background: var(--background);
+    --card-background: var(--background-alt);
+    --text-primary: var(--text-main);
+    --text-secondary: var(--text-light);
+    --border-color: var(--border);
+    --shadow: var(--elevation-1);
+    --shadow-lg: var(--elevation-2);
 }
 
-@media (prefers-color-scheme: dark) {
-    :root {
-        --background: #0f172a;
-        --card-background: #1e293b;
-        --text-primary: #f1f5f9;
-        --text-secondary: #94a3b8;
-        --border-color: #334155;
-        --shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.3), 0 1px 2px 0 rgba(0, 0, 0, 0.2);
-        --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.3), 0 4px 6px -2px rgba(0, 0, 0, 0.2);
-    }
+/* Dark theme support using main site's theme classes */
+.dark-theme .strengthlog-analyzer-content {
+    --background: var(--background);
+    --card-background: var(--background-alt);
+    --text-primary: var(--text-main);
+    --text-secondary: var(--text-light);
+    --border-color: var(--border);
+    --shadow: var(--elevation-1);
+    --shadow-lg: var(--elevation-2);
+}
+
+.light-theme .strengthlog-analyzer-content {
+    --background: var(--background);
+    --card-background: var(--background-alt);
+    --text-primary: var(--text-main);
+    --text-secondary: var(--text-light);
+    --border-color: var(--border);
+    --shadow: var(--elevation-1);
+    --shadow-lg: var(--elevation-2);
 }
 
 * {
@@ -31,16 +42,16 @@
     box-sizing: border-box;
 }
 
-body {
+/* Remove body styles - inherit from main site */
+.strengthlog-analyzer-content {
     font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
     background-color: var(--background);
     color: var(--text-primary);
     line-height: 1.6;
-    min-height: 100vh;
 }
 
-.container {
-    max-width: 1200px;
+.strengthlog-analyzer-content .container {
+    max-width: 100%;
     margin: 0 auto;
     padding: 20px;
 }
