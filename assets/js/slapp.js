@@ -289,10 +289,13 @@ function parseWorkoutText(text) {
         // Match exercise pattern: Exercise Name: sets x weight (PR!), sets x weight
         const exerciseMatch = line.match(/^(.+?):\s+(.+)$/);
         if (exerciseMatch) {
-            let exerciseName = exerciseMatch[1].replace(/["']/g, '').trim();
+            let exerciseName = exerciseMatch[1].trim();
             
-            // Clean up exercise name - remove notes in quotes
+            // Clean up exercise name - remove notes in quotes first (before removing quote characters)
             exerciseName = exerciseName.replace(/\s*"[^"]*"\s*/g, '').trim();
+            
+            // Remove any remaining quote characters
+            exerciseName = exerciseName.replace(/["']/g, '').trim();
             
             const setsData = exerciseMatch[2];
             
