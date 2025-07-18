@@ -1,0 +1,21 @@
+User-agent: *
+Disallow: /_data/
+Disallow: /_includes/
+Disallow: /_layouts/
+Disallow: /_sass/
+Disallow: /_site/
+Disallow: /*.yml$
+Disallow: /*.json$
+Disallow: /*.lock$
+
+# Allow specific content
+Allow: /assets/css/*.css
+Allow: /assets/js/*.js
+Allow: /assets/images/
+Allow: /blog/
+Allow: /about/
+Allow: /projects/
+Allow: /posts/
+
+# Sitemap location
+Sitemap: https://antenore.simbiosi.org/sitemap.xml

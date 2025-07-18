@@ -1,0 +1,355 @@
+/* Critical CSS for fast initial page rendering - Material Design Influenced */
+
+/* CSS Variables for theming */
+:root {
+    /* Light Mode */
+    --primary: #000000;     /* Primary text (black) */
+    --secondary: #333333;   /* Secondary text (dark gray, better contrast) */
+    --accent: #0066cc;      /* Links (accessible blue with better contrast) */
+    --accent-hover: #0055aa; /* Darker blue for hover states */
+    --text-main: #000000;   /* Main text color (black) */
+    --text-light: #333333;  /* Secondary text color (dark gray) */
+    --background: #FFFFFF;  /* Main background (white) */
+    --background-alt: #F5F5F5; /* Secondary background (very light gray) */
+    --border: #DDDDDD;      /* Border color (light gray) */
+    
+    /* Material Design variables */
+    --elevation-1: 0 1px 3px rgba(0,0,0,0.12), 0 1px 2px rgba(0,0,0,0.24);
+    --elevation-2: 0 3px 6px rgba(0,0,0,0.15), 0 2px 4px rgba(0,0,0,0.12);
+    --border-radius: 4px;
+    --transition-speed: 0.2s;
+    
+    /* Spacing system (8px grid) */
+    --space-1: 0.5rem;  /* 8px */
+    --space-2: 1rem;    /* 16px */
+    --space-3: 1.5rem;  /* 24px */
+    --space-4: 2rem;    /* 32px */
+    --space-5: 3rem;    /* 48px */
+    
+    /* Typography */
+    --font-sans: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    --font-mono: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, Courier, monospace;
+    --font-weight-normal: 400;
+    --font-weight-bold: 700;
+    --line-height: 1.5;
+    
+    /* Container widths */
+    --content-width: 800px;
+    --wide-width: 1200px;
+}
+
+/* Dark theme variables */
+.dark-theme {
+    --primary: #FFFFFF;     /* Primary text (white) */
+    --secondary: #CCCCCC;   /* Secondary text (light gray) */
+    --accent: #4D9FFF;      /* Links (lighter blue for dark mode) */
+    --accent-hover: #599FFF; /* Lighter blue for hover states in dark mode */
+    --text-main: #FFFFFF;   /* Main text color (white) */
+    --text-light: #CCCCCC;  /* Secondary text color (light gray) */
+    --background: #121212;  /* Main background (dark gray) */
+    --background-alt: #1E1E1E; /* Secondary background (slightly lighter dark gray) */
+    --border: #333333;      /* Border color (dark gray) */
+}
+
+/* Basic styles to avoid flash of unstyled content */
+html, body {
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-sans);
+    font-size: 62.5%;
+}
+
+body {
+    background: var(--background);
+    color: var(--text-main);
+    font-size: 1.6rem;
+    line-height: 1.5;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.wrapper {
+    width: 90%;
+    max-width: var(--content-width);
+    margin: 0 auto;
+    padding: 0 var(--space-2);
+}
+
+/* Improved Header Styling */
+.header-wrapper {
+    position: relative;
+    padding: var(--space-4) 0;
+}
+
+.header {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-start;
+    gap: var(--space-4);
+    margin-bottom: var(--space-3);
+}
+
+.header-content {
+    flex: 1;
+    min-width: 250px;
+}
+
+.header .title {
+    font-size: 3.2rem;
+    margin: 0 0 var(--space-1);
+    color: var(--primary);
+    font-weight: var(--font-weight-bold);
+    line-height: 1.2;
+}
+
+.header .description {
+    font-size: 1.8rem;
+    margin: 0;
+    color: var(--secondary);
+    font-weight: var(--font-weight-normal);
+    line-height: 1.4;
+}
+
+/* Improved Avatar Styling */
+.selfie {
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    background-color: var(--border);
+    clip-path: circle();
+    object-fit: cover;
+    display: block;
+    box-shadow: var(--elevation-1);
+    border: 3px solid var(--background);
+    transition: transform 0.3s ease;
+}
+
+.selfie:hover {
+    transform: scale(1.05);
+}
+
+/* Navigation - fully responsive fluid design */
+.nav-home {
+    width: 100%;
+    margin-bottom: var(--space-4);
+    background-color: var(--background-alt);
+    border-bottom: 1px solid var(--border);
+    box-shadow: var(--elevation-1);
+}
+
+.nav-home .list {
+    display: flex;
+    flex-wrap: wrap;
+    list-style: none;
+    padding: 0;
+    margin: 0 auto;
+    width: 90%;
+    max-width: var(--content-width);
+    justify-content: flex-start;
+}
+
+.nav-home .item {
+    margin: 0;
+}
+
+.nav-home .link {
+    display: block;
+    color: var(--text-main);
+    padding: var(--space-2);
+    text-decoration: none;
+    font-weight: 500;
+    transition: background-color var(--transition-speed), color var(--transition-speed);
+    position: relative;
+    font-size: 1.6rem;
+}
+
+.nav-home .link:hover,
+.nav-home .link:focus {
+    background-color: rgba(0, 0, 0, 0.05);
+    color: var(--accent-hover);
+}
+
+.nav-home .link.active {
+    font-weight: bold;
+    color: var(--accent);
+    position: relative;
+}
+
+.nav-home .link.active::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: var(--space-2);
+    right: var(--space-2);
+    height: 3px;
+    background-color: var(--accent);
+}
+
+/* Dark theme improvements */
+.dark-theme .nav-home {
+    background-color: var(--background-alt);
+    border-bottom: 1px solid var(--border);
+}
+
+.dark-theme .nav-home .link:hover,
+.dark-theme .nav-home .link:focus {
+    background-color: rgba(255, 255, 255, 0.05);
+    color: var(--accent-hover);
+}
+
+.dark-theme .selfie {
+    border-color: var(--background);
+    box-shadow: var(--elevation-1);
+}
+
+/* Content Container */
+.content-container {
+    width: 100%;
+    max-width: var(--content-width);
+    margin: 0 auto;
+    padding: var(--space-2) 0;
+}
+
+/* Main Content Area */
+.content {
+    padding: var(--space-2) 0;
+    background-color: var(--background);
+    line-height: var(--line-height);
+    transition: background-color 0.3s ease;
+}
+
+/* Basic Typography */
+.content h1, .content h2, .content h3 {
+    color: var(--primary);
+    margin-top: var(--space-3);
+    margin-bottom: var(--space-2);
+    line-height: 1.3;
+}
+
+.content h1 {
+    font-size: 3rem;
+}
+
+.content h2 {
+    font-size: 2.4rem;
+}
+
+.content h3 {
+    font-size: 2rem;
+}
+
+/* Basic Footer */
+.footer {
+    margin: var(--space-4) 0 var(--space-2);
+    padding: var(--space-3) 0;
+    text-align: center;
+    color: var(--text-light);
+    font-size: 1.4rem;
+    border-top: 1px solid var(--border);
+}
+
+.footer .container {
+    max-width: var(--content-width);
+    margin: 0 auto;
+    padding: 0 var(--space-2);
+}
+
+.footer a {
+    color: var(--accent);
+    text-decoration: underline;
+}
+
+/* Social Links */
+.social-links {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: var(--space-1);
+    margin: var(--space-2) 0;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .nav-home .list {
+        justify-content: space-between;
+        width: 95%;
+    }
+    
+    .header {
+        justify-content: center;
+        text-align: center;
+    }
+    
+    .header-content {
+        text-align: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .nav-home .list {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    
+    .nav-home .item {
+        flex: 0 0 auto;
+        min-width: 100px;
+        text-align: center;
+    }
+    
+    .nav-home .link {
+        padding: var(--space-1) var(--space-2);
+        text-align: center;
+    }
+    
+    .header {
+        flex-direction: column;
+        gap: var(--space-2);
+    }
+    
+    .header .title {
+        font-size: 2.8rem;
+    }
+    
+    .header .description {
+        font-size: 1.6rem;
+    }
+    
+    .selfie {
+        width: 120px;
+        height: 120px;
+    }
+}
+
+@media (max-width: 768px) {
+    .content h1 {
+        font-size: 2.6rem;
+    }
+    
+    .content h2 {
+        font-size: 2.2rem;
+    }
+    
+    .content h3 {
+        font-size: 1.8rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .content h1 {
+        font-size: 2.4rem;
+    }
+    
+    .content h2 {
+        font-size: 2rem;
+    }
+    
+    .content h3 {
+        font-size: 1.7rem;
+    }
+    
+    .footer {
+        padding: var(--space-2) 0;
+    }
+}

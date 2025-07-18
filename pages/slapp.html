@@ -1,0 +1,276 @@
+---
+layout: default
+title: StrengthLog Analyzer
+permalink: /strengthlog-analyzer/
+description: Analyze your StrengthLog workout data and get detailed training insights
+---
+
+<div class="content strengthlog-analyzer">
+  <h1 class="title">{{ page.title }}</h1>
+  
+  <div class="container">
+    <div class="disclaimer">
+      <p><strong>Legal Disclaimer:</strong> This tool is an independent, unofficial analyzer for StrengthLog workout data. It is not affiliated with, endorsed by, or connected to StrengthLog AB (Sweden) or the official StrengthLog app (<a href="https://www.strengthlog.com/" target="_blank">strengthlog.com</a>). StrengthLog is a trademark of StrengthLog AB. This tool is provided for educational and personal use only. Use at your own risk.</p>
+    </div>
+
+        <!-- User Profile Section -->
+        <section class="card" id="profile-section">
+            <h2>User Profile</h2>
+            <form id="user-profile">
+                <div class="form-grid">
+                    <input type="number" placeholder="Age" id="age" min="10" max="100">
+                    <div class="weight-input-group">
+                        <input type="number" placeholder="Weight" id="weight" min="30" max="300" step="0.1">
+                        <select id="weight-unit">
+                            <option value="kg">kg</option>
+                            <option value="lbs">lbs</option>
+                        </select>
+                    </div>
+                    <div class="height-input-group">
+                        <input type="number" placeholder="Height" id="height" min="100" max="250">
+                        <select id="height-unit">
+                            <option value="cm">cm</option>
+                            <option value="in">in</option>
+                        </select>
+                    </div>
+                    <select id="training-type">
+                        <option value="HIT">HIT Training</option>
+                        <option value="volume">Volume Training</option>
+                    </select>
+                </div>
+                <div class="form-grid">
+                    <select id="units-display">
+                        <option value="metric">Display in Metric (kg)</option>
+                        <option value="imperial">Display in Imperial (lbs)</option>
+                    </select>
+                    <select id="week-start">
+                        <option value="monday">Week starts Monday</option>
+                        <option value="sunday">Week starts Sunday</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary">Save Profile</button>
+            </form>
+        </section>
+
+        <!-- Workout Input Section -->
+        <section class="card" id="input-section">
+            <h2>Add Workout Data</h2>
+            <p class="hint">Paste your StrengthLog workout data below. The analysis will update automatically!</p>
+            <form id="workout-form">
+                <textarea id="workout-input" placeholder="Paste your workout data here...
+
+Example:
+07-17-2025 08:25 AM - 09:17 AM
+Duration: 00h 52m
+Standing Cable Chest Fly: 25 x 18 (YR!), 20 x 18
+Machine Chest Press: 25 x 40.5 (PR!)
+..."></textarea>
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Add Workout</button>
+                    <button type="button" class="btn btn-secondary" id="clear-input">Clear</button>
+                    <select id="input-units">
+                        <option value="kg">Input is in kg</option>
+                        <option value="lbs">Input is in lbs</option>
+                    </select>
+                </div>
+            </form>
+        </section>
+
+        <!-- Analysis Results -->
+        <div id="results-container" style="display: none;">
+
+            <!-- Training Schedule Matrix -->
+            <section class="card">
+                <h2>📅 Training Schedule</h2>
+                <div class="table-container">
+                    <table id="schedule-table">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Day</th>
+                                <th>Duration</th>
+                                <th>Sets</th>
+                                <th>Volume</th>
+                                <th>Focus</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Volume Distribution -->
+            <section class="card">
+                <h2>💪 Volume Distribution</h2>
+                <div class="chart-grid">
+                    <div class="table-container">
+                        <table id="volume-table">
+                            <thead>
+                                <tr>
+                                    <th>Muscle Group</th>
+                                    <th>Frequency/Week</th>
+                                    <th>Total Volume</th>
+                                    <th>Balance</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="volume-chart"></canvas>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Personal Records -->
+            <section class="card">
+                <h2>🏆 Personal Records</h2>
+                <div class="table-container">
+                    <table id="pr-table">
+                        <thead>
+                            <tr>
+                                <th>Exercise</th>
+                                <th>Previous</th>
+                                <th>New PR</th>
+                                <th>Date</th>
+                                <th>Improvement</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Strength Assessment -->
+            <section class="card">
+                <h2>📊 Strength Assessment</h2>
+                <div class="table-container">
+                    <table id="strength-table">
+                        <thead>
+                            <tr>
+                                <th>Movement</th>
+                                <th>Best Performance</th>
+                                <th>BW Ratio</th>
+                                <th>Level</th>
+                                <th>Progress</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Machine Reality Check -->
+            <section class="card">
+                <h2>⚙️ Machine Reality Check</h2>
+                <p class="hint">Machine exercises adjusted to barbell equivalents for realistic strength assessment</p>
+                <div class="table-container">
+                    <table id="machine-table">
+                        <thead>
+                            <tr>
+                                <th>Exercise</th>
+                                <th>Recorded</th>
+                                <th>Machine Type</th>
+                                <th>Real Equivalent</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Progress Charts -->
+            <section class="card">
+                <h2>📈 Progress Charts</h2>
+                <div class="chart-filters">
+                    <select id="exercise-filter">
+                        <option value="">Select exercise...</option>
+                    </select>
+                </div>
+                <div class="chart-container">
+                    <canvas id="progress-chart"></canvas>
+                </div>
+            </section>
+
+            <!-- Insights -->
+            <section class="card">
+                <h2>💡 Smart Insights</h2>
+                <div id="insights-container" class="insights-grid"></div>
+            </section>
+        </div>
+
+        <!-- Data Management -->
+        <section class="card" id="data-section">
+            <h2>💾 Data Management</h2>
+            <div class="button-group">
+                <button class="btn btn-secondary" id="export-data">Export Data</button>
+                <button class="btn btn-secondary" id="import-data">Import Data</button>
+                <button class="btn btn-danger" id="clear-data">Clear All Data</button>
+            </div>
+            <input type="file" id="import-file" accept=".json" style="display: none;">
+        </section>
+    </div>
+
+    <!-- Exercise Matcher Modal -->
+    <div class="modal" id="exercise-matcher-modal">
+        <div class="modal-content">
+            <h3>🤔 Exercise Not Recognized</h3>
+            <p>Exercise: <strong id="unknown-name"></strong></p>
+
+            <div class="suggestions">
+                <h4>Suggested Matches:</h4>
+                <div id="suggestions-list"></div>
+            </div>
+
+            <div class="manual-entry">
+                <h4>Manual Classification:</h4>
+                <div class="form-grid">
+                    <select id="primary-muscle">
+                        <option value="chest">Chest</option>
+                        <option value="back">Back</option>
+                        <option value="shoulders">Shoulders</option>
+                        <option value="biceps">Biceps</option>
+                        <option value="triceps">Triceps</option>
+                        <option value="quadriceps">Quadriceps</option>
+                        <option value="hamstrings">Hamstrings</option>
+                        <option value="glutes">Glutes</option>
+                        <option value="calves">Calves</option>
+                        <option value="core">Core</option>
+                    </select>
+
+                    <select id="exercise-type">
+                        <option value="compound">Compound</option>
+                        <option value="isolation">Isolation</option>
+                    </select>
+
+                    <select id="equipment-type">
+                        <option value="barbell">Barbell</option>
+                        <option value="dumbbell">Dumbbell</option>
+                        <option value="machine">Machine</option>
+                        <option value="cable">Cable</option>
+                        <option value="bodyweight">Bodyweight</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="button-group">
+                <button class="btn btn-primary" id="save-mapping">Save Mapping</button>
+                <button class="btn btn-secondary" id="skip-exercise">Skip for Now</button>
+            </div>
+        </div>
+    </div>
+
+    <section class="support-section">
+      {% include support-section.html %}
+    </section>
+  </div>
+</div>
+
+<!-- Custom styles for the StrengthLog analyzer -->
+<link rel="stylesheet" href="/assets/css/slapp.css">
+
+<!-- Chart.js for visualizations -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<!-- JavaScript for the StrengthLog analyzer -->
+<script src="/assets/js/slapp.js" defer></script>

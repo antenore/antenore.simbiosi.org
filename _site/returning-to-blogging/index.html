@@ -1,0 +1,1897 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Google Tag Manager -->
+    <script>
+        /* Configure default consent state for GTM */
+        (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+        new Date().getTime(),event:'gtm.js'});
+        w[l].push({
+            'gtm.consent_default': {
+                'ad_storage': 'denied',
+                'analytics_storage': 'denied',
+                'functionality_storage': 'denied',
+                'personalization_storage': 'denied',
+                'security_storage': 'granted',
+                'ad_user_data': 'denied',
+                'ad_personalization': 'denied'
+            }
+        });
+        var f=d.getElementsByTagName(s)[0],
+        j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+        'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+        })(window,document,'script','dataLayer','GTM-KQ55VPD2');
+    </script>
+    <!-- End Google Tag Manager -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="author" content="Antenore Gatta">
+
+    
+        <title>Returning to Blogging: AWS Governance, ARIA, and What's Next</title>
+    
+
+    <!-- Begin Jekyll SEO tag v2.8.0 -->
+<title>Returning to Blogging: AWS Governance, ARIA, and What’s Next | Antenore Gatta</title>
+<meta name="generator" content="Jekyll v4.3.4" />
+<meta property="og:title" content="Returning to Blogging: AWS Governance, ARIA, and What’s Next" />
+<meta name="author" content="antenore" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="After a long silence, I’m back to share my journey with AWS governance, the ARIA project, and more" />
+<meta property="og:description" content="After a long silence, I’m back to share my journey with AWS governance, the ARIA project, and more" />
+<link rel="canonical" href="http://localhost:4000/returning-to-blogging/" />
+<meta property="og:url" content="http://localhost:4000/returning-to-blogging/" />
+<meta property="og:site_name" content="Antenore Gatta" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2025-03-06T00:00:00+01:00" />
+<meta name="twitter:card" content="summary" />
+<meta property="twitter:title" content="Returning to Blogging: AWS Governance, ARIA, and What’s Next" />
+<meta name="twitter:site" content="@" />
+<meta name="twitter:creator" content="@antenore" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"antenore"},"dateModified":"2025-03-06T00:00:00+01:00","datePublished":"2025-03-06T00:00:00+01:00","description":"After a long silence, I’m back to share my journey with AWS governance, the ARIA project, and more","headline":"Returning to Blogging: AWS Governance, ARIA, and What’s Next","mainEntityOfPage":{"@type":"WebPage","@id":"http://localhost:4000/returning-to-blogging/"},"url":"http://localhost:4000/returning-to-blogging/"}</script>
+<!-- End Jekyll SEO tag -->
+
+
+    <link rel="apple-touch-icon" sizes="180x180" href="http://localhost:4000/assets/images/favicon/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="http://localhost:4000/assets/images/favicon/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="http://localhost:4000/assets/images/favicon/favicon-16x16.png">
+<link rel="manifest" href="http://localhost:4000/assets/images/favicon/site.webmanifest">
+<link rel="shortcut icon" href="http://localhost:4000/assets/images/favicon/favicon.ico">
+<meta name="msapplication-TileColor" content="#2b5797">
+<meta name="theme-color" content="#ffffff">
+
+    <!-- Open Graph meta tags for better social sharing -->
+<meta property="og:title" content="Returning to Blogging: AWS Governance, ARIA, and What's Next">
+<meta property="og:type" content="article">
+<meta property="og:url" content="http://localhost:4000/returning-to-blogging/">
+<meta property="og:description" content="After a long silence, I'm back to share my journey with AWS governance, the ARIA project, and more">
+
+
+<meta property="og:image" content="http://localhost:4000assets/images/Antenore.webp">
+
+
+<meta property="og:site_name" content="">
+
+<!-- Twitter Card data -->
+<meta name="twitter:card" content="summary_large_image">
+
+<meta name="twitter:site" content="@agatta">
+<meta name="twitter:creator" content="@agatta">
+
+<meta name="twitter:title" content="Returning to Blogging: AWS Governance, ARIA, and What's Next">
+<meta name="twitter:description" content="After a long silence, I'm back to share my journey with AWS governance, the ARIA project, and more">
+
+<meta name="twitter:image" content="http://localhost:4000assets/images/Antenore.webp">
+
+
+<!-- Schema.org markup for Google+ -->
+<meta itemprop="name" content="Returning to Blogging: AWS Governance, ARIA, and What's Next">
+<meta itemprop="description" content="After a long silence, I'm back to share my journey with AWS governance, the ARIA project, and more">
+
+<meta itemprop="image" content="http://localhost:4000assets/images/Antenore.webp">
+
+
+
+    <!-- Prevent theme flickering by setting theme immediately -->
+    <script>
+        (function() {
+            try {
+                var savedTheme = localStorage.getItem('theme');
+                if (savedTheme === 'dark') {
+                    document.documentElement.classList.add('dark-theme');
+                    document.documentElement.classList.remove('light-theme');
+                } else if (savedTheme === 'light') {
+                    document.documentElement.classList.remove('dark-theme');
+                    document.documentElement.classList.add('light-theme');
+                } else {
+                    /* If no saved preference, check system preference */
+                    var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+                    if (prefersDark) {
+                        document.documentElement.classList.add('dark-theme');
+                        document.documentElement.classList.remove('light-theme');
+                    } else {
+                        document.documentElement.classList.remove('dark-theme');
+                        document.documentElement.classList.add('light-theme');
+                    }
+                    /* Save the initial theme preference */
+                    localStorage.setItem('theme', prefersDark ? 'dark' : 'light');
+                }
+            } catch (e) {
+                /*  If localStorage is not available (e.g., in private browsing mode or blocked by cookie settings)
+                    Default to system preference without saving
+                */
+                var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+                if (prefersDark) {
+                    document.documentElement.classList.add('dark-theme');
+                    document.documentElement.classList.remove('light-theme');
+                } else {
+                    document.documentElement.classList.remove('dark-theme');
+                    document.documentElement.classList.add('light-theme');
+                }
+            }
+        })();
+    </script>
+
+    <link rel="alternate" type="application/rss+xml" title="" href="http://localhost:4000/feed.xml" />
+    
+    <!-- Preconnect to external domains -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    
+    <!-- Inline critical CSS for faster rendering -->
+    <link rel="stylesheet" href="/assets/css/critical.css">
+
+    <!-- Main stylesheet with prefers-color-scheme support -->
+    <link rel="stylesheet" href="/assets/css/main.css">
+    <link rel="stylesheet" href="/assets/css/cookie-consent.css">
+    <link rel="stylesheet" href="/assets/css/accessibility.css">
+    <link rel="stylesheet" href="/assets/css/contrast-fixes.css">
+    <link rel="stylesheet" href="/assets/css/theme-switcher.css">
+    <link rel="stylesheet" href="/assets/css/icons.css">
+</head>
+<body>
+    <!-- Skip to content link for keyboard users -->
+    <a href="#main-content" class="skip-to-content">Skip to content</a>
+    
+    <!-- Google Tag Manager (noscript) -->
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KQ55VPD2"
+    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <!-- End Google Tag Manager (noscript) -->
+    
+    <!-- Include cookie consent banner -->
+    <!-- Cookie Consent Banner -->
+<div id="cookie-consent" class="cookie-consent" role="dialog" aria-labelledby="cookie-title" aria-describedby="cookie-description">
+    <div class="cookie-content">
+        <h2 id="cookie-title" class="visually-hidden">Cookie Consent</h2>
+        <p id="cookie-description">This website uses cookies to ensure you get the best experience. By continuing to browse, you agree to our use of cookies.</p>
+        <div class="cookie-buttons">
+            <button id="cookie-accept-all" class="btn-accept">Accept All</button>
+            <button id="cookie-accept-necessary" class="btn-necessary">Necessary Only</button>
+            <a href="/privacy" class="btn-more">Privacy Policy</a>
+        </div>
+    </div>
+</div>
+
+<script>
+    /* Cookie handling functions */
+    function createCookie(name, value, days) {
+        let expires = "";
+        if (days) {
+            const date = new Date();
+            date.setTime(date.getTime() + (days * 24 * 60 * 60 * 1000));
+            expires = "; expires=" + date.toUTCString();
+        }
+        document.cookie = name + "=" + value + expires + "; path=/; SameSite=Lax";
+        console.log('Cookie created:', name, value);
+    }
+
+    function readCookie(name) {
+        const nameEQ = name + "=";
+        const ca = document.cookie.split(';');
+        for (let i = 0; i < ca.length; i++) {
+            let c = ca[i];
+            while (c.charAt(0) === ' ') c = c.substring(1, c.length);
+            if (c.indexOf(nameEQ) === 0) return c.substring(nameEQ.length, c.length);
+        }
+        console.log('Cookie not found:', name);
+        return null;
+    }
+
+    /* Function to show the cookie consent banner */
+    function showCookieConsent() {
+        const cookieConsent = document.getElementById('cookie-consent');
+        if (cookieConsent) {
+            cookieConsent.style.display = 'block';
+            console.log('Cookie consent banner shown');
+        } else {
+            console.error('Cookie consent element not found');
+        }
+    }
+
+    /* Function to hide the cookie consent banner */
+    function hideCookieConsent() {
+        const cookieConsent = document.getElementById('cookie-consent');
+        if (cookieConsent) {
+            cookieConsent.style.display = 'none';
+            console.log('Cookie consent banner hidden');
+        } else {
+            console.error('Cookie consent element not found');
+        }
+    }
+
+    /* Initialize dataLayer for Google Tag Manager */
+    window.dataLayer = window.dataLayer || [];
+    
+    /* Set default consent mode - used by GTM */
+    window.dataLayer.push({
+        'event': 'default_consent',
+        'consent': {
+            'ad_storage': 'denied',
+            'analytics_storage': 'denied',
+            'functionality_storage': 'denied',
+            'personalization_storage': 'denied',
+            'ad_user_data': 'denied',       /* Required for consent mode v2 in EEA */
+            'ad_personalization': 'denied', /* Required for consent mode v2 in EEA */
+            'security_storage': 'granted'   /* Always grant security storage */
+        }
+    });
+    console.log('Default consent settings initialized for GTM');
+    
+    /* Check for existing consent */
+    const consentCookie = readCookie('cookie-consent');
+    console.log('Consent cookie value:', consentCookie);
+    
+    /* Update consent if previously given */
+    if (consentCookie === 'all') {
+        window.dataLayer.push({
+            'event': 'update_consent',
+            'consent': {
+                'ad_storage': 'granted',
+                'analytics_storage': 'granted',
+                'functionality_storage': 'granted',
+                'personalization_storage': 'granted',
+                'ad_user_data': 'granted',       /* Required for consent mode v2 in EEA */
+                'ad_personalization': 'granted'  /* Required for consent mode v2 in EEA */
+            }
+        });
+        console.log('Consent restored from cookie: all');
+    } else if (consentCookie === 'necessary') {
+        window.dataLayer.push({
+            'event': 'update_consent',
+            'consent': {
+                'ad_storage': 'denied',
+                'analytics_storage': 'denied',
+                'functionality_storage': 'granted',
+                'personalization_storage': 'denied',
+                'ad_user_data': 'denied',        /* Required for consent mode v2 in EEA */
+                'ad_personalization': 'denied'   /* Required for consent mode v2 in EEA */
+            }
+        });
+        console.log('Consent restored from cookie: necessary');
+    }
+
+    /* Function to update consent based on user choice */
+    function updateConsent(consentType) {
+        if (consentType === 'all') {
+            /* Grant consent for all storage types */
+            window.dataLayer.push({
+                'event': 'update_consent',
+                'consent': {
+                    'ad_storage': 'granted',
+                    'analytics_storage': 'granted',
+                    'functionality_storage': 'granted',
+                    'personalization_storage': 'granted',
+                    'ad_user_data': 'granted',       /* Required for consent mode v2 in EEA */
+                    'ad_personalization': 'granted'  /* Required for consent mode v2 in EEA */
+                }
+            });
+            console.log('Consent granted for all storage types');
+            createCookie('cookie-consent', 'all', 365); /* Cookie valid for 1 year */
+        } else if (consentType === 'necessary') {
+            /* Grant consent only for necessary cookies */
+            window.dataLayer.push({
+                'event': 'update_consent',
+                'consent': {
+                    'ad_storage': 'denied',
+                    'analytics_storage': 'denied',
+                    'functionality_storage': 'granted', /* Necessary for site functionality */
+                    'personalization_storage': 'denied',
+                    'ad_user_data': 'denied',        /* Required for consent mode v2 in EEA */
+                    'ad_personalization': 'denied'   /* Required for consent mode v2 in EEA */
+                }
+            });
+            console.log('Consent granted only for necessary cookies');
+            createCookie('cookie-consent', 'necessary', 365); /* Cookie valid for 1 year */
+        } else {
+            /* Deny consent for all storage types except security */
+            window.dataLayer.push({
+                'event': 'update_consent',
+                'consent': {
+                    'ad_storage': 'denied',
+                    'analytics_storage': 'denied',
+                    'functionality_storage': 'denied',
+                    'personalization_storage': 'denied',
+                    'ad_user_data': 'denied',        /* Required for consent mode v2 in EEA */
+                    'ad_personalization': 'denied'   /* Required for consent mode v2 in EEA */
+                }
+            });
+            console.log('Consent denied for all storage types');
+        }
+        return true;
+    }
+
+    /* Wait for DOM to be fully loaded */
+    document.addEventListener('DOMContentLoaded', function() {
+        console.log('DOM fully loaded');
+        
+        /* Show/hide consent banner based on cookie */
+        if (!consentCookie) {
+            showCookieConsent();
+        } else {
+            hideCookieConsent();
+        }
+
+        /* Handle accept all button click */
+        const acceptAllButton = document.getElementById('cookie-accept-all');
+        if (acceptAllButton) {
+            console.log('Accept all button found, adding click listener');
+            acceptAllButton.addEventListener('click', function() {
+                console.log('Accept all button clicked');
+                hideCookieConsent();
+                /* Update consent to grant all */
+                updateConsent('all');
+            });
+        } else {
+            console.error('Accept all button not found');
+        }
+
+        /* Handle necessary only button click */
+        const acceptNecessaryButton = document.getElementById('cookie-accept-necessary');
+        if (acceptNecessaryButton) {
+            console.log('Accept necessary button found, adding click listener');
+            acceptNecessaryButton.addEventListener('click', function() {
+                console.log('Accept necessary button clicked');
+                hideCookieConsent();
+                /* Update consent to grant only necessary */
+                updateConsent('necessary');
+            });
+        } else {
+            console.error('Accept necessary button not found');
+        }
+    });
+</script>
+
+
+    <div class="wrapper large">
+        <div class="content-container">
+            <!-- Unified header for all pages -->
+            <div class="header-wrapper">
+    <div class="theme-switcher-container">
+    <div class="theme-switcher">
+        <span class="theme-icon theme-icon-light" aria-hidden="true">☀️</span>
+        <span class="theme-label">Light</span>
+        <label class="theme-switch" for="checkbox">
+            <input type="checkbox" id="checkbox" aria-label="Switch between dark and light mode" />
+            <div class="slider" aria-hidden="true"></div>
+        </label>
+        <span class="theme-label">Dark</span>
+        <span class="theme-icon theme-icon-dark" aria-hidden="true">🌙</span>
+    </div>
+</div>
+
+<script>
+    /* Theme switcher functionality */
+    document.addEventListener('DOMContentLoaded', function() {
+        var checkbox = document.querySelector('#checkbox');
+        var savedTheme = localStorage.getItem('theme');
+        
+        /* Set initial state based on saved preference */
+        if (savedTheme === 'dark') {
+            checkbox.checked = true;
+            document.documentElement.classList.add('dark-theme');
+            document.documentElement.classList.remove('light-theme');
+        } else {
+            checkbox.checked = false;
+            document.documentElement.classList.remove('dark-theme');
+            document.documentElement.classList.add('light-theme');
+        }
+        
+        /* Handle theme toggle */
+        checkbox.addEventListener('change', function() {
+            if (this.checked) {
+                document.documentElement.classList.add('dark-theme');
+                document.documentElement.classList.remove('light-theme');
+                localStorage.setItem('theme', 'dark');
+            } else {
+                document.documentElement.classList.remove('dark-theme');
+                document.documentElement.classList.add('light-theme');
+                localStorage.setItem('theme', 'light');
+            }
+        });
+    });
+</script>
+
+    <header class="header animated" role="banner">
+        
+            <a class="link" href="http://localhost:4000/about" aria-label="About Antenore Gatta">
+                <img class="selfie" alt="Antenore Gatta" src="http://localhost:4000/assets/images/Antenore.webp" />
+            </a>
+        
+
+        <div class="header-content">
+            <h1 class="title">Antenore Gatta</h1>
+            <h2 class="description">A proud and busy Hacker, Father and Kyndrol.</h2>
+        </div>
+    </header>
+</div>
+
+            <!-- Enhanced navigation -->
+            <nav class="nav-home" aria-label="Main navigation">
+    <ul class="list">
+        <li class="item">
+            <a class="link " href="http://localhost:4000/" >Home</a>
+        </li>
+
+        
+            <li class="item">
+                <a class="link " href="http://localhost:4000/blog" >Blog</a>
+            </li>
+        
+
+        
+            <li class="item">
+                <a class="link " href="http://localhost:4000/projects" >Projects</a>
+            </li>
+        
+
+        
+            <li class="item">
+                <a class="link " href="http://localhost:4000/about" >About</a>
+            </li>
+        
+
+        
+            <li class="item">
+                <a class="link " href="https://www.linkedin.com/in/antenore/" >Résumé</a>
+            </li>
+        
+    </ul>
+</nav>
+
+            <main id="main-content" class="content post returning-to-blogging-aws-governance-aria-and-what-s-next">
+                
+
+<h1 class="title">Returning to Blogging: AWS Governance, ARIA, and What's Next</h1>
+
+<span class="date">
+    <time datetime="06-03-2025">Thursday. March 06, 2025</time>
+    
+     - <span class="reading-time" title="Estimated read time">
+    
+
+    
+        3 mins
+    
+</span>
+
+</span>
+
+
+    <div class="post-tags">
+        
+            <a class="item" href="http://localhost:4000/tags/#aws">AWS</a>
+        
+            <a class="item" href="http://localhost:4000/tags/#cloud-governance">cloud-governance</a>
+        
+            <a class="item" href="http://localhost:4000/tags/#aria">ARIA</a>
+        
+            <a class="item" href="http://localhost:4000/tags/#iam">IAM</a>
+        
+            <a class="item" href="http://localhost:4000/tags/#certification">certification</a>
+        
+    </div>
+
+
+<h2 id="breaking-the-silence">Breaking the Silence</h2>
+
+<p>It’s been quite a while since my last post. In the tech world, that’s practically an eternity - cloud services have evolved, frameworks have come and gone, and AI has fundamentally changed how we approach development and operations. Meanwhile, my work has shifted more deeply into the AWS cloud governance space, bringing new challenges and insights worth sharing.</p>
+
+<p>So, why the silence? Between managing complex AWS Organizations structures, designing multi-account security models, juggling family life with five kids, and continuing open-source contributions, something had to give. Unfortunately, it was this blog.</p>
+
+<p>But that changes now.</p>
+
+<h2 id="whats-coming-next">What’s Coming Next</h2>
+
+<p>Moving forward, I’ll be focusing on several interconnected areas that reflect my current professional journey:</p>
+
+<h3 id="1-aws-governance--security">1. AWS Governance &amp; Security</h3>
+
+<p>As a Senior Lead Cloud Governance &amp; Security Engineer, I spend my days designing and implementing security frameworks across complex AWS Organizations structures. Expect posts covering:</p>
+
+<ul>
+  <li>Service Control Policies (SCPs) - designing effective guardrails</li>
+  <li>AWS Control Tower - customizing and extending landing zones</li>
+  <li>IAM Identity Center - implementing least-privilege access patterns</li>
+  <li>Multi-account architectures - balancing security and development velocity</li>
+  <li>Cost optimization - managing spend without compromising security</li>
+</ul>
+
+<p>I’ll share real-world patterns (suitably anonymized), common pitfalls, and solutions developed through experience rather than just theory.</p>
+
+<h3 id="2-aria-ai-governance-for-development">2. ARIA: AI Governance for Development</h3>
+
+<p>I’m excited to announce my latest open-source project: <a href="https://github.com/antenore/ARIA">ARIA (Artificial Intelligence Regulation Interface &amp; Agreements)</a>.</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>ARIA is an open-source framework for defining and enforcing AI 
+participation policies in software projects. It provides a 
+standardized way to specify how AI can interact with your codebase, 
+ensuring clear boundaries and responsibilities between human and 
+AI contributors.
+</code></pre></div></div>
+
+<p>As AI assistants become more integrated into development workflows, the question of proper governance becomes critical. ARIA emerged from my work at the intersection of governance frameworks and development practices, addressing questions like:</p>
+
+<ul>
+  <li>How do we document which parts of a codebase can be modified by AI?</li>
+  <li>How can we enforce consistent guidelines for AI contributions?</li>
+  <li>What safeguards should be in place for sensitive code?</li>
+</ul>
+
+<p>I’ll be sharing the evolution of this project, practical implementation patterns, and how it relates to broader governance principles from the cloud world.</p>
+
+<h3 id="3-aws-certification-journey">3. AWS Certification Journey</h3>
+
+<p>This year, I’ll be renewing my AWS Solutions Architect certification. Rather than just studying in isolation, I’ll document parts of that journey here, focusing on:</p>
+
+<ul>
+  <li>New services and features since my last certification</li>
+  <li>Study strategies for busy professionals (and parents!)</li>
+  <li>Practical applications of certification knowledge</li>
+  <li>The evolving AWS architecture landscape</li>
+</ul>
+
+<p>This won’t be yet another “how to pass the exam” series. Instead, I’ll connect certification topics to real governance and security challenges.</p>
+
+<h2 id="the-human-element">The Human Element</h2>
+
+<p>Beyond the technical content, I want to explore the human side of cloud governance. How do we balance security with developer experience? How can we communicate complex governance concepts to non-specialists? How do we build a culture of security rather than just a set of technical controls?</p>
+
+<p>These questions matter as much as the technology itself, yet they often receive less attention.</p>
+
+<h2 id="cadence-and-commitment">Cadence and Commitment</h2>
+
+<p>I’m committing to a sustainable publishing schedule - one substantive post per month, with additional shorter updates as time allows. Quality over quantity.</p>
+
+<p>For those who’ve followed this blog over the years, you’ll recognize my patterns - deep technical dives mixed with practical insights, and occasionally a bit of powerlifting philosophy thrown in for balance.</p>
+
+<h2 id="lets-connect">Let’s Connect</h2>
+
+<p>I’d love to hear about your own governance challenges, questions about AWS security, or thoughts on the role of AI in development. Drop a comment below or reach out through <a href="https://www.linkedin.com/in/antenore/">LinkedIn</a>.</p>
+
+<p>In the meantime, back to designing SCPs and thinking about how ARIA can better protect sensitive code paths from overeager AI assistants.</p>
+
+<p>The silence is broken. Let’s talk cloud governance.</p>
+
+
+
+    <div class="blog-navigation">
+        
+            <a class="prev" href="http://localhost:4000/aria-blog-post/">&laquo; ARIA: Governing AI Participation in Software Development</a>
+        
+        
+            <a class="next" href="http://localhost:4000/no-comment/">No-Comment: Adding GitLab Support to a Static Comments Service &raquo;</a>
+        
+    </div>
+
+
+
+    <div class="related">
+    
+    
+        
+        
+            
+                
+                    
+                    <h4>Related Posts</h4>
+                    <ul>
+                    
+                    <li class="relatedPost">
+                        <a href="http://localhost:4000/blog/2025/03/taming-aws-access-key-beast-secure-cli-patterns/">AWS Access Keys and Implementing Secure CLI Access Patterns
+                        
+                        </a>
+                    </li>
+                    
+                    
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+        
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+        
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+        
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+        
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+        
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+        
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+        
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+        
+    
+        
+        
+            
+                
+                    
+                    <li class="relatedPost">
+                        <a href="http://localhost:4000/blog/2025/03/aws-marketplace-governance/">AWS Marketplace in Multi-Account Environments
+                        
+                        </a>
+                    </li>
+                    
+                    
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+        
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+        
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+        
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+        
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+        
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+        
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+        
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+        
+    
+        
+        
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+        
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+        
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+        
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+        
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+        
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+        
+    
+        
+        
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+        
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+        
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+        
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+        
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+        
+    
+        
+        
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+        
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+        
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+        
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+        
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+        
+    
+        
+        
+            
+                
+                    
+                    <li class="relatedPost">
+                        <a href="http://localhost:4000/aria-blog-post/">ARIA: Governing AI Participation in Software Development
+                        
+                        </a>
+                    </li>
+                    
+                    
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+        
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+        
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+        
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+        
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+        
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+        
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+        
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+        
+    
+        
+        
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+        
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+        
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+        
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+        
+    
+        
+        
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+        
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+        
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+        
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+        
+    
+        
+        
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+        
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+        
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+        
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+        
+    
+        
+        
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+        
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+        
+    
+        
+        
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+        
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+        
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+        
+            
+                
+            
+                
+            
+                
+            
+                
+            
+                
+            
+        
+    
+    
+        </ul>
+    
+</div>
+
+
+
+
+    <section class="author">
+    <div class="toleft">
+        <img
+            class="selfie"
+            src="http://localhost:4000/assets/images/Antenore.webp"
+            alt="Antenore Gatta"
+        />
+    </div>
+
+    <div class="toright">
+        <h4 class="name">Antenore Gatta</h4>
+        <p class="bio">A proud and busy Hacker, Father and Kyndrol</p>
+    </div>
+</section>
+
+
+
+<!-- Add social sharing buttons for blog posts -->
+<!-- Social sharing buttons for blog posts -->
+<div class="social-share">
+    <h4>Share this post</h4>
+    <ul class="share-buttons">
+        <!-- Twitter/X Share -->
+        <li>
+            <a href="https://twitter.com/intent/tweet?url=http://localhost:4000/returning-to-blogging/&text=Returning+to+Blogging%3A+AWS+Governance%2C+ARIA%2C+and+What%27s+Next&via=agatta" 
+               target="_blank" 
+               rel="noopener" 
+               aria-label="Share on Twitter/X">
+               <span class="share-icon">𝕏</span> Share on X
+            </a>
+        </li>
+        
+        <!-- LinkedIn Share -->
+        <li>
+            <a href="https://www.linkedin.com/shareArticle?mini=true&url=http://localhost:4000/returning-to-blogging/&title=Returning+to+Blogging%3A+AWS+Governance%2C+ARIA%2C+and+What%27s+Next&summary=After+a+long+silence%2C+I%27m+back+to+share+my+journey+with+AWS+governance%2C+the+ARIA+project%2C+and+more&source=" 
+               target="_blank" 
+               rel="noopener" 
+               aria-label="Share on LinkedIn">
+               <span class="share-icon">in</span> Share on LinkedIn
+            </a>
+        </li>
+        
+        <!-- Facebook Share -->
+        <li>
+            <a href="https://www.facebook.com/sharer/sharer.php?u=http://localhost:4000/returning-to-blogging/&quote=Returning+to+Blogging%3A+AWS+Governance%2C+ARIA%2C+and+What%27s+Next" 
+               target="_blank" 
+               rel="noopener" 
+               aria-label="Share on Facebook">
+               <span class="share-icon">f</span> Share on Facebook
+            </a>
+        </li>
+        
+        <!-- Reddit Share -->
+        <li>
+            <a href="https://www.reddit.com/submit?url=http://localhost:4000/returning-to-blogging/&title=Returning+to+Blogging%3A+AWS+Governance%2C+ARIA%2C+and+What%27s+Next" 
+               target="_blank" 
+               rel="noopener" 
+               aria-label="Share on Reddit">
+               <span class="share-icon">r</span> Share on Reddit
+            </a>
+        </li>
+        
+        <!-- HackerNews Share - good for technical content -->
+        <li>
+            <a href="https://news.ycombinator.com/submitlink?u=http://localhost:4000/returning-to-blogging/&t=Returning+to+Blogging%3A+AWS+Governance%2C+ARIA%2C+and+What%27s+Next" 
+               target="_blank" 
+               rel="noopener" 
+               aria-label="Share on Hacker News">
+               <span class="share-icon">Y</span> Share on Hacker News
+            </a>
+        </li>
+        
+        <!-- Email Share -->
+        <li>
+            <a href="mailto:?subject=Returning+to+Blogging%3A+AWS+Governance%2C+ARIA%2C+and+What%27s+Next&body=Check%20out%20this%20article:%20http://localhost:4000/returning-to-blogging/" 
+               rel="noopener" 
+               aria-label="Share via Email">
+                <span class="share-icon">✉</span> Share via Email
+            </a>
+        </li>
+        
+        <!-- Copy Link -->
+        <li>
+            <a href="javascript:void(0);" onclick="copyToClipboard('http://localhost:4000/returning-to-blogging/')" 
+               aria-label="Copy link to clipboard">
+                <span class="share-icon">⧉</span> Copy Link
+            </a>
+        </li>
+    </ul>
+</div>
+
+<!-- Script to copy URL to clipboard -->
+<script>
+function copyToClipboard(text) {
+    var textArea = document.createElement("textarea");
+    textArea.value = text;
+    document.body.appendChild(textArea);
+    textArea.select();
+    document.execCommand('copy');
+    document.body.removeChild(textArea);
+    
+    /* Show a temporary notification */
+    var notification = document.createElement("div");
+    notification.className = "copy-notification";
+    notification.textContent = "Link copied to clipboard!";
+    document.body.appendChild(notification);
+    
+    /* Remove notification after 2 seconds */
+    setTimeout(function() {
+        notification.style.opacity = "0";
+        setTimeout(function() {
+            document.body.removeChild(notification);
+        }, 500);
+    }, 2000);
+}
+</script>
+
+<style>
+.copy-notification {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: #333;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 4px;
+    z-index: 1000;
+    opacity: 1;
+    transition: opacity 0.5s ease;
+}
+
+.dark-theme .copy-notification {
+    background-color: #555;
+}
+</style>
+
+
+<!-- Add support section -->
+<!-- Support section for blog posts -->
+<div class="support-section">
+    <div class="support-content">
+        <h4>Did you find this article helpful?</h4>
+        <p>If you enjoyed this content and would like to support my work, you can:</p>
+        <div class="support-buttons">
+            <a href="http://localhost:4000/support/" class="support-button more-options-button" aria-label="More support options">Support Options</a>
+            <a href="https://buymeacoffee.com/f5a3yeqpu" class="support-button coffee-button" target="_blank" rel="noopener" aria-label="Buy me a coffee">Buy Me a Coffee</a>
+        </div>
+    </div>
+</div>
+
+<style>
+    /* Support section styling */
+    .support-section {
+        margin: 3rem 0 2rem 0;
+        padding: 1.5rem;
+        border-radius: 8px;
+        background-color: var(--background);
+        box-shadow: var(--elevation-2);
+        border: 1px solid var(--border);
+    }
+    
+    .support-content {
+        text-align: center;
+    }
+    
+    .support-content h4 {
+        margin-bottom: 0.75rem;
+        color: var(--primary) !important;
+        font-size: 1.3rem;
+    }
+    
+    .support-content p {
+        margin-bottom: 1.25rem;
+        font-size: 1rem;
+        color: var(--primary) !important;
+    }
+    
+    .support-buttons {
+        display: flex;
+        justify-content: center;
+        gap: 1rem;
+        flex-wrap: wrap;
+    }
+    
+    .support-button {
+        display: inline-block;
+        padding: 0.6rem 1.2rem;
+        border-radius: 4px;
+        font-weight: bold;
+        text-decoration: none !important;
+        transition: all 0.3s ease;
+        border: 2px solid transparent;
+        background-color: var(--background);
+        color: var(--accent) !important;
+    }
+    
+    .support-button:hover,
+    .support-button:focus {
+        transform: translateY(-2px);
+        box-shadow: var(--elevation-2);
+        text-decoration: none !important;
+        background-color: #f0f0f0;
+    }
+    
+    .more-options-button {
+        background-color: var(--accent) !important;
+        color: var(--background) !important;
+    }
+    
+    .more-options-button:hover,
+    .more-options-button:focus {
+        background-color: #f0f0f0;
+        border-color: var(--background);
+    }
+    
+    .coffee-button {
+        background-color: #FFDD00;
+        color: #000000 !important;
+    }
+    
+    .coffee-button:hover,
+    .coffee-button:focus {
+        background-color: #E5C700;
+    }
+    
+    /* Responsive adjustments */
+    @media (max-width: 480px) {
+        .support-buttons {
+            flex-direction: column;
+        }
+    }
+</style>
+
+
+
+    <h2>Post comment</h2>
+    <form method="POST" action="https://no-comment.antenore.workers.dev/" id="comment-form" autocomplete="off">
+        <em><a href="https://www.markdownguide.org/">Markdown</a> is allowed, HTML is not. All comments are moderated.</em>
+        <br />
+        <input name="options[redirect]" type="hidden" value="https://antenore.simbiosi.org/thanks/?from=%2Freturning-to-blogging%2F">
+        <input name="options[slug]" type="hidden" value="back-to-blogging">
+        
+        <div style="display:none;" class="checkthis">
+            <input name="website" type="text" autocomplete="off" tabindex="-1">
+        </div>
+        
+        <div style="display:none;" class="checkthis">
+            <input type="hidden" id="form-timestamp" value="1746606206">
+            
+            
+            
+            <input type="hidden" id="math-expected" value="11">
+        </div>
+        
+        <div class="challenge">
+            <label for="math-answer">Verify you're human: 7 + 4 = </label>
+            <input type="number" id="math-answer" required>
+        </div>
+        
+        <input name="fields[name]" type="text" autocomplete="off" placeholder="Name" required>
+        <br/>
+        <input name="fields[email]" type="email" autocomplete="off" placeholder="Email" required>
+        <br/>
+        <textarea rows="40" cols="80" name="fields[message]" autocomplete="off" placeholder="Message" required></textarea>
+        <br/>
+        <button type="submit">Post</button>
+    </form>
+    
+    <!-- Load email encryption script -->
+    <script src="/assets/js/email-encryption.js" defer></script>
+    
+    <!-- Add anti-spam validation script that doesn't modify the form submission -->
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const form = document.getElementById('comment-form');
+        if (!form) return;
+        
+        /* Store the expected math answer when the page loads */
+        const mathExpected = document.getElementById('math-expected');
+        const expectedValue = mathExpected ? parseInt(mathExpected.value, 10) : null;
+        
+        /* Get the RSA public key from the email-encryption.js script */
+        const publicKeyPem = `-----BEGIN PUBLIC KEY-----
+MIICIjANBgkqhkiG9w0BAQEFAAOCAg8AMIICCgKCAgEA1HkoughjOBPXuA7k5F8V
+1u3W8A2J5S66Drcp39e9gfCeAfIkaiNzxTc+AOR/4nN4n7cwO1Q5Ma2q3GcOXkdY
+BkR7Rn0MYia+FUrDch84CHFjehURYyk0ho+YqLH8M3yEBLVZ38XngrgA8ZaOi7nT
+pLpvncDNOlMnmB8EkdtCybY+FqRf1+tpsIqQPzJqYNOC3HXDI//MSBu4mCEQIFad
+QKMCDzNFv3DmKBROB5b5Na8hvq+CSztFexBvHwVbnLV4QOhDrLYRj7eKMDecEajY
+La+AqwmY8Zkwd6UbKD+8rqHVa9EPJZpd3u8KvjemnyoJoYo3E0CzscMP5vOK2B3N
+n9a1ejMFWxSmGw12Qsit5Nf6HHBAJ3CctSOMi6+gnf0jqF01altfFnmmb/BIeZa+
+TDhw7lp/P4MKH91BVESgozd6GBFoTf+YjqdFbchYrBZvUk6fiaGKyKcTINKdXJpF
+IqcfJV+pky/0HBYHaK1kdrucU5yhFmcRXLkOHs3gtcybMi0eAKZtICQ86Dc50aVH
+SalJ+DdWHnqs7xb/9fWZLaHWdUhr+8F/HHdH2Ifv7ThGh6mgrxDoOJYh045kwyxm
+q88SPCndKcYpZd4/WOhgWtRG+d2IjixcvrgZlzCIUd8zcUj7zWJN6cmY5T9NVdCC
+vkWLihGtrHqVRreErdFKlj0CAwEAAQ==
+-----END PUBLIC KEY-----`;
+        
+        /* Import the RSA public key */
+        let publicKey = null;
+        importPublicKey(publicKeyPem).then(key => {
+            publicKey = key;
+            console.log('RSA public key imported successfully');
+        }).catch(error => {
+            console.error('Error importing RSA public key:', error);
+        });
+        
+        /* Replace the form's submit event with our own handler */
+        form.addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            /* Run anti-spam checks */
+            let isValid = true;
+            
+            /* Check honeypot field */
+            const honeypot = document.querySelector('.checkthis input[name="website"]');
+            if (honeypot && honeypot.value) {
+                console.log('Honeypot triggered');
+                isValid = false;
+                return false;
+            }
+            
+            /* Check math challenge */
+            const mathAnswer = document.getElementById('math-answer');
+            if (mathAnswer && expectedValue !== null) {
+                const userAnswer = parseInt(mathAnswer.value, 10);
+                if (isNaN(userAnswer) || userAnswer !== expectedValue) {
+                    alert('Please solve the math problem correctly.');
+                    isValid = false;
+                    return false;
+                }
+            }
+            
+            /* Check timing */
+            const timestamp = document.getElementById('form-timestamp');
+            if (timestamp) {
+                const submissionTime = Math.floor(Date.now() / 1000);
+                const formLoadTime = parseInt(timestamp.value, 10);
+                const timeDiff = submissionTime - formLoadTime;
+                
+                if (timeDiff < 3) {
+                    console.log('Time check failed');
+                    isValid = false;
+                    return false;
+                }
+            }
+            
+            /* If all anti-spam checks pass, proceed with email encryption */
+            if (isValid) {
+                try {
+                    /* Get the email field */
+                    const emailField = form.querySelector('input[name="fields[email]"]');
+                    if (emailField && emailField.value && publicKey) {
+                        console.log('Encrypting email...');
+                        /* Encrypt the email */
+                        const encryptedBase64 = await encryptEmail(emailField.value, publicKey);
+                        /* Replace the email value with the encrypted version */
+                        emailField.value = encryptedBase64;
+                        console.log('Email encrypted successfully');
+                    }
+                    
+                    /* Submit the form */
+                    console.log('All checks passed, submitting form');
+                    form.submit();
+                } catch (error) {
+                    console.error('Error during form processing:', error);
+                    /* If there's an error, still submit the form */
+                    form.submit();
+                }
+            }
+        });
+        
+        /**
+         * Convert PEM format public key to a CryptoKey object
+         */
+        async function importPublicKey(pem) {
+            /* Remove header, footer, and newlines to get the base64 encoded key */
+            const pemContents = pem.replace(/(-----BEGIN PUBLIC KEY-----|-----END PUBLIC KEY-----)/g, '')
+                                  .replace(/\s/g, '');
+            
+            /* Convert base64 to ArrayBuffer */
+            const binaryDer = base64ToArrayBuffer(pemContents);
+            
+            /* Import the key */
+            return window.crypto.subtle.importKey(
+                'spki',
+                binaryDer,
+                {
+                    name: 'RSA-OAEP',
+                    hash: { name: 'SHA-256' }
+                },
+                false, /* not extractable */
+                ['encrypt'] /* can only be used for encryption */
+            );
+        }
+
+        /**
+         * Convert base64 string to ArrayBuffer
+         */
+        function base64ToArrayBuffer(base64) {
+            const binaryString = window.atob(base64);
+            const bytes = new Uint8Array(binaryString.length);
+            for (let i = 0; i < binaryString.length; i++) {
+                bytes[i] = binaryString.charCodeAt(i);
+            }
+            return bytes.buffer;
+        }
+
+        /**
+         * Encrypt email using RSA-OAEP
+         */
+        async function encryptEmail(email, publicKey) {
+            /* Convert email string to ArrayBuffer */
+            const encoder = new TextEncoder();
+            const data = encoder.encode(email);
+            
+            /* Encrypt the data */
+            const encryptedData = await window.crypto.subtle.encrypt(
+                {
+                    name: 'RSA-OAEP'
+                },
+                publicKey,
+                data
+            );
+            
+            /* Convert encrypted ArrayBuffer to base64 string */
+            return arrayBufferToBase64(encryptedData);
+        }
+
+        /**
+         * Convert ArrayBuffer to base64 string
+         */
+        function arrayBufferToBase64(buffer) {
+            const bytes = new Uint8Array(buffer);
+            let binary = '';
+            for (let i = 0; i < bytes.byteLength; i++) {
+                binary += String.fromCharCode(bytes[i]);
+            }
+            return window.btoa(binary);
+        }
+    });
+    </script>
+
+
+
+
+
+            </main>
+
+            <footer class="footer">
+    <div class="container">
+        <!-- Social links in the footer -->
+        <!-- To add more icons, find your icon here -> https://simpleicons.org/ -->
+
+<div class="social-links">
+    
+
+    
+        <a class="link" data-title="twitter.com/agatta" href="https://twitter.com/agatta" target="_blank" rel="noopener" alt="anchor link for social media twitter" aria-label="Visit our Twitter/X page">
+            <img height="24" width="24" src="https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/x.svg" alt="" aria-hidden="true" class="simple-icon" />
+        </a>
+    
+
+    
+        <a class="link" data-title="linkedin.com/in/antenore" href="https://linkedin.com/in/antenore" target="_blank" rel="noopener" alt="anchor link for social media linkedin" aria-label="Visit our LinkedIn profile">
+            <img height="24" width="24" src="https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/linkedin.svg" alt="" aria-hidden="true" class="simple-icon" />
+        </a>
+    
+
+    
+        <a class="link" data-title="github.com/antenore" href="https://github.com/antenore" target="_blank" rel="noopener" alt="anchor link for social media github" aria-label="Visit our GitHub profile">
+            <img height="24" width="24" src="https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/github.svg" alt="" aria-hidden="true" class="simple-icon" />
+        </a>
+    
+
+    
+        <a class="link" data-title="gitlab.com/antenore" href="https://gitlab.com/antenore" target="_blank" rel="noopener" alt="anchor link for social media gitlab" aria-label="Visit our GitLab profile">
+            <img height="24" width="24" src="https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/gitlab.svg" alt="" aria-hidden="true" class="simple-icon" />
+        </a>
+    
+
+    
+        <a class="link" data-title="antenore@simbiosi.org" href="mailto:antenore@simbiosi.org"  rel="noopener" alt="anchor link for email" aria-label="Send us an email">
+            <img height="24" width="24" src="https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/gmail.svg" alt="" aria-hidden="true" class="simple-icon" />
+        </a>
+    
+</div>
+
+        
+        <!-- Copyright information -->
+        <p class="copyright">
+            &copy; 2025 . All rights reserved.
+            <span class="separator">|</span>
+            <a href="http://localhost:4000/privacy-policy/" aria-label="View our privacy policy">Privacy Policy</a>
+            <span class="separator">|</span>
+            <a href="http://localhost:4000/accessibility/" aria-label="View our accessibility statement">Accessibility</a>
+            <span class="separator">|</span>
+            <a href="http://localhost:4000/support/" aria-label="Support my work">Support</a>
+        </p>
+    </div>
+</footer>
+
+        </div>
+    </div>
+
+    <!-- Theme toggle script -->
+    <script src="/assets/js/theme-toggle.js"></script>
+    <!-- Lazy loading script -->
+    <script src="/assets/js/lazy-loading.js"></script>
+    
+    <!-- Mermaid diagram support -->
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            /* Initialize Mermaid with theme detection */
+            mermaid.initialize({
+                startOnLoad: false,  /* We'll manually initialize */
+                theme: document.documentElement.classList.contains('dark-theme') ? 'dark' : 'default'
+            });
+            
+            /* Only target specific mermaid code blocks without affecting other content */
+            document.querySelectorAll('pre > code.language-mermaid').forEach(function(codeBlock) {
+                /* Create a div for mermaid */
+                const mermaidDiv = document.createElement('div');
+                mermaidDiv.className = 'mermaid';
+                mermaidDiv.innerHTML = codeBlock.textContent;
+                
+                /* Replace only the code block, not its parent containers */
+                const preElement = codeBlock.parentNode;
+                preElement.parentNode.insertBefore(mermaidDiv, preElement);
+                preElement.style.display = 'none';
+            });
+            
+            /* Initialize mermaid after we've set up the divs */
+            mermaid.init(undefined, '.mermaid');
+        });
+    </script>
+</body>
+</html>

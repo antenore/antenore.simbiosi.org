@@ -1,0 +1,198 @@
+/* Contrast fixes to meet WCAG 2.1 AA standards - Material Design influenced */
+
+/* Navigation links - overriding critical.css */
+:not(.dark-theme) .nav a,
+:not(.dark-theme) .nav-home .link {
+    color: #0066cc; /* Accessible blue with 4.5:1 contrast ratio */
+    font-weight: 600;
+    text-decoration: underline;
+}
+
+:not(.dark-theme) .nav a:hover,
+:not(.dark-theme) .nav a:focus,
+:not(.dark-theme) .nav-home .link:hover,
+:not(.dark-theme) .nav-home .link:focus {
+    color: #004c99; /* Darker on hover/focus */
+    text-decoration: underline;
+    outline: 2px solid transparent;
+    outline-offset: 2px;
+}
+
+:not(.dark-theme) .nav a[aria-current="page"],
+:not(.dark-theme) .nav-home .link.active {
+    color: #000000; /* Black for active link */
+    font-weight: 700;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    background-color: #ffffff; /* Ensuring white background for black text */
+}
+
+/* Fix for a.link.active in light mode */
+:not(.dark-theme) a.link.active {
+    color: #000000; /* Black text */
+    background-color: #ffffff; /* White background */
+    font-weight: 700;
+    border: 2px solid #0066cc; /* Border to make it stand out */
+}
+
+/* Footer links */
+footer.footer a {
+    color: #0066cc;
+    text-decoration: underline;
+    font-weight: 600;
+    transition: color var(--transition-speed) ease;
+}
+
+footer.footer a:hover,
+footer.footer a:focus {
+    color: #004c99;
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+/* See more links */
+.see-more-link {
+    color: #0066cc;
+    font-weight: 600;
+    text-decoration: underline;
+    transition: all var(--transition-speed) ease;
+    padding: var(--space-1);
+    border-radius: var(--border-radius);
+}
+
+.see-more-link:hover,
+.see-more-link:focus {
+    color: #004c99;
+    background-color: rgba(0, 102, 204, 0.1);
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+/* Social media links in footer */
+.social-links .link {
+    background-color: var(--background);
+    color: var(--text-main);
+    box-shadow: var(--elevation-1);
+}
+
+.social-links .link:hover,
+.social-links .link:focus {
+    transform: translateY(-2px);
+    box-shadow: var(--elevation-2);
+    color: var(--accent-color);
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+/* General links - overriding critical.css */
+a {
+    color: #0066cc;
+    text-decoration: underline;
+    transition: color var(--transition-speed) ease;
+}
+
+a:hover,
+a:focus {
+    color: #004c99;
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+/* Dark mode overrides */
+.dark-theme a {
+    color: #ffffff; /* Pure white text for maximum contrast */
+    text-decoration: underline;
+    text-decoration-thickness: 2px; /* Thicker underline for better visibility */
+    text-underline-offset: 2px; /* Space between text and underline */
+}
+
+.dark-theme a:hover,
+.dark-theme a:focus {
+    color: #ffffff; /* White on hover/focus for maximum contrast */
+    background-color: #0066cc; /* Solid blue background on hover for distinction */
+    text-decoration: underline;
+    border-radius: 2px; /* Rounded corners */
+}
+
+/* Fix for plain a tags and body text in footers and content areas */
+.dark-theme footer a,
+.dark-theme .content a,
+.dark-theme .footer a,
+.dark-theme p a, 
+.dark-theme li a,
+.dark-theme td a,
+.dark-theme h1 a, .dark-theme h2 a, .dark-theme h3 a, .dark-theme h4 a {
+    color: #ffffff; /* White text for maximum contrast */
+    font-weight: bold; /* Bold text for better visibility */
+}
+
+/* Body text needs more contrast in dark mode */
+.dark-theme body,
+.dark-theme p,
+.dark-theme li,
+.dark-theme div:not(.nav-home):not(.social-links) > span,
+.dark-theme td {
+    color: #ffffff; /* White text for better contrast against dark background */
+}
+
+/* Restore navigation styles with improved contrast */
+.dark-theme .nav a,
+.dark-theme .nav-home .link {
+    color: #ffffff; /* White text for maximum contrast */
+    text-decoration: underline;
+}
+
+.dark-theme .nav a:hover,
+.dark-theme .nav a:focus,
+.dark-theme .nav-home .link:hover,
+.dark-theme .nav-home .link:focus {
+    color: #ffffff; /* White for maximum contrast */
+    background-color: #0066cc; /* Blue background for hover state */
+}
+
+.dark-theme .nav a[aria-current="page"],
+.dark-theme .nav-home .link.active,
+.dark-theme a.link.active {
+    color: #ffffff; /* White for maximum contrast */
+    background-color: #0066cc; /* Blue background for active state */
+    font-weight: 700;
+    text-decoration-thickness: 2px;
+}
+
+.dark-theme .social-links .link {
+    background-color: #333333; /* Darker background for better contrast */
+    color: #ffffff; /* White text */
+    box-shadow: var(--elevation-1);
+}
+
+.dark-theme .social-links .link:hover,
+.dark-theme .social-links .link:focus {
+    background-color: #0066cc; /* Blue background on hover for consistency */
+    color: #ffffff; /* White text for maximum contrast */
+    box-shadow: var(--elevation-2);
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+/* Skip to content link - accessibility enhancement */
+.skip-link {
+    position: absolute;
+    top: -40px;
+    left: 0;
+    background: var(--accent);
+    color: white;
+    padding: var(--space-1) var(--space-2);
+    z-index: 100;
+    transition: top 0.2s ease;
+}
+
+.skip-link:focus {
+    top: 0;
+    outline: none;
+}
+
+/* Focus styles for keyboard navigation */
+*:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
