@@ -551,97 +551,107 @@ function updateTrainingSchedule() {
 
 // Calculate muscle group training frequency and volume
 function updateVolumeDistribution() {
-    const muscleVolume = {};
-    const muscleFrequency = {};
     const weeklyWorkouts = {};
     
     if (appData.workouts.length === 0) return;
     
+    // Group workouts by week
     appData.workouts.forEach(workout => {
         const date = new Date(workout.date.replace(/(\d{2})-(\d{2})-(\d{4})/, '$3-$1-$2'));
-        // Better week calculation using ISO week
         const year = date.getFullYear();
         const weekNumber = getWeekNumber(date);
         const weekKey = `${year}-W${weekNumber}`;
         
         if (!weeklyWorkouts[weekKey]) {
-            weeklyWorkouts[weekKey] = {};
+            weeklyWorkouts[weekKey] = {
+                muscleFrequency: {},
+                muscleVolume: {},
+                dates: []
+            };
         }
+        
+        weeklyWorkouts[weekKey].dates.push(date);
         
         workout.exercises.forEach(exercise => {
             const match = findBestExerciseMatch(exercise.name);
             if (match && match.primary && match.primary.length > 0) {
                 match.primary.forEach(muscle => {
-                    if (!muscleVolume[muscle]) muscleVolume[muscle] = 0;
-                    if (!weeklyWorkouts[weekKey][muscle]) weeklyWorkouts[weekKey][muscle] = 0;
+                    if (!weeklyWorkouts[weekKey].muscleFrequency[muscle]) {
+                        weeklyWorkouts[weekKey].muscleFrequency[muscle] = 0;
+                    }
+                    if (!weeklyWorkouts[weekKey].muscleVolume[muscle]) {
+                        weeklyWorkouts[weekKey].muscleVolume[muscle] = 0;
+                    }
                     
                     const exerciseVolume = exercise.sets.reduce((sum, set) => 
                         sum + (set.reps * set.weight), 0);
                     
-                    muscleVolume[muscle] += exerciseVolume;
-                    weeklyWorkouts[weekKey][muscle]++;
+                    weeklyWorkouts[weekKey].muscleVolume[muscle] += exerciseVolume;
+                    weeklyWorkouts[weekKey].muscleFrequency[muscle]++;
                 });
             }
         });
     });
     
-    // Calculate frequency per week based on actual workout sessions
-    const dates = appData.workouts.map(w => new Date(w.date.replace(/(\d{2})-(\d{2})-(\d{4})/, '$3-$1-$2')));
-    const minDate = new Date(Math.min(...dates));
-    const maxDate = new Date(Math.max(...dates));
-    const daysDiff = Math.max(1, Math.ceil((maxDate - minDate) / (1000 * 60 * 60 * 24)) + 1);
-    const weekCount = Math.max(1, daysDiff / 7);
+    // Get the most recent week's data
+    const weekKeys = Object.keys(weeklyWorkouts).sort();
+    const mostRecentWeek = weekKeys[weekKeys.length - 1];
     
-    Object.keys(muscleVolume).forEach(muscle => {
-        // Count unique workout sessions where this muscle was trained
-        const workoutSessions = new Set();
-        appData.workouts.forEach(workout => {
-            let muscleWorked = false;
-            workout.exercises.forEach(exercise => {
-                const match = findBestExerciseMatch(exercise.name);
-                if (match && match.primary && match.primary.includes(muscle)) {
-                    muscleWorked = true;
-                }
-            });
-            if (muscleWorked) {
-                workoutSessions.add(workout.date);
-            }
-        });
-        
-        muscleFrequency[muscle] = workoutSessions.size / weekCount;
-    });
+    if (!mostRecentWeek || !weeklyWorkouts[mostRecentWeek]) {
+        return;
+    }
+    
+    const currentWeekData = weeklyWorkouts[mostRecentWeek];
+    const muscleFrequency = currentWeekData.muscleFrequency;
+    const muscleVolume = currentWeekData.muscleVolume;
     
     // Update table
     const tbody = document.querySelector('#volume-table tbody');
     tbody.innerHTML = '';
     
+    // Show current week analysis with muscle frequency and volume
     Object.entries(muscleVolume)
         .sort((a, b) => b[1] - a[1])
         .forEach(([muscle, volume]) => {
             const row = document.createElement('tr');
-            const frequency = muscleFrequency[muscle].toFixed(1);
+            const frequency = muscleFrequency[muscle] || 0;
             
             let balance = 'badge-success';
-            let balanceText = '✅ Optimal';
+            let balanceText = '✅ Optimal (2x+/week)';
             
-            if (frequency < 1.5) {
+            if (frequency < 2) {
                 balance = 'badge-warning';
-                balanceText = '⚠️ Low frequency';
-            } else if (frequency > 3.5) {
+                balanceText = '⚠️ Under-trained (<2x/week)';
+            } else if (frequency > 4) {
                 balance = 'badge-danger';
-                balanceText = '⚠️ High frequency';
+                balanceText = '⚠️ Over-trained (>4x/week)';
             }
             
             row.innerHTML = `
                 <td>${muscle.charAt(0).toUpperCase() + muscle.slice(1)}</td>
-                <td>${frequency}x</td>
+                <td>${frequency}x this week</td>
                 <td>${formatWeight(volume)}</td>
                 <td><span class="badge ${balance}">${balanceText}</span></td>
             `;
             tbody.appendChild(row);
         });
     
-    // Update chart
+    // Add header to show which week we're displaying
+    const tableHeader = document.querySelector('#volume-table thead tr');
+    if (tableHeader && mostRecentWeek) {
+        // Update table caption or add week info
+        let tableCaption = document.querySelector('#volume-table caption');
+        if (!tableCaption) {
+            tableCaption = document.createElement('caption');
+            document.querySelector('#volume-table').prepend(tableCaption);
+        }
+        tableCaption.textContent = `Current Week Analysis: ${mostRecentWeek}`;
+        tableCaption.style.textAlign = 'left';
+        tableCaption.style.fontWeight = 'bold';
+        tableCaption.style.marginBottom = '8px';
+    }
+    
+    // Update chart with current week data
     updateVolumeChart(muscleVolume);
 }
 
