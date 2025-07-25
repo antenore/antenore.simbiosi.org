@@ -247,7 +247,18 @@ function formatWeight(weightKg, forceUnit = null) {
 
 // Parse StrengthLog export format into structured data
 function parseWorkoutText(text) {
-    const lines = text.trim().split('\n');
+    // First, handle multi-line comments by joining lines that are within quotes
+    // This preprocesses the text to ensure each exercise is on a single line
+    let processedText = text;
+    
+    // Find all quoted sections that might span multiple lines
+    // Match quotes that may contain newlines
+    processedText = processedText.replace(/"([^"]+)"/gs, (match, content) => {
+        // Replace newlines within quotes with spaces
+        return '"' + content.replace(/\n/g, ' ') + '"';
+    });
+    
+    const lines = processedText.trim().split('\n');
     if (lines.length < 3) return null;
     
     // Parse date and time
@@ -287,12 +298,19 @@ function parseWorkoutText(text) {
         if (line.includes('x 00:') || line.includes('x 0:')) continue;
         
         // Match exercise pattern: Exercise Name: sets x weight (PR!), sets x weight
-        const exerciseMatch = line.match(/^(.+?):\s+(.+)$/);
+        // Use a more sophisticated regex that handles quotes properly
+        // This regex looks for the last colon that's followed by a pattern like "number x number"
+        const exerciseMatch = line.match(/^(.+):\s+((?:\d+\s*x\s*[\d.]+.*?)(?:,\s*\d+\s*x\s*[\d.]+.*?)*)$/);
+        if (!exerciseMatch) {
+            // Fallback for exercises without proper set format (like Farmers Walk: 3635)
+            const simpleMarch = line.match(/^(.+?):\s+(\d+)$/);
+            if (simpleMarch) continue; // Skip these for now
+        }
         if (exerciseMatch) {
             let exerciseName = exerciseMatch[1].trim();
             
             // Clean up exercise name - remove notes in quotes first (before removing quote characters)
-            exerciseName = exerciseName.replace(/\s*"[^"]*"\s*/g, '').trim();
+            exerciseName = exerciseName.replace(/\s*"[^"]*"$/g, '').trim();
             
             // Remove any remaining quote characters
             exerciseName = exerciseName.replace(/["']/g, '').trim();
@@ -616,15 +634,55 @@ function updateVolumeDistribution() {
             const row = document.createElement('tr');
             const frequency = muscleFrequency[muscle] || 0;
             
-            let balance = 'badge-success';
-            let balanceText = '✅ Optimal (2x+/week)';
+            // Calculate average volume per muscle group
+            const volumeValues = Object.values(muscleVolume);
+            const avgVolume = volumeValues.reduce((a, b) => a + b, 0) / volumeValues.length;
+            const maxVolume = Math.max(...volumeValues);
             
+            // Calculate relative volume (percentage of average)
+            const relativeVolume = volume / avgVolume;
+            const volumePercentOfMax = volume / maxVolume;
+            
+            let balance = 'badge-success';
+            let balanceText = '✅ Optimal';
+            
+            // Improved algorithm considering both frequency and relative volume
             if (frequency < 2) {
                 balance = 'badge-warning';
                 balanceText = '⚠️ Under-trained (<2x/week)';
+            } else if (frequency >= 2 && frequency <= 3) {
+                // Optimal frequency range
+                if (relativeVolume > 2.0) {
+                    balance = 'badge-info';
+                    balanceText = '💪 High volume, good recovery';
+                } else {
+                    balance = 'badge-success';
+                    balanceText = '✅ Optimal (2-3x/week)';
+                }
+            } else if (frequency === 4) {
+                // 4x/week is fine if volume is moderate
+                if (relativeVolume < 0.7) {
+                    balance = 'badge-success';
+                    balanceText = '✅ High frequency, low volume';
+                } else if (relativeVolume > 1.5) {
+                    balance = 'badge-warning';
+                    balanceText = '⚠️ High frequency + volume';
+                } else {
+                    balance = 'badge-info';
+                    balanceText = '💪 High frequency, moderate volume';
+                }
             } else if (frequency > 4) {
-                balance = 'badge-danger';
-                balanceText = '⚠️ Over-trained (>4x/week)';
+                // 5+ times per week needs careful volume management
+                if (relativeVolume < 0.5 && volumePercentOfMax < 0.4) {
+                    balance = 'badge-info';
+                    balanceText = '💪 Very high frequency, low volume';
+                } else if (relativeVolume > 1.2) {
+                    balance = 'badge-danger';
+                    balanceText = '⚠️ Over-trained (high freq + volume)';
+                } else {
+                    balance = 'badge-warning';
+                    balanceText = '⚠️ Very high frequency (>4x/week)';
+                }
             }
             
             row.innerHTML = `
