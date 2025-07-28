@@ -788,18 +788,27 @@ function updatePersonalRecords() {
     const prs = [];
     const exerciseBests = {};
     
-    // Find all PRs
+    // Find all PRs and group by exercise+date to avoid duplicates
+    const prsByExerciseDate = {};
+    
     appData.workouts.forEach(workout => {
         workout.exercises.forEach(exercise => {
             exercise.sets.forEach(set => {
                 if (set.pr) {
-                    prs.push({
-                        exercise: exercise.name,
-                        weight: set.weight,
-                        reps: set.reps,
-                        date: workout.date,
-                        type: set.pr
-                    });
+                    const key = `${exercise.name}_${workout.date}`;
+                    
+                    // Keep only the best PR for each exercise on each date
+                    if (!prsByExerciseDate[key] || 
+                        set.weight > prsByExerciseDate[key].weight ||
+                        (set.weight === prsByExerciseDate[key].weight && set.reps > prsByExerciseDate[key].reps)) {
+                        prsByExerciseDate[key] = {
+                            exercise: exercise.name,
+                            weight: set.weight,
+                            reps: set.reps,
+                            date: workout.date,
+                            type: set.pr
+                        };
+                    }
                 }
                 
                 // Track best performance
@@ -816,15 +825,18 @@ function updatePersonalRecords() {
         });
     });
     
+    // Convert grouped PRs to array
+    const groupedPrs = Object.values(prsByExerciseDate);
+    
     // Sort PRs by date (newest first)
-    prs.sort((a, b) => {
+    groupedPrs.sort((a, b) => {
         const dateA = new Date(a.date.replace(/(\d{2})-(\d{2})-(\d{4})/, '$3-$1-$2'));
         const dateB = new Date(b.date.replace(/(\d{2})-(\d{2})-(\d{4})/, '$3-$1-$2'));
         return dateB - dateA;
     });
     
     // Show recent PRs
-    prs.slice(0, 10).forEach(pr => {
+    groupedPrs.slice(0, 10).forEach(pr => {
         const row = document.createElement('tr');
         const prType = pr.type === 'YR!' ? '🎯 Yearly Record' : '🏆 Personal Record';
         
@@ -848,44 +860,75 @@ function updateStrengthAssessment() {
     if (!bodyweight) return;
     const assessments = [];
     
-    // Find best performances for key lifts
-    const keyLifts = ['Deadlift', 'Barbell Squat', 'Barbell Bench Press', 'Overhead Press'];
+    // Find best performances for all exercises
     const exerciseBests = {};
+    
+    // Traditional powerlifting movements for special categorization
+    const powerlifts = {
+        'deadlift': ['deadlift'],
+        'squat': ['squat', 'belt squat'],
+        'bench press': ['bench press', 'close-grip bench press'],
+        'overhead press': ['overhead press', 'military press']
+    };
     
     appData.workouts.forEach(workout => {
         workout.exercises.forEach(exercise => {
             const match = findBestExerciseMatch(exercise.name);
-            if (match) {
-                const standardName = match.name.toLowerCase();
-                let category = null;
+            const standardName = exercise.name.toLowerCase();
+            
+            // Find best performance for each exercise
+            exercise.sets.forEach(set => {
+                const oneRM = calculateOneRM(set.weight, set.reps);
+                const key = exercise.name;
                 
-                if (standardName.includes('deadlift')) category = 'deadlift';
-                else if (standardName.includes('squat') && !standardName.includes('split')) category = 'squat';
-                else if (standardName.includes('bench press')) category = 'bench press';
-                else if (standardName.includes('overhead press') || standardName.includes('military press')) category = 'overhead press';
-                
-                if (category) {
-                    exercise.sets.forEach(set => {
-                        const oneRM = calculateOneRM(set.weight, set.reps);
-                        if (!exerciseBests[category] || oneRM > exerciseBests[category].oneRM) {
-                            exerciseBests[category] = {
-                                exercise: exercise.name,
-                                weight: set.weight,
-                                reps: set.reps,
-                                oneRM: oneRM,
-                                equipment: match.equipment
-                            };
+                if (!exerciseBests[key] || oneRM > exerciseBests[key].oneRM) {
+                    exerciseBests[key] = {
+                        exercise: exercise.name,
+                        weight: set.weight,
+                        reps: set.reps,
+                        oneRM: oneRM,
+                        equipment: match ? match.equipment : null,
+                        isPowerlift: false,
+                        category: null
+                    };
+                    
+                    // Check if it's a powerlift
+                    for (const [category, keywords] of Object.entries(powerlifts)) {
+                        if (keywords.some(keyword => standardName.includes(keyword))) {
+                            exerciseBests[key].isPowerlift = true;
+                            exerciseBests[key].category = category;
+                            break;
                         }
-                    });
+                    }
                 }
-            }
+            });
         });
     });
     
-    // Assess each lift
-    Object.entries(exerciseBests).forEach(([category, best]) => {
+    // Sort exercises: powerlifts first, then by 1RM
+    const sortedExercises = Object.entries(exerciseBests).sort((a, b) => {
+        // Powerlifts come first
+        if (a[1].isPowerlift && !b[1].isPowerlift) return -1;
+        if (!a[1].isPowerlift && b[1].isPowerlift) return 1;
+        // Within same category, sort by 1RM
+        return b[1].oneRM - a[1].oneRM;
+    });
+    
+    // Show top exercises (prioritizing powerlifts)
+    sortedExercises.slice(0, 10).forEach(([exerciseName, best]) => {
         const ratio = best.oneRM / bodyweight;
-        const level = getStrengthLevel(category, ratio, 'male'); // TODO: get gender from profile
+        let level = 'Novice';
+        
+        // Use strength standards for powerlifts
+        if (best.isPowerlift && best.category) {
+            level = getStrengthLevel(best.category, ratio, 'male'); // TODO: get gender from profile
+        } else {
+            // Generic strength levels for other exercises
+            if (ratio > 2.0) level = 'Elite';
+            else if (ratio > 1.5) level = 'Advanced';
+            else if (ratio > 1.0) level = 'Intermediate';
+            else level = 'Novice';
+        }
         
         const row = document.createElement('tr');
         row.innerHTML = `
