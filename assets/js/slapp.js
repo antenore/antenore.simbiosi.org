@@ -871,20 +871,45 @@ function updateStrengthAssessment() {
         'overhead press': ['overhead press', 'military press']
     };
     
+    // Exercises to exclude from strength assessment
+    const excludedExercises = [
+        'running', 'cycling', 'rowing', 'walking',
+        'core twist', 'hanging leg raise', 'pallof press', 'cable crunch',
+        'kneeling ab wheel', 'plank', 'side plank', 'mountain climbers',
+        'face pull', 'band pull-apart', 'neck curl', 'neck extension',
+        'calf raise', 'wrist curl', 'shrug'
+    ];
+    
     appData.workouts.forEach(workout => {
         workout.exercises.forEach(exercise => {
             const match = findBestExerciseMatch(exercise.name);
             const standardName = exercise.name.toLowerCase();
             
+            // Skip excluded exercises
+            if (excludedExercises.some(excluded => standardName.includes(excluded))) {
+                return;
+            }
+            
             // Find best performance for each exercise
             exercise.sets.forEach(set => {
-                const oneRM = calculateOneRM(set.weight, set.reps);
+                // For bodyweight exercises, calculate actual weight used
+                let actualWeight = set.weight;
+                const isBWExercise = standardName.includes('dip') || 
+                                   standardName.includes('pull-up') || 
+                                   standardName.includes('chin-up') ||
+                                   standardName.includes('push-up');
+                
+                if (isBWExercise && set.weight === bodyweight) {
+                    actualWeight = bodyweight; // Just bodyweight, no added weight
+                }
+                
+                const oneRM = calculateOneRM(actualWeight, set.reps);
                 const key = exercise.name;
                 
                 if (!exerciseBests[key] || oneRM > exerciseBests[key].oneRM) {
                     exerciseBests[key] = {
                         exercise: exercise.name,
-                        weight: set.weight,
+                        weight: actualWeight,
                         reps: set.reps,
                         oneRM: oneRM,
                         equipment: match ? match.equipment : null,
@@ -959,7 +984,7 @@ function getStrengthLevel(lift, ratio, gender) {
     if (ratio >= levels.advanced) return 'Advanced';
     if (ratio >= levels.intermediate) return 'Intermediate';
     if (ratio >= levels.novice) return 'Novice';
-    return 'Beginner';
+    return 'Novice'; // Changed from 'Beginner' to maintain consistency
 }
 
 function getLevelBadgeClass(level) {
