@@ -582,7 +582,7 @@ function updateVolumeDistribution() {
         
         if (!weeklyWorkouts[weekKey]) {
             weeklyWorkouts[weekKey] = {
-                muscleFrequency: {},
+                muscleDates: {},  // Track unique training dates per muscle
                 muscleVolume: {},
                 dates: []
             };
@@ -594,18 +594,21 @@ function updateVolumeDistribution() {
             const match = findBestExerciseMatch(exercise.name);
             if (match && match.primary && match.primary.length > 0) {
                 match.primary.forEach(muscle => {
-                    if (!weeklyWorkouts[weekKey].muscleFrequency[muscle]) {
-                        weeklyWorkouts[weekKey].muscleFrequency[muscle] = 0;
+                    // Initialize muscle date tracking if not exists
+                    if (!weeklyWorkouts[weekKey].muscleDates[muscle]) {
+                        weeklyWorkouts[weekKey].muscleDates[muscle] = new Set();
                     }
                     if (!weeklyWorkouts[weekKey].muscleVolume[muscle]) {
                         weeklyWorkouts[weekKey].muscleVolume[muscle] = 0;
                     }
                     
+                    // Add the workout date to the muscle's unique dates
+                    weeklyWorkouts[weekKey].muscleDates[muscle].add(workout.date);
+                    
                     const exerciseVolume = exercise.sets.reduce((sum, set) => 
                         sum + (set.reps * set.weight), 0);
                     
                     weeklyWorkouts[weekKey].muscleVolume[muscle] += exerciseVolume;
-                    weeklyWorkouts[weekKey].muscleFrequency[muscle]++;
                 });
             }
         });
@@ -620,7 +623,7 @@ function updateVolumeDistribution() {
     }
     
     const currentWeekData = weeklyWorkouts[mostRecentWeek];
-    const muscleFrequency = currentWeekData.muscleFrequency;
+    const muscleDates = currentWeekData.muscleDates;
     const muscleVolume = currentWeekData.muscleVolume;
     
     // Update table
@@ -632,7 +635,7 @@ function updateVolumeDistribution() {
         .sort((a, b) => b[1] - a[1])
         .forEach(([muscle, volume]) => {
             const row = document.createElement('tr');
-            const frequency = muscleFrequency[muscle] || 0;
+            const frequency = muscleDates[muscle] ? muscleDates[muscle].size : 0;
             
             // Calculate average volume per muscle group
             const volumeValues = Object.values(muscleVolume);
