@@ -10,4 +10,5 @@ package-lock.json
 package.json
 .vscode
 .vscode/settings.json
+CLAUDE.mdvenv
 CLAUDE.md
