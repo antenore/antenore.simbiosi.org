@@ -14,6 +14,8 @@ author: antenore
 description: How I implemented client-side email encryption for the No-Comment system
 ---
 
+> **UPDATE (August 2025)**: After the original No-Comment author added Akismet spam filtering, encrypted emails broke the spam detection. I've now contributed a solution that allows Akismet to work with encrypted emails while maintaining privacy. See the update section at the end of this post for details.
+
 ## Protecting User Privacy in Comment Systems
 
 After implementing the [No-Comment system](/2025/03/07/no-comment-commenting/) for my blog, I identified a privacy concern: when users submit comments, their email addresses were visible in plain text in the GitLab merge requests. This meant that anyone with access to the repository could potentially see these email addresses.
@@ -337,3 +339,53 @@ Using the browser's native Web Crypto API instead of external libraries provides
 The use of asymmetric encryption with a 4096-bit RSA key provides strong security, and storing the private key in AWS Parameter Store ensures that it's properly protected.
 
 In a future post, I'll explore how to further enhance this system with additional security features and performance optimizations.
+
+## Update: Making Encrypted Emails Work with Akismet (August 2025)
+
+### The Problem
+
+After implementing email encryption, I discovered an issue when the No-Comment author added Akismet spam filtering support. Akismet was receiving the encrypted email strings (base64-encoded RSA-encrypted data) instead of actual email addresses, which caused legitimate comments to be flagged as spam. The encrypted strings looked suspicious to Akismet's algorithms.
+
+### The Solution
+
+I contributed a feature to No-Comment that solves this problem elegantly:
+
+1. **Temporary Decryption**: When Akismet is enabled and an RSA private key is configured, the worker temporarily decrypts the email in memory
+2. **Spam Check**: The decrypted email is sent to Akismet for proper spam validation
+3. **Privacy Preserved**: The encrypted email is still stored in the GitLab/GitHub merge request, maintaining privacy
+4. **Optional Feature**: This is completely optional - it only activates if you configure the `RSA_PRIVATE_KEY` secret in Cloudflare
+
+### Implementation Details
+
+The solution adds:
+- An RSA decryption module that uses the Web Crypto API
+- Logic in the Akismet integration to detect and decrypt encrypted emails
+- The private key is stored as a Cloudflare secret, never exposed in code or logs
+- Backward compatibility - works with both encrypted and plain emails
+
+### How to Enable
+
+If you're using client-side email encryption with No-Comment:
+
+1. Add your RSA private key as a Cloudflare secret:
+   ```bash
+   npx wrangler secret put RSA_PRIVATE_KEY
+   ```
+2. Paste your private key in PEM format when prompted
+3. Deploy the updated worker
+
+The system will automatically detect encrypted emails and decrypt them for Akismet while keeping them encrypted in your repository.
+
+### Architecture Notes
+
+My blog now spans an interesting architecture:
+- **GitLab Pages**: Hosts the static blog
+- **Cloudflare Workers**: Runs No-Comment for comment processing
+- **AWS Parameter Store**: Stores the private key for the Lambda function that sends email notifications
+- **Client-side encryption**: Protects email privacy from the moment of submission
+
+This distributed approach provides defense in depth - even if one component is compromised, email addresses remain protected at other layers.
+
+### Contribution
+
+This feature has been submitted as a pull request to the upstream No-Comment repository, making encrypted email support available to all users who need this privacy feature.
