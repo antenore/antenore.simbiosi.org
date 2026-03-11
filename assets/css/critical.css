@@ -265,6 +265,8 @@ body {
 }
 
 .footer-badge img {
+    max-height: 40px;
+    width: auto;
     opacity: 0.7;
     transition: opacity 0.2s;
 }
