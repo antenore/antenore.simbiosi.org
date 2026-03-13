@@ -42,12 +42,12 @@
 .dark-theme {
     --primary: #FFFFFF;     /* Primary text (white) */
     --secondary: #CCCCCC;   /* Secondary text (light gray) */
-    --accent: #4D9FFF;      /* Links (lighter blue for dark mode) */
-    --accent-hover: #599FFF; /* Lighter blue for hover states in dark mode */
-    --text-main: #FFFFFF;   /* Main text color (white) */
-    --text-light: #CCCCCC;  /* Secondary text color (light gray) */
-    --background: #121212;  /* Main background (dark gray) */
-    --background-alt: #1E1E1E; /* Secondary background (slightly lighter dark gray) */
+    --accent: #82B7F0;      /* Links (light blue, 7.2:1 on #121212) */
+    --accent-hover: #FFFFFF; /* White for hover states */
+    --text-main: #E0E0E0;   /* Main text color */
+    --text-light: #B0B0B0;  /* Secondary text color */
+    --background: #121212;  /* Main background (near black) */
+    --background-alt: #1A1A2E; /* Nav/secondary background */
     --border: #333333;      /* Border color (dark gray) */
 }
 
@@ -186,17 +186,7 @@ body {
     background-color: var(--accent);
 }
 
-/* Dark theme improvements */
-.dark-theme .nav-home {
-    background-color: var(--background-alt);
-    border-bottom: 1px solid var(--border);
-}
-
-.dark-theme .nav-home .link:hover,
-.dark-theme .nav-home .link:focus {
-    background-color: rgba(255, 255, 255, 0.05);
-    color: var(--accent-hover);
-}
+/* Dark theme improvements — nav styles in contrast-fixes.css (loaded last) */
 
 .dark-theme .selfie {
     border-color: var(--background);

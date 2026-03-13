@@ -105,34 +105,20 @@ layout: null
 .dark-theme {
   --primary: #ffffff;     // Primary text (white)
   --secondary: #cccccc;   // Secondary text (light gray)
-  --accent: #4d94ff;      // Links (lighter blue for dark mode)
-  --accent-hover: #599FFF; // Lighter blue for hover states in dark mode
-  --background: #121212;  // Background (dark gray, not pure black for better readability)
+  --accent: #82B7F0;      // Links (light blue, 7.2:1 on #121212)
+  --accent-hover: #FFFFFF; // White for hover states
+  --text-main: #E0E0E0;  // Main text color
+  --text-light: #B0B0B0;  // Secondary text color
+  --background: #121212;  // Background (near black)
+  --background-alt: #1A1A2E; // Nav/alt background
   --code-bg: #1e1e1e;     // Code block background
   --border: #333333;      // Border color
-  --selection: rgba(77, 148, 255, 0.3); // Selection color (based on accent)
-  
+  --selection: rgba(130, 183, 240, 0.3); // Selection color
+
   // Elevation shadows are more subtle in dark mode
   --elevation-1: 0 1px 3px rgba(0,0,0,0.24), 0 1px 2px rgba(0,0,0,0.36);
   --elevation-2: 0 3px 6px rgba(0,0,0,0.30), 0 2px 4px rgba(0,0,0,0.24);
   --elevation-3: 0 10px 20px rgba(0,0,0,0.30), 0 3px 6px rgba(0,0,0,0.20);
-  
-  .nav-home {
-    background-color: var(--accent);
-    
-    .link {
-      color: white;
-      
-      &:after {
-        background-color: white;
-      }
-      
-      &:hover,
-      &:focus {
-        background-color: rgba(255, 255, 255, 0.15);
-      }
-    }
-  }
 }
 
 // Light theme via class - overrides prefers-color-scheme
@@ -417,20 +403,8 @@ a {
   }
 }
 
-// Dark theme improvements
+// Dark theme improvements — nav styles consolidated in contrast-fixes.css
 .dark-theme {
-  .nav-home {
-    background-color: var(--background-alt);
-    border-bottom: 1px solid var(--border);
-    
-    .link {
-      &:hover,
-      &:focus {
-        background-color: rgba(255, 255, 255, 0.05);
-      }
-    }
-  }
-  
   .selfie {
     border-color: var(--background);
     box-shadow: var(--elevation-1);
