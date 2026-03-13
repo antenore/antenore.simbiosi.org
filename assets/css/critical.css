@@ -301,16 +301,19 @@ body {
 }
 
 .supported-logo {
-    height: 28px;
-    width: 28px;
+    height: 48px;
+    width: 48px;
     object-fit: contain;
     flex-shrink: 0;
     border: none;
+    padding: 8px;
+    border-radius: 50%;
+    background: transparent;
 }
 
-/* Invert dark logos in dark mode */
+/* White circle behind logos in dark mode */
 .dark-theme .supported-logo {
-    filter: invert(1);
+    background: #ffffff;
 }
 
 .supported-name {
