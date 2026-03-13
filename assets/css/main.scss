@@ -673,30 +673,4 @@ blockquote {
 .mt-2 { margin-top: var(--space-2); }
 .mt-3 { margin-top: var(--space-3); }
 
-// Incorporate contrast-fixes.css
-:not(.dark-theme) .nav a,
-:not(.dark-theme) .nav-home .link {
-  color: var(--accent);
-  font-weight: 600;
-  text-decoration: underline;
-}
-
-:not(.dark-theme) .nav a:hover,
-:not(.dark-theme) .nav a:focus,
-:not(.dark-theme) .nav-home .link:hover,
-:not(.dark-theme) .nav-home .link:focus {
-  color: var(--accent-hover, #0055aa);
-  text-decoration: underline;
-}
-
-:not(.dark-theme) .nav a[aria-current="page"],
-:not(.dark-theme) .nav-home .link.active {
-  color: var(--primary);
-  font-weight: 700;
-}
-
-:not(.dark-theme) .nav-home .link.active {
-  background-color: var(--accent);
-  color: var(--background);
-  font-weight: 700;
-}
+// Light nav styles consolidated in contrast-fixes.css (loaded last)

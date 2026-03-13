@@ -1,38 +1,30 @@
-/* Contrast fixes to meet WCAG 2.1 AA standards - Material Design influenced */
+/* Contrast fixes to meet WCAG 2.1 AA standards */
 
-/* Navigation links - overriding critical.css */
+/* ── Light theme navigation ── */
+/* Non-active links: #333 on #F5F5F5 = 9.7:1 */
 :not(.dark-theme) .nav a,
 :not(.dark-theme) .nav-home .link {
-    color: #0066cc; /* Accessible blue with 4.5:1 contrast ratio */
-    font-weight: 600;
-    text-decoration: underline;
+    color: #333333;
+    font-weight: 500;
+    text-decoration: none;
 }
 
+/* Hover: accent blue, subtle bg */
 :not(.dark-theme) .nav a:hover,
 :not(.dark-theme) .nav a:focus,
 :not(.dark-theme) .nav-home .link:hover,
 :not(.dark-theme) .nav-home .link:focus {
-    color: #004c99; /* Darker on hover/focus */
-    text-decoration: underline;
-    outline: 2px solid transparent;
-    outline-offset: 2px;
+    color: #004c99;
+    background-color: rgba(0, 0, 0, 0.05);
 }
 
+/* Active: black text + accent underline */
 :not(.dark-theme) .nav a[aria-current="page"],
-:not(.dark-theme) .nav-home .link.active {
-    color: #000000; /* Black for active link */
-    font-weight: 700;
-    text-decoration: underline;
-    text-decoration-thickness: 2px;
-    background-color: #ffffff; /* Ensuring white background for black text */
-}
-
-/* Fix for a.link.active in light mode */
+:not(.dark-theme) .nav-home .link.active,
 :not(.dark-theme) a.link.active {
-    color: #000000; /* Black text */
-    background-color: #ffffff; /* White background */
+    color: #000000;
     font-weight: 700;
-    border: 2px solid #0066cc; /* Border to make it stand out */
+    background-color: transparent;
 }
 
 /* Footer links */
