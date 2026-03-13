@@ -285,7 +285,9 @@ a {
 // Improved Header Styling
 .header-wrapper {
   position: relative;
-  padding: var(--space-4) 0;
+  padding: var(--space-4) var(--space-2);
+  max-width: 75ch;
+  margin: 0 auto;
 }
 
 .header {
@@ -350,10 +352,9 @@ a {
     display: flex;
     flex-wrap: wrap;
     list-style: none;
-    padding: 0;
+    padding: 0 var(--space-2);
     margin: 0 auto;
-    width: 100%;
-    max-width: min(95vw, 1200px);
+    max-width: 75ch;
     justify-content: flex-start;
   }
   
@@ -410,8 +411,7 @@ a {
   .nav-home {
     .list {
       justify-content: space-between;
-      width: 100%;
-      max-width: 95vw;
+      max-width: none;
     }
   }
   
@@ -473,9 +473,9 @@ a {
   border-top: 1px solid var(--border);
   
   .container {
-    max-width: min(95vw, 1200px); /* Allow full width */
+    max-width: 75ch;
     margin: 0 auto;
-    padding: 0 var(--container-padding);
+    padding: 0 var(--space-2);
   }
   
   a {
