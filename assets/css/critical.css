@@ -67,17 +67,24 @@ body {
     transition: background-color 0.3s ease, color 0.3s ease;
 }
 
+/* Wrapper: full-width flex column, no width constraint.
+   Each section (header, nav, content, footer) manages its own width. */
 .wrapper {
-    width: 90%;
-    max-width: var(--content-width);
-    margin: 0 auto;
-    padding: 0 var(--space-2);
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
 }
 
 /* Improved Header Styling */
 .header-wrapper {
     position: relative;
-    padding: var(--space-4) 0;
+    padding: var(--space-4) var(--space-2);
+    max-width: 75ch;
+    margin: 0 auto;
 }
 
 .header {
@@ -142,10 +149,9 @@ body {
     display: flex;
     flex-wrap: wrap;
     list-style: none;
-    padding: 0;
+    padding: 0 var(--space-2);
     margin: 0 auto;
-    width: 90%;
-    max-width: var(--content-width);
+    max-width: 75ch;
     justify-content: flex-start;
 }
 
@@ -193,16 +199,19 @@ body {
     box-shadow: var(--elevation-1);
 }
 
-/* Content Container */
+/* Content Container — no width constraint, content decides via max-width */
 .content-container {
+    flex: 1;
     width: 100%;
-    max-width: var(--content-width);
+    max-width: none;
     margin: 0 auto;
-    padding: var(--space-2) 0;
+    padding: 0 var(--space-2);
 }
 
 /* Main Content Area */
 .content {
+    max-width: 75ch;
+    margin: 0 auto;
     padding: var(--space-2) 0;
     background-color: var(--background);
     line-height: var(--line-height);
@@ -240,7 +249,7 @@ body {
 }
 
 .footer .container {
-    max-width: var(--content-width);
+    max-width: 75ch;
     margin: 0 auto;
     padding: 0 var(--space-2);
 }

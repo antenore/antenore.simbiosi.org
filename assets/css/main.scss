@@ -189,13 +189,7 @@ a {
   flex-direction: column;
 }
 
-.content-container {
-  flex: 1;
-  width: 100%;
-  max-width: none; /* Remove width constraint - let content decide */
-  margin: 0 auto;
-  padding: 0 var(--container-padding);
-}
+// content-container layout defined in critical.css
 
 // Content type specific widths
 .content {
