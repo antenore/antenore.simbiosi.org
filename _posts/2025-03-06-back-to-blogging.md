@@ -11,6 +11,20 @@ tags:
 category: blog
 author: antenore
 description: "After a long silence, I'm back to share my journey with AWS governance, the ARIA project, and more"
+excerpt: "Returning after years of silence to share insights on AWS governance, multi-account security, and the ARIA project."
+keywords:
+  - aws governance blog
+  - cloud security journey
+  - aria project
+  - aws organizations
+tech_entities:
+  - AWS
+  - IAM Identity Center
+  - Service Control Policies
+  - AWS Organizations
+  - Control Tower
+original_research: false
+code_density: low
 ---
 
 ## Breaking the Silence

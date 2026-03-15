@@ -12,6 +12,19 @@ tags:
   - Zsh
   - bash
   - unix
+excerpt: "A practical comparison of Zsh and Bash covering tab completion, globbing, spelling correction, and Oh My Zsh."
+keywords:
+  - zsh vs bash
+  - z shell comparison
+  - oh my zsh
+  - zsh features
+  - switch to zsh
+tech_entities:
+  - Zsh
+  - Bash
+  - Oh My Zsh
+original_research: false
+code_density: medium
 ---
 
 ## TL;DR: Why Zsh Might Be Your Next Shell

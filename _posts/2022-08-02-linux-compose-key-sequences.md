@@ -10,6 +10,19 @@ category: blog
 author: antenore
 description: "compose key sequences, which can be used to enter accented and other non-standard characters in Linux"
 permalink: /linux-compose-key-sequences/
+excerpt: "Complete reference table of Linux compose key sequences for entering accented and special characters."
+keywords:
+  - linux compose key
+  - compose key sequences
+  - special characters linux
+  - accented characters linux
+  - unicode compose
+tech_entities:
+  - Linux
+  - X11
+  - Unicode
+original_research: false
+code_density: low
 ---
 # Linux Compose Key Sequences
 

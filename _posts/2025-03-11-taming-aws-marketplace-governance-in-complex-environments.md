@@ -14,6 +14,22 @@ tags:
 category: blog
 author: antenore
 description: "Implementing effective AWS Marketplace controls across diverse multi-account structures while balancing security and operational needs"
+excerpt: "Real-world strategies for controlling AWS Marketplace purchases across multi-account environments using SCPs, IAM, and Private Marketplace."
+keywords:
+  - aws marketplace governance
+  - aws marketplace scp
+  - private marketplace aws
+  - aws multi-account governance
+  - aws procurement control
+tech_entities:
+  - AWS Marketplace
+  - Service Control Policies
+  - IAM Identity Center
+  - AWS Organizations
+  - Private Marketplace
+  - ServiceNow
+original_research: true
+code_density: medium
 ---
 
 ## The AWS Marketplace Governance Challenge

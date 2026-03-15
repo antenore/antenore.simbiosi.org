@@ -11,9 +11,25 @@ headerImage: true
 projects: true
 hidden: true # don't count this post in blog pagination
 description: "A feature rich Remote Desktop Application for Linux and other Unixes"
+excerpt: "Remmina is a remote desktop client supporting RDP, VNC, NX, XDMCP and SSH in an integrated GTK interface."
 category: project
 author: antenore
 externalLink: /remmina-project/
+keywords:
+  - remmina remote desktop
+  - gtk remote desktop client
+  - linux rdp client
+  - vnc client linux
+tech_entities:
+  - Remmina
+  - GTK
+  - RDP
+  - VNC
+  - SSH
+  - NX
+  - XDMCP
+original_research: false
+code_density: low
 ---
 
 ![Screenshot](https://antenore.simbiosi.org/assets/images/remmina-project-ss.webp)

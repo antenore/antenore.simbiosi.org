@@ -15,6 +15,22 @@ category: blog
 author: antenore
 description: "How to implement secure AWS CLI access patterns and prevent the proliferation of long-lived IAM access keys in your AWS organization"
 updated_date: 2025-03-17
+excerpt: "Eliminate long-lived IAM access keys using IAM Identity Center SSO, SCPs, and automated detection with CloudTrail."
+keywords:
+  - aws access key security
+  - aws cli sso
+  - iam identity center cli
+  - disable access keys aws
+  - aws scp access keys
+tech_entities:
+  - AWS IAM
+  - AWS CLI
+  - IAM Identity Center
+  - Service Control Policies
+  - CloudTrail
+  - OIDC
+original_research: true
+code_density: medium
 ---
 
 ## The Access Key Problem

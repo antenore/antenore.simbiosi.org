@@ -12,6 +12,22 @@ tags:
 category: blog
 author: antenore
 description: How I implemented client-side email encryption for the No-Comment system
+excerpt: "Client-side RSA encryption for comment emails using Web Crypto API, with AWS Lambda decryption pipeline."
+keywords:
+  - email encryption web crypto
+  - rsa encryption javascript
+  - comment system privacy
+  - client side encryption
+  - no-comment email
+tech_entities:
+  - Web Crypto API
+  - RSA-OAEP
+  - AWS Lambda
+  - AWS Parameter Store
+  - AWS SES
+  - Node.js
+original_research: true
+code_density: high
 ---
 
 > **UPDATE (August 2025)**: After the original No-Comment author added Akismet spam filtering, encrypted emails broke the spam detection. I've now contributed a solution that allows Akismet to work with encrypted emails while maintaining privacy. See the update section at the end of this post for details.

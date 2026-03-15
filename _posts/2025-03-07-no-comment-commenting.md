@@ -11,6 +11,21 @@ tags:
 category: blog
 author: antenore
 description: "How I added GitLab support to No-Comment, a Cloudflare Worker-based comment system for static sites"
+excerpt: "How I forked No-Comment and added GitLab support to create a privacy-respecting comment system for Jekyll."
+keywords:
+  - static site comments
+  - gitlab comments system
+  - no-comment cloudflare worker
+  - jekyll comments privacy
+  - staticman alternative
+tech_entities:
+  - GitLab
+  - Cloudflare Workers
+  - TypeScript
+  - Jekyll
+  - Staticman
+original_research: true
+code_density: high
 ---
 
 ## The Quest for a Decent Comment System

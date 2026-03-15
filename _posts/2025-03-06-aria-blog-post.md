@@ -13,6 +13,21 @@ tags:
 category: blog
 author: antenore
 description: "A practical framework for defining clear boundaries for AI assistance in your software projects"
+excerpt: "ARIA defines granular policies for AI participation in codebases — from full autonomy to human-only zones."
+keywords:
+  - ai governance software
+  - aria framework
+  - ai code policy
+  - ai participation boundaries
+  - developer ai rules
+tech_entities:
+  - ARIA
+  - GitHub
+  - Cursor IDE
+  - Windsurf
+  - YAML
+original_research: true
+code_density: medium
 ---
 
 As AI tools become increasingly integrated into development workflows, a critical question emerges: how do we establish clear boundaries for AI participation in our codebases? This question led me to create ARIA (Artificial Intelligence Regulation Interface & Agreements), an open-source framework that gives developers granular control over how AI interacts with their projects. Interestingly, this blog is actually the first project using ARIA to define AI participation policies – a case of "dogfooding" our own solution.

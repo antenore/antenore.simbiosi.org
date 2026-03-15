@@ -9,6 +9,21 @@ tags:
 category: blog
 author: antenore
 description: "Less unknown shell tricks"
+excerpt: "A collection of lesser-known shell features including ROT13, process substitution, and useful Bash tricks."
+keywords:
+  - shell tricks
+  - bash tips
+  - rot13 shell
+  - process substitution
+  - unix shell tricks
+tech_entities:
+  - Bash
+  - Shell
+  - AWK
+  - SED
+  - ROT13
+original_research: false
+code_density: high
 ---
 
 ## Summary:

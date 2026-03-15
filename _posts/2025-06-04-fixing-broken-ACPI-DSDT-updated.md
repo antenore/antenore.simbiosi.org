@@ -26,6 +26,14 @@ keywords:
 image: /assets/images/acpi-dsdt-guide.webp
 headerImage: true
 canonical_url: https://antenore.simbiosi.org/fixing-broken-acpi-dsdt-linux/
+tech_entities:
+  - ACPI
+  - DSDT
+  - iasl
+  - Linux kernel
+  - AML
+original_research: true
+code_density: high
 ---
 
 # Fixing Broken ACPI DSDT Tables on Linux: My Journey from 2005 to 2024
