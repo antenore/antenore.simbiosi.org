@@ -34,6 +34,8 @@ tech_entities:
   - AML
 original_research: true
 code_density: high
+donation_context: "Debugging ACPI tables is the kind of work that takes hours to figure out and 5 minutes to apply. If this guide saved your hardware from the recycling bin, consider supporting the blog."
+donation_context_title: "Saved Your Hardware?"
 ---
 
 # Fixing Broken ACPI DSDT Tables on Linux: My Journey from 2005 to 2024
@@ -321,6 +323,20 @@ Here's the smoking gun - a memo written by Bill Gates himself in 1999:
 OMG indeed! So basically, the reason we had to go through all this DSDT debugging pain might have been... intentional? 🤯
 
 Makes you wonder how many other "bugs" were actually features designed to make life harder for non-Windows operating systems. But hey, jokes on them - we fixed it anyway! Take that, 1999 Bill! 💪
+
+## Watch Out
+
+A few things that can make DSDT fixes harder than they should be:
+
+- **Secure Boot blocks unsigned DSDT overrides.** If you're on a UEFI system with Secure Boot enabled, your custom DSDT in initramfs won't load. The bootloader silently ignores it: no error, no warning, your fix just doesn't apply. Either disable Secure Boot or sign your initramfs with your own Machine Owner Key (MOK).
+
+- **Fixing one iasl error often exposes five more.** DSDT errors cascade. That single `Warning 2026` you fixed? It was masking three `Error 1051` entries underneath. Don't get discouraged: fix them one at a time, recompile, repeat.
+
+- **iasl version matters.** A DSDT compiled with iasl 20230628 may produce different AML than the same source compiled with iasl 20200110. If the kernel was built expecting one version's output, the other may cause subtle runtime issues. Match your iasl version to what your distribution ships, not the latest release.
+
+- **Hardware register addresses are real hardware addresses.** When you see `OperationRegion (GPIO, SystemIO, 0x1180, 0x3C)` in a DSDT, that `0x1180` maps to actual hardware registers. Changing it to "fix" a compilation error can cause data corruption or hardware malfunction. Only modify register addresses if you've verified them against your chipset's datasheet.
+
+- **Rebooting is mandatory.** You can't test a DSDT override on a running system. Reloading ACPI kernel modules won't load the new table. You must reboot with the override in your initramfs. I've seen people "test" their fix, see no change, and assume it didn't work, when they just forgot to reboot.
 
 ## Wrapping Up
 

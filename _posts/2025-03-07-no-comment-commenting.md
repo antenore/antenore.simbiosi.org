@@ -26,6 +26,8 @@ tech_entities:
   - Staticman
 original_research: true
 code_density: high
+donation_context: "Building and maintaining a privacy-respecting comment system takes time. If No-Comment saved you from adding Disqus to your blog, consider a contribution."
+donation_context_title: "Using No-Comment?"
 ---
 
 ## The Quest for a Decent Comment System
@@ -188,6 +190,20 @@ If you're interested in setting up No-Comment for your own static site:
 5. Configure your site to render comment data files
 
 The full setup instructions are available in the repository README.
+
+## Watch Out
+
+Things I discovered running this in production:
+
+- **Email addresses are stored in plaintext.** Comment data files in your Git repo contain the commenter's email. Anyone with repo access can see them. This bothered me enough to build the [email encryption follow-up](/no-comment-encrypted/).
+
+- **No rate limiting out of the box.** The Cloudflare Worker accepts any POST request. A script could create hundreds of merge requests in minutes. You'll want to add Cloudflare Turnstile or rate limiting via KV storage if your blog gets any traffic.
+
+- **Abandoned branches pile up.** Every comment creates a branch for the merge request. If you reject or ignore comments, those branches stay forever. Periodically clean them up: `git branch -r | grep comment | xargs git push origin --delete`.
+
+- **GitLab project ID encoding is fragile.** URL-encoded project paths (`my-group%2Fmy-project`) work in the API, but one wrong encoding and merge requests silently fail to create. Use numeric project IDs if you can: they're simpler and never break.
+
+- **The redirect URL validation can confuse users.** If someone submits a comment and the redirect domain doesn't match your allow list, they land on `/` with no feedback. They'll think the comment was lost. Test your redirect config after setup.
 
 ## Conclusion
 

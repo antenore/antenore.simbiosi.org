@@ -28,6 +28,8 @@ tech_entities:
   - YAML
 original_research: true
 code_density: medium
+donation_context: "ARIA is a side project I maintain in my own time. If this framework helps your team have better conversations about AI governance, consider a contribution."
+donation_context_title: "Using ARIA in Your Project?"
 ---
 
 As AI tools become increasingly integrated into development workflows, a critical question emerges: how do we establish clear boundaries for AI participation in our codebases? This question led me to create ARIA (Artificial Intelligence Regulation Interface & Agreements), an open-source framework that gives developers granular control over how AI interacts with their projects. Interestingly, this blog is actually the first project using ARIA to define AI participation policies – a case of "dogfooding" our own solution.
@@ -181,6 +183,18 @@ If you're interested in implementing ARIA in your own projects:
 2. Read the [documentation](https://github.com/antenore/ARIA/blob/main/docs/index.md)
 3. Start with a template policy and customize to your needs
 4. Integrate with your CI/CD pipeline for policy validation
+
+## Watch Out
+
+A few things I learned implementing ARIA that aren't obvious from the docs:
+
+- **Nothing enforces `require: human_review` today.** The policy says human review is required, but if your CI/CD pipeline doesn't check for it, AI can commit freely. ARIA is a governance framework, not a gatekeeper: you need to wire the enforcement yourself.
+
+- **The AWS IAM analogy breaks down quickly.** IAM has evaluation logic, conditions, NotAction, cross-account trust. ARIA has path-based allow/deny. If you're expecting IAM-level granularity, you'll be disappointed. The analogy is useful for explaining the concept to AWS people, not for architectural parity.
+
+- **IDE integration is still manual.** The `ariacli ide rules` command generates config files for Cursor and Windsurf, but there's no live integration. You generate the rules once and paste them. If your ARIA policy changes, you regenerate manually.
+
+- **Conflicting path policies have no documented precedence.** If `/src/` is `allow: full_autonomy` and `/src/security/` is `deny: ai_modification`, ARIA currently doesn't specify which wins. In practice, the most specific path should take precedence, but verify this in your setup.
 
 ## Conclusion
 

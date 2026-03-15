@@ -25,6 +25,8 @@ tech_entities:
 original_research: false
 code_density: high
 updated_date: 2026-03-15
+donation_context: "If these shell tricks saved you from writing yet another one-liner from scratch, consider a small contribution."
+donation_context_title: "Useful Tricks?"
 ---
 
 > **Updated March 2026**: Verified all examples still work on current Bash 5.x and Zsh. These POSIX-compatible tricks remain relevant — especially on minimal systems where fancy tools aren't available.
@@ -152,3 +154,15 @@ Same as basename...
 _mypath="/usr/bin/bash"
 printf "%s\n" "${_mypath%/*}"
 {% endhighlight %}
+
+## Watch Out
+
+A few things that bit me or others over the years:
+
+- **`export -f` is Bash-only.** The function export trick in the "Redefine a command" section won't work in dash, ash, or strict POSIX shells. On systems where `/bin/sh` isn't Bash (Debian, Ubuntu), scripts using `#!/bin/sh` won't see exported functions.
+
+- **`[[ -v VARNAME ]]` fails silently on old Bash.** On Bash < 4.2, the `-v` test doesn't exist. It won't error: the condition just evaluates to false. Your script proceeds with the variable "undefined" even if it's set. The `typeset -p` fallback is safer for portable code.
+
+- **Empty strings in parameter expansion.** The poorman basename `${_mypath##*/}` returns an empty string if `_mypath` is empty. If you're using the result in a `rm` or `mv` command, that's a problem. Always check for empty input first.
+
+- **ROT13 is not obfuscation.** I know, I said it above. But people still use it to "hide" API keys in scripts. Don't. Any base64 decoder can spot ROT13 by pattern. If you need real obfuscation in a script, use `openssl enc` or a proper secret manager.

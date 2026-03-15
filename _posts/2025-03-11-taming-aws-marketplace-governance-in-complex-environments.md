@@ -30,6 +30,8 @@ tech_entities:
   - ServiceNow
 original_research: true
 code_density: medium
+donation_context: "This analysis comes from real production experience managing AWS Marketplace across 100+ accounts. If it saved you from an unauthorized purchase or a failed audit, consider supporting independent cloud governance content."
+donation_context_title: "Saved You an Audit Finding?"
 ---
 
 ## The AWS Marketplace Governance Challenge
@@ -400,6 +402,20 @@ The key lessons from this journey were:
 3. **Time-limited access is critical** - Permanent marketplace access is never necessary
 4. **Monitoring is non-negotiable** - Continuous verification ensures sustained governance
 5. **Process integration** - Aligning with existing procurement workflows improves adoption
+
+## Watch Out
+
+Things I hit in production that aren't in the AWS docs:
+
+- **SCP role ARN patterns must match your exact naming.** The example uses `arn:aws:iam::*:role/MarketplaceAdministrator`. If your organization uses path prefixes like `arn:aws:iam::*:role/admin/MarketplaceAdministrator`, the SCP blocks legitimate users with no useful error message. Test with your actual role ARNs, not the examples.
+
+- **Private Marketplace inheritance isn't instant.** When a new account joins the Organization, PMP policies propagate... eventually. There's a window (minutes to hours) where the new account has no PMP restrictions. If your onboarding pipeline creates accounts and immediately allows purchases, that window is exploitable.
+
+- **IAM Identity Center and SAML role patterns are different.** SSO roles have ARNs like `arn:aws:iam::*:role/aws-reserved/sso.amazonaws.com/*`, while SAML-federated roles follow a different pattern. If your SCP conditions only match one pattern, the other bypasses controls entirely. I've seen this in environments that migrated from SAML to Identity Center and kept both active.
+
+- **Session expiry during a purchase creates confusion.** If a time-limited role session expires while a user is mid-purchase in the Marketplace console, the transaction fails with a generic access denied error. The user sees no indication that it was a timeout, not a policy block. Set session duration to at least 2 hours for marketplace roles.
+
+- **The monitoring script has a race condition.** The Python code checks group membership and expiration dates sequentially. If another process modifies group membership between the check and the notification, you can miss an expiration. For production use, add a lock or use DynamoDB conditional writes.
 
 ## Conclusion
 

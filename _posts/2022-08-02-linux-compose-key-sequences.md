@@ -24,6 +24,8 @@ tech_entities:
 original_research: false
 code_density: low
 updated_date: 2026-03-15
+donation_context: "If this reference table saved you from searching Unicode character maps, consider a small contribution."
+donation_context_title: "Bookmark-Worthy?"
 ---
 
 > **Updated March 2026**: These compose key sequences remain valid on X11 and most Wayland compositors that support XKB compose. The original source (hermit.org) is no longer online — this page serves as an updated reference.
@@ -41,6 +43,14 @@ To use these, you will first need to set up a compose key. Details may vary depe
     Select "Xkb Options".
     Scroll down to "Compose Key Position".
     Select which key you would like to use as a compose key. The menu key works well for me.
+
+## Watch Out
+
+- **Wayland support varies.** GNOME on Wayland (45+) supports XKB compose natively. Sway and wlroots-based compositors do too. But some Wayland compositors don't: check yours before assuming compose key works.
+- **Compose key setup depends on your DE.** The instructions above are generic. On XFCE, you configure it in `xfce4-settings` > Keyboard > Layout. On i3/Sway, you set it in your config file with `input * xkb_options compose:ralt`. On KDE Plasma, it's in System Settings > Input Devices > Keyboard > Advanced.
+- **Some sequences conflict with existing shortcuts.** If your DE uses `Super+E` to open the file manager, compose sequences starting with those keys may not register. Test your chosen compose key position first.
+- **Non-QWERTY layouts may behave differently.** The sequences in this table assume a US/international keyboard layout. On AZERTY, QWERTZ (Swiss), or Dvorak, some key positions change. The compose sequences use the character printed on the keycap, not the physical position, so `Compose + a + "` still produces `ä` regardless of layout.
+- **SSH and headless sessions don't have compose key.** If you're SSHing into a server from a terminal, the compose key is handled by your local machine, not the remote one. This works fine for typing, but scripts that expect compose key input won't work remotely.
 
 Once you've set that up, you should be able to use the compose key sequences below by pressing Compose and the elements of the sequence. For example, to enter a Euro sign, you would type
 

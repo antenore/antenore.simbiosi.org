@@ -28,6 +28,8 @@ tech_entities:
   - Node.js
 original_research: true
 code_density: high
+donation_context: "Building client-side encryption for a static site comment system took significant research and testing. If this saved you from exposing your users' emails, consider a contribution."
+donation_context_title: "Privacy Worth Supporting?"
 ---
 
 > **UPDATE (August 2025)**: After the original No-Comment author added Akismet spam filtering, encrypted emails broke the spam detection. I've now contributed a solution that allows Akismet to work with encrypted emails while maintaining privacy. See the update section at the end of this post for details.
@@ -401,6 +403,20 @@ My blog now spans an interesting architecture:
 - **Client-side encryption**: Protects email privacy from the moment of submission
 
 This distributed approach provides defense in depth - even if one component is compromised, email addresses remain protected at other layers.
+
+### Watch Out
+
+Things that bit me during implementation:
+
+- **The public key is in your HTML source.** Anyone can see it. That's by design (it's a public key), but if the corresponding private key is compromised, every email ever encrypted with it becomes readable. There's no key rotation mechanism: you'd need to generate a new keypair, update the HTML, and update the Worker secret. Past emails stay encrypted with the old key.
+
+- **RSA-OAEP / PKCS1 fallback is a debugging nightmare.** The Lambda tries OAEP first, then falls back to PKCS1. If both fail, the error message doesn't tell you which padding was expected. If you're debugging decryption failures, check the exact Web Crypto API parameters in the client-side code first.
+
+- **Web Crypto API isn't available everywhere.** Older browsers (IE11, Safari < 11) don't support it. The form still submits: emails just go through unencrypted. There's no user-facing indication that encryption failed. If privacy is critical, add a check and warn the user.
+
+- **Akismet flags encrypted emails as spam.** This is the whole reason for the August 2025 update. The original implementation didn't account for spam filtering seeing base64 blobs instead of real email addresses. The fix (temporary decryption in the Worker for spam checking) works, but it means the private key must be available in the Cloudflare Worker, not just in Lambda.
+
+- **Base64 overhead matters for long emails.** RSA-OAEP with a 4096-bit key can encrypt up to 446 bytes. Standard email addresses fit easily, but if someone enters a very long string in the email field, encryption fails silently and the form submits with truncated data.
 
 ### Contribution
 

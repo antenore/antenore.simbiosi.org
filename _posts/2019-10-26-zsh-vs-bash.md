@@ -25,6 +25,8 @@ tech_entities:
   - Oh My Zsh
 original_research: false
 code_density: medium
+donation_context: "If this comparison helped you decide on your shell setup, consider supporting the blog."
+donation_context_title: "Did This Help Your Switch?"
 ---
 
 > **Updated March 2026**: Zsh is now the default shell on macOS since Catalina (10.15) and adopted by more Linux distributions. Oh My Zsh continues to thrive. The comparison and tips below are still accurate.
@@ -131,6 +133,20 @@ The easiest way to dive into Zsh is with [Oh My Zsh](https://ohmyz.sh). It provi
 ### Community
 - [ZSH-Wiki](http://zshwiki.org/home/) - Community-maintained wiki
 - IRC: #zsh at irc.freenode.org - Get help in real-time
+
+## Watch Out
+
+Things that tripped me up during the switch, and still trip people today:
+
+- **Oh My Zsh adds 200-400ms startup time.** On a fresh install it's fine. After 20 plugins and a fancy theme, your terminal takes a visible pause to open. Profile your startup with `zsh -xv` if things feel slow. Consider lazy-loading plugins or switching to a lighter framework like zinit.
+
+- **Zsh globbing requires `setopt GLOB_DOTS` for dotfiles.** The `**/*.md` pattern from the examples above won't match `.hidden/file.md` by default. If you're using globs to find config files, you'll miss dotfiles unless you set this option.
+
+- **Floating-point math doesn't port to Bash.** If you write a script using `$((0.5 / 0.2))` and someone runs it with Bash, they get a syntax error. For portable scripts, stick to integer arithmetic or use `bc`.
+
+- **Shared history has a race condition.** If you have 10 terminals open and all writing history simultaneously, entries can get lost or duplicated. Set `setopt HIST_SAVE_NO_DUPS` and `setopt INC_APPEND_HISTORY` to minimize this, but don't rely on history as an audit log.
+
+- **Suffix aliases can be confusing in shared environments.** If you set `alias -s py=vim`, typing `script.py` opens it in vim instead of running it. Colleagues sharing your dotfiles will be very confused.
 
 ## Your Turn
 

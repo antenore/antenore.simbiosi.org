@@ -31,6 +31,8 @@ tech_entities:
   - OIDC
 original_research: true
 code_density: medium
+donation_context: "This guide comes from years of cleaning up access key sprawl across enterprise AWS environments. If it helped you pass an audit or secure your organization, consider supporting independent cloud security content."
+donation_context_title: "Helped Clean Up Your Keys?"
 ---
 
 ## The Access Key Problem
@@ -261,6 +263,20 @@ Organizations that implement this approach typically see dramatic improvements i
 | Orphaned access keys | Common | Eliminated |
 
 The most significant benefit is the elimination of the "forgotten access key" problem, where keys remain valid long after they should have been removed.
+
+## Watch Out
+
+Additional gotchas beyond the aws:UserAgent caveats already discussed above:
+
+- **SCPs that block CLI access can break service accounts.** The deny policy for non-SSO CLI access sounds great until a Lambda function or an EC2 instance role gets blocked. Service roles like `arn:aws:iam::*:role/service-role/lambda-*` need explicit exceptions, and the wildcard pattern assumes consistent naming. One team naming their role `my-lambda-role` instead of `lambda-my-role` breaks the exception.
+
+- **Cross-account role assumption can bypass your SCPs.** If Account A assumes a role in Account B, Account A's SCP may not apply to actions performed in Account B. This depends on the trust relationship configuration. In complex multi-account environments, test your SCP boundaries explicitly.
+
+- **Short token lifetimes frustrate users.** The sweet spot I've found is 4-8 hours for developer access. Less than 2 hours and people re-authenticate 3-4 times a day, which leads to complaints and workarounds (which is exactly what you're trying to prevent). More than 12 hours increases the window for token theft.
+
+- **"Automated key rotation" assumes automation exists.** Recommending key rotation policies is easy. Building the automation that rotates keys, updates all consumers, validates the new key works, and revokes the old one: that's a project in itself. Most organizations don't have this and end up with a rotation policy that nobody follows.
+
+- **OIDC federation for CI/CD is harder than it sounds.** Setting up GitHub Actions or GitLab CI with OIDC federation requires creating trust relationships, managing audience and subject claims, and testing thoroughly. The initial setup takes 2-3 hours per CI system, not the 15 minutes the docs suggest.
 
 ## Conclusion
 
