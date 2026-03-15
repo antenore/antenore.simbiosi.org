@@ -1,0 +1,117 @@
+# Distribution channel mapping: tag → subreddit/platform/tone
+#
+# Format:
+#   tag:
+#     subreddits: [list of subreddits]
+#     hn: true/false (Hacker News relevance)
+#     tone: technical / conversational / educational
+
+AWS:
+  subreddits: [r/aws, r/devops, r/cloudcomputing]
+  hn: true
+  tone: technical
+
+cloud-governance:
+  subreddits: [r/aws, r/devops, r/sysadmin]
+  hn: true
+  tone: technical
+
+security:
+  subreddits: [r/netsec, r/cybersecurity, r/sysadmin]
+  hn: true
+  tone: technical
+
+IAM:
+  subreddits: [r/aws, r/devops]
+  hn: false
+  tone: technical
+
+SCP:
+  subreddits: [r/aws]
+  hn: false
+  tone: technical
+
+shell:
+  subreddits: [r/commandline, r/linux, r/bash]
+  hn: true
+  tone: conversational
+
+Zsh:
+  subreddits: [r/zsh, r/commandline, r/linux]
+  hn: false
+  tone: conversational
+
+Vim:
+  subreddits: [r/vim, r/commandline]
+  hn: true
+  tone: conversational
+
+linux:
+  subreddits: [r/linux, r/linuxadmin]
+  hn: true
+  tone: technical
+
+ACPI:
+  subreddits: [r/linux, r/linuxhardware, r/archlinux]
+  hn: true
+  tone: educational
+
+remmina:
+  subreddits: [r/linux, r/sysadmin, r/selfhosted]
+  hn: false
+  tone: conversational
+
+remote-desktop:
+  subreddits: [r/sysadmin, r/selfhosted, r/linux]
+  hn: false
+  tone: conversational
+
+gitlab:
+  subreddits: [r/gitlab, r/selfhosted, r/devops]
+  hn: true
+  tone: technical
+
+jekyll:
+  subreddits: [r/jekyll, r/webdev]
+  hn: false
+  tone: conversational
+
+cloudflare:
+  subreddits: [r/CloudFlare, r/webdev]
+  hn: true
+  tone: technical
+
+encryption:
+  subreddits: [r/netsec, r/privacy, r/crypto]
+  hn: true
+  tone: technical
+
+privacy:
+  subreddits: [r/privacy, r/selfhosted]
+  hn: true
+  tone: conversational
+
+AI:
+  subreddits: [r/artificial, r/MachineLearning, r/programming]
+  hn: true
+  tone: technical
+
+governance:
+  subreddits: [r/devops, r/programming]
+  hn: true
+  tone: technical
+
+opensource:
+  subreddits: [r/opensource, r/linux, r/selfhosted]
+  hn: true
+  tone: conversational
+
+compose:
+  subreddits: [r/linux, r/commandline]
+  hn: false
+  tone: educational
+
+keyboard:
+  subreddits: [r/linux, r/unixporn]
+  hn: false
+  tone: educational
