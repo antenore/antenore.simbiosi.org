@@ -97,11 +97,11 @@ Link in comments.
 - ZFS is natively better than OverlayFS for container layers
 - The gap is assembly and visibility, not technology
 - CRA compliance creates real demand for non-Linux container infrastructure
-- Author: 25+ years IT, Remmina maintainer, Kyndryl cloud governance, not a BSD purist - a practitioner
+- Author: 25+ years IT, former Remmina lead maintainer (2014-2023), Kyndryl cloud governance, not a BSD purist - a practitioner
 
 ## Contextual Notes
 
-- Author: Antenore Gatta, infrastructure engineer at Kyndryl, Remmina maintainer for 9 years
+- Author: Antenore Gatta, infrastructure engineer at Kyndryl, former Remmina lead maintainer for 9 years (2014-2023)
 - Tone: opinionated practitioner with receipts, not vendor marketing, not BSD zealotry
 - This is post 1 of a planned 6-part series
 - The POC doesn't exist yet: this post is the landscape analysis and commitment to build it

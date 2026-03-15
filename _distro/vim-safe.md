@@ -46,7 +46,7 @@ VimSafe turns Vim into a secure password vault using Blowfish2 encryption with n
 
 ## Contextual Notes
 
-- Author: Antenore Gatta (25+ years IT, Kyndryl, Remmina maintainer)
+- Author: Antenore Gatta (25+ years IT, Kyndryl, former Remmina lead maintainer 2014-2023)
 - Blog: https://antenore.simbiosi.org
 - Tone: practitioner sharing real-world experience, not vendor marketing
 - NOTE: This is a project page, not a regular blog post

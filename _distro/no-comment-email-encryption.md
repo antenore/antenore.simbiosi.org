@@ -1,7 +1,7 @@
 # Distribution Template: Enhancing No-Comment with Email Encryption
 
 **Source**: 2025-03-08-no-comment-email-encryption.md
-**Words**: 1456 | **Code blocks**: 5 | **Tone**: technical
+**Words**: 1727 | **Code blocks**: 5 | **Tone**: technical
 **Original research**: Yes
 
 ## Technical Summary
@@ -77,11 +77,11 @@ Client-side RSA encryption for comment emails using Web Crypto API, with AWS Lam
 - comment system privacy
 - client side encryption
 - no-comment email
-- 1456 words of technical content
+- 1727 words of technical content
 - Independent analysis on public data
 
 ## Contextual Notes
 
-- Author: Antenore Gatta (25+ years IT, Kyndryl, Remmina maintainer)
+- Author: Antenore Gatta (25+ years IT, Kyndryl, former Remmina lead maintainer 2014-2023)
 - Blog: https://antenore.simbiosi.org
 - Tone: practitioner sharing real-world experience, not vendor marketing

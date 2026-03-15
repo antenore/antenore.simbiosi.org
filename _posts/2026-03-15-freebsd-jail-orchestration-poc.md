@@ -179,7 +179,7 @@ This is the first post in a series. The plan:
 
 I'll document everything: what works, what breaks, and what's missing. If you want to follow along or contribute, the code will be on GitLab.
 
-I maintain [Remmina](https://remmina.org/) (the Linux remote desktop client) and have been working in cloud governance at Kyndryl for over 16 years. I'm not a FreeBSD committer: I'm an infrastructure engineer who thinks FreeBSD deserves better cloud tooling than "just run Linux in a VM."
+I maintained [Remmina](https://remmina.org/) (the Linux remote desktop client) for 9 years and have been working in cloud governance at Kyndryl for over 16 years. I'm not a FreeBSD committer: I'm an infrastructure engineer who thinks FreeBSD deserves better cloud tooling than "just run Linux in a VM."
 
 If you've done work in this space, or you think I'm wrong about something, I want to hear about it.
 

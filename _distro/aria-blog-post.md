@@ -1,7 +1,7 @@
 # Distribution Template: ARIA: Governing AI Participation in Software Development
 
 **Source**: 2025-03-06-aria-blog-post.md
-**Words**: 723 | **Code blocks**: 3 | **Tone**: technical
+**Words**: 901 | **Code blocks**: 3 | **Tone**: technical
 **Original research**: Yes
 
 ## Technical Summary
@@ -83,11 +83,11 @@ ARIA defines granular policies for AI participation in codebases — from full a
 - ai code policy
 - ai participation boundaries
 - developer ai rules
-- 723 words of technical content
+- 901 words of technical content
 - Independent analysis on public data
 
 ## Contextual Notes
 
-- Author: Antenore Gatta (25+ years IT, Kyndryl, Remmina maintainer)
+- Author: Antenore Gatta (25+ years IT, Kyndryl, former Remmina lead maintainer 2014-2023)
 - Blog: https://antenore.simbiosi.org
 - Tone: practitioner sharing real-world experience, not vendor marketing

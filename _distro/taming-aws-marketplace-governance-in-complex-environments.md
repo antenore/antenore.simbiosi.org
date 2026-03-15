@@ -1,7 +1,7 @@
 # Distribution Template: AWS Marketplace in Multi-Account Environments
 
 **Source**: 2025-03-11-taming-aws-marketplace-governance-in-complex-environments.md
-**Words**: 1199 | **Code blocks**: 9 | **Tone**: technical
+**Words**: 1454 | **Code blocks**: 9 | **Tone**: technical
 **Original research**: Yes
 
 ## Technical Summary
@@ -65,11 +65,11 @@ Real-world strategies for controlling AWS Marketplace purchases across multi-acc
 - private marketplace aws
 - aws multi-account governance
 - aws procurement control
-- 1199 words of technical content
+- 1454 words of technical content
 - Independent analysis on public data
 
 ## Contextual Notes
 
-- Author: Antenore Gatta (25+ years IT, Kyndryl, Remmina maintainer)
+- Author: Antenore Gatta (25+ years IT, Kyndryl, former Remmina lead maintainer 2014-2023)
 - Blog: https://antenore.simbiosi.org
 - Tone: practitioner sharing real-world experience, not vendor marketing

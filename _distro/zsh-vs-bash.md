@@ -1,7 +1,7 @@
 # Distribution Template: Z shell vs Bash: Which Shell Reigns Supreme?
 
 **Source**: 2019-10-26-zsh-vs-bash.md
-**Words**: 501 | **Code blocks**: 4 | **Tone**: conversational
+**Words**: 750 | **Code blocks**: 4 | **Tone**: conversational
 **Original research**: No
 
 ## Technical Summary
@@ -52,10 +52,10 @@ A practical comparison of Zsh and Bash covering tab completion, globbing, spelli
 - oh my zsh
 - zsh features
 - switch to zsh
-- 501 words of conversational content
+- 750 words of conversational content
 
 ## Contextual Notes
 
-- Author: Antenore Gatta (25+ years IT, Kyndryl, Remmina maintainer)
+- Author: Antenore Gatta (25+ years IT, Kyndryl, former Remmina lead maintainer 2014-2023)
 - Blog: https://antenore.simbiosi.org
 - Tone: practitioner sharing real-world experience, not vendor marketing

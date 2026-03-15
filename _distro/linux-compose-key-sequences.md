@@ -1,7 +1,7 @@
 # Distribution Template: Linux Compose Key Sequences
 
 **Source**: 2022-08-02-linux-compose-key-sequences.md
-**Words**: 4557 | **Code blocks**: 0 | **Tone**: educational
+**Words**: 4812 | **Code blocks**: 0 | **Tone**: educational
 **Original research**: No
 
 ## Technical Summary
@@ -52,10 +52,10 @@ Complete reference table of Linux compose key sequences for entering accented an
 - special characters linux
 - accented characters linux
 - unicode compose
-- 4557 words of educational content
+- 4812 words of educational content
 
 ## Contextual Notes
 
-- Author: Antenore Gatta (25+ years IT, Kyndryl, Remmina maintainer)
+- Author: Antenore Gatta (25+ years IT, Kyndryl, former Remmina lead maintainer 2014-2023)
 - Blog: https://antenore.simbiosi.org
 - Tone: practitioner sharing real-world experience, not vendor marketing

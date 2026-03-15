@@ -1,7 +1,7 @@
 # Distribution Template: Fixing Broken ACPI DSDT Tables on Linux: 2024 Guide
 
 **Source**: 2025-06-04-fixing-broken-ACPI-DSDT-updated.md
-**Words**: 1385 | **Code blocks**: 13 | **Tone**: educational
+**Words**: 1646 | **Code blocks**: 13 | **Tone**: educational
 **Original research**: Yes
 
 ## Technical Summary
@@ -49,11 +49,11 @@ A modernized guide to fixing ACPI DSDT errors on Linux, based on real-world expe
 - broken bios acpi
 - iasl linux
 - acpi override linux
-- 1385 words of educational content
+- 1646 words of educational content
 - Independent analysis on public data
 
 ## Contextual Notes
 
-- Author: Antenore Gatta (25+ years IT, Kyndryl, Remmina maintainer)
+- Author: Antenore Gatta (25+ years IT, Kyndryl, former Remmina lead maintainer 2014-2023)
 - Blog: https://antenore.simbiosi.org
 - Tone: practitioner sharing real-world experience, not vendor marketing

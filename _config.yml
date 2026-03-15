@@ -136,7 +136,7 @@ compress_html:
 # GEO Metadata configuration
 geo_author_name: "Antenore Gatta"
 geo_author_url: "https://antenore.simbiosi.org/about/"
-geo_author_bio: "Senior Lead Cloud Governance & Security Engineer at Kyndryl. 25+ years in IT, open source maintainer (Remmina), sustainability advocate."
+geo_author_bio: "Senior Lead Cloud Governance & Security Engineer at Kyndryl. 25+ years in IT, former Remmina lead maintainer (2014-2023), sustainability advocate."
 geo_author_sameAs:
   - "https://gitlab.com/antenore"
   - "https://github.com/antenore"

@@ -1,7 +1,7 @@
 # Distribution Template: No-Comment: Adding GitLab Support to a Static Comments Service
 
 **Source**: 2025-03-07-no-comment-commenting.md
-**Words**: 701 | **Code blocks**: 4 | **Tone**: technical
+**Words**: 908 | **Code blocks**: 4 | **Tone**: technical
 **Original research**: Yes
 
 ## Technical Summary
@@ -77,11 +77,11 @@ How I forked No-Comment and added GitLab support to create a privacy-respecting 
 - no-comment cloudflare worker
 - jekyll comments privacy
 - staticman alternative
-- 701 words of technical content
+- 908 words of technical content
 - Independent analysis on public data
 
 ## Contextual Notes
 
-- Author: Antenore Gatta (25+ years IT, Kyndryl, Remmina maintainer)
+- Author: Antenore Gatta (25+ years IT, Kyndryl, former Remmina lead maintainer 2014-2023)
 - Blog: https://antenore.simbiosi.org
 - Tone: practitioner sharing real-world experience, not vendor marketing

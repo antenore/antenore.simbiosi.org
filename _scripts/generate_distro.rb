@@ -139,7 +139,7 @@ def generate_template(post, distro_map)
   # Contextual notes
   lines << '## Contextual Notes'
   lines << ''
-  lines << '- Author: Antenore Gatta (25+ years IT, Kyndryl, Remmina maintainer)'
+  lines << '- Author: Antenore Gatta (25+ years IT, Kyndryl, former Remmina lead maintainer 2014-2023)'
   lines << "- Blog: https://antenore.simbiosi.org"
   lines << '- Tone: practitioner sharing real-world experience, not vendor marketing'
   if post['hidden']

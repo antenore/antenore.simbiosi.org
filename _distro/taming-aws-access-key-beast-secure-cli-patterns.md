@@ -1,7 +1,7 @@
 # Distribution Template: AWS Access Keys and Implementing Secure CLI Access Patterns
 
 **Source**: 2025-03-14-taming-aws-access-key-beast-secure-cli-patterns.md
-**Words**: 1215 | **Code blocks**: 6 | **Tone**: technical
+**Words**: 1480 | **Code blocks**: 6 | **Tone**: technical
 **Original research**: Yes
 
 ## Technical Summary
@@ -65,11 +65,11 @@ Eliminate long-lived IAM access keys using IAM Identity Center SSO, SCPs, and au
 - iam identity center cli
 - disable access keys aws
 - aws scp access keys
-- 1215 words of technical content
+- 1480 words of technical content
 - Independent analysis on public data
 
 ## Contextual Notes
 
-- Author: Antenore Gatta (25+ years IT, Kyndryl, Remmina maintainer)
+- Author: Antenore Gatta (25+ years IT, Kyndryl, former Remmina lead maintainer 2014-2023)
 - Blog: https://antenore.simbiosi.org
 - Tone: practitioner sharing real-world experience, not vendor marketing

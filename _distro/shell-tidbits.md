@@ -1,7 +1,7 @@
 # Distribution Template: Shell tidbits
 
 **Source**: 2018-06-16-shell-tidbits.md
-**Words**: 585 | **Code blocks**: 0 | **Tone**: conversational
+**Words**: 801 | **Code blocks**: 0 | **Tone**: conversational
 **Original research**: No
 
 ## Technical Summary
@@ -46,10 +46,10 @@ A collection of lesser-known shell features including ROT13, process substitutio
 - rot13 shell
 - process substitution
 - unix shell tricks
-- 585 words of conversational content
+- 801 words of conversational content
 
 ## Contextual Notes
 
-- Author: Antenore Gatta (25+ years IT, Kyndryl, Remmina maintainer)
+- Author: Antenore Gatta (25+ years IT, Kyndryl, former Remmina lead maintainer 2014-2023)
 - Blog: https://antenore.simbiosi.org
 - Tone: practitioner sharing real-world experience, not vendor marketing
