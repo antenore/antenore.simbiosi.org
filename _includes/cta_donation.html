@@ -1,0 +1,18 @@
+<!-- Donation CTA with behavioral psychology principles -->
+<div class="support-section">
+    <div class="support-content">
+        <h4>Independent Research, Freely Shared</h4>
+        {% if page.geo_word_count %}
+        <p class="research-effort">This article contains {{ page.geo_word_count }} words of independent analysis based on publicly available data.</p>
+        {% endif %}
+        <p>Most readers scroll past. <strong>Less than 3% of readers contribute</strong> to keeping independent technical content free and accessible.</p>
+        <div class="support-buttons">
+            {% if site.support_url %}
+            <a href="{{ site.support_url }}" class="support-button more-options-button" aria-label="Support options">Support Options</a>
+            {% endif %}
+            {% if site.donation_url %}
+            <a href="{{ site.donation_url }}" class="support-button coffee-button" target="_blank" rel="noopener" aria-label="Buy me a coffee">Buy Me a Coffee</a>
+            {% endif %}
+        </div>
+    </div>
+</div>

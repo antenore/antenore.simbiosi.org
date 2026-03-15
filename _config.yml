@@ -133,9 +133,26 @@ compress_html:
   # blanklines: false # Remove blank lines
   # profile: false    # Generate compression stats
 
+# GEO Metadata configuration
+geo_author_name: "Antenore Gatta"
+geo_author_url: "https://antenore.simbiosi.org/about/"
+geo_author_bio: "Senior Lead Cloud Governance & Security Engineer at Kyndryl. 25+ years in IT, open source maintainer (Remmina), sustainability advocate."
+geo_author_sameAs:
+  - "https://gitlab.com/antenore"
+  - "https://github.com/antenore"
+  - "https://linkedin.com/in/antenore"
+geo_expertise:
+  - "AWS Cloud Governance & Security"
+  - "Open source project sustainability"
+  - "Linux system administration"
+  - "Remote desktop protocols (RDP, VNC, SSH)"
+donation_url: "https://buymeacoffee.com/f5a3yeqpu"
+support_url: "/support/"
+
 exclude:
   [
     "README.md",
+    "SETUP.md",
     "Gemfile",
     "Gemfile.lock",
     "FAQ.md",
@@ -145,7 +162,11 @@ exclude:
     ".git",
     ".gitignore",
     "*.lock",
-    "*.log"
+    "*.log",
+    "_backups",
+    "_reports",
+    "_scripts",
+    "_distro"
   ]
 
 sass:
