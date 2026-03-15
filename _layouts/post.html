@@ -24,6 +24,10 @@ layout: page
     </div>
 {% endif %}
 
+{% unless page.no_toc %}
+{% include toc.html %}
+{% endunless %}
+
 {{content}}
 
 {% if site.post-advance-links contains page.category %}

@@ -1,9 +1,14 @@
-<!-- Donation CTA with behavioral psychology principles -->
+<!-- Contextual donation CTA -->
 <div class="support-section">
     <div class="support-content">
+        {% if page.donation_context %}
+        <h4>{{ page.donation_context_title | default: "Support This Work" }}</h4>
+        <p>{{ page.donation_context }}</p>
+        {% else %}
         <h4>Independent Research, Freely Shared</h4>
         {% if page.geo_word_count %}
         <p class="research-effort">This article contains {{ page.geo_word_count }} words of independent analysis based on publicly available data.</p>
+        {% endif %}
         {% endif %}
         <p>Most readers scroll past. <strong>Less than 3% of readers contribute</strong> to keeping independent technical content free and accessible.</p>
         <div class="support-buttons">

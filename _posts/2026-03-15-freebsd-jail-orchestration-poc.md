@@ -37,6 +37,8 @@ tech_entities:
   - Nomad
 original_research: true
 code_density: low
+donation_context: "Running FreeBSD test nodes for this series has a real cost. If this landscape analysis saved you hours of research, consider keeping the servers running."
+donation_context_title: "Keep the Test Nodes Running"
 ---
 
 > This is the first post in a series where I build a Kubernetes-like orchestration layer on FreeBSD, using only native primitives. No Linux. No VMs. No "just run K8s in bhyve."
@@ -147,6 +149,22 @@ Three things converged:
 2. **The EU Cyber Resilience Act** (in force since December 2024, full requirements by December 2027) is pushing the entire software supply chain toward SBOM compliance and documented security practices. The FreeBSD Foundation [launched a CRA readiness project](https://freebsdfoundation.org/blog/getting-ready-for-the-cyber-resilience-act/) in February 2026. Organizations that embed FreeBSD need container workflows that are auditable and compliant. Linux isn't the only option: it just needs to not be the ONLY option with working tooling.
 
 3. **Visibility.** The people building FreeBSD container infrastructure (Doug Rabson, Dave Cottlehuber, Ed Maste, the Bastille and Pot teams) are doing solid work. But it's invisible outside the BSD community. 96 stars on ocijail. 4 stars on the K8s demo. A 6-hour tutorial at EuroBSDCon 2024 that most people will never see. The documentation gap is as big as the code gap.
+
+## Known Gotchas (Before I Even Start)
+
+Based on the research and what others have hit before me, here's what I already know will bite:
+
+**Rootless is not a thing yet.** Everything runs as root. On Linux, rootless Podman is mature and widely used. On FreeBSD, it's [a known gap](https://freebsdfoundation.org/blog/advancing-cloud-native-containers-on-freebsd-podman-testing-highlights/). For a POC this is acceptable. For production, it's a problem.
+
+**Networking is the biggest blocker.** The 2024 Developer Summit identified it repeatedly. VNET gives you per-jail network stacks, pf gives you filtering and NAT, but there's no equivalent to Linux CNI plugins. No Calico, no Cilium, no Flannel. Inter-jail service discovery and load balancing: you build it yourself. This will likely be the hardest part of the series.
+
+**OCI image compatibility has limits.** You can run FreeBSD OCI images on FreeBSD, and Linux images via Linuxulator, but you can't take an arbitrary Docker Hub image and expect it to work. The FreeBSD OCI images are [small and official](https://download.freebsd.org/releases/OCI-IMAGES/14.2-RELEASE/) but the ecosystem of pre-built FreeBSD container images is tiny compared to Linux.
+
+**Podman on FreeBSD is "evaluation and non-critical production."** That's a direct quote from the [testing report](https://freebsdfoundation.org/blog/advancing-cloud-native-containers-on-freebsd-podman-testing-highlights/). They found networking stability issues, orchestration integration gaps, and the rootless limitation. Honest assessment from the Foundation: I respect that.
+
+**rctl is not cgroups.** Resource limits work, but the granularity is different. cgroups v2 on Linux gives you hierarchical CPU/memory/IO control with pressure stall information. rctl is flatter. Whether this matters for a POC: probably not. For production orchestration: it will.
+
+I'll document each of these as I hit them in practice. Theory is one thing, a running system is another.
 
 ## What's Next
 

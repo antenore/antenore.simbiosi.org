@@ -1,0 +1,100 @@
+<!-- Auto-generated Table of Contents -->
+<nav id="toc" class="toc" aria-label="Table of Contents">
+    <details open>
+        <summary><strong>Contents</strong></summary>
+        <ol id="toc-list"></ol>
+    </details>
+</nav>
+
+<style>
+    .toc {
+        margin: 1.5rem 0;
+        padding: 1rem 1.5rem;
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        background: var(--background);
+        font-size: 0.9rem;
+        line-height: 1.6;
+    }
+
+    .toc summary {
+        cursor: pointer;
+        margin-bottom: 0.5rem;
+    }
+
+    .toc ol {
+        margin: 0;
+        padding-left: 1.5rem;
+    }
+
+    .toc ol ol {
+        padding-left: 1.2rem;
+    }
+
+    .toc li {
+        margin: 0.2rem 0;
+    }
+
+    .toc a {
+        text-decoration: none;
+        color: var(--accent);
+    }
+
+    .toc a:hover {
+        text-decoration: underline;
+    }
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    var content = document.querySelector('.content.post');
+    if (!content) return;
+
+    var headings = content.querySelectorAll('h2, h3');
+    if (headings.length < 3) {
+        var toc = document.getElementById('toc');
+        if (toc) toc.style.display = 'none';
+        return;
+    }
+
+    var list = document.getElementById('toc-list');
+    if (!list) return;
+
+    var currentOl = list;
+    var lastLevel = 2;
+
+    for (var i = 0; i < headings.length; i++) {
+        var h = headings[i];
+        var level = parseInt(h.tagName.charAt(1));
+
+        /* Ensure heading has an id for linking */
+        if (!h.id) {
+            h.id = h.textContent.trim()
+                .toLowerCase()
+                .replace(/[^a-z0-9]+/g, '-')
+                .replace(/(^-|-$)/g, '');
+        }
+
+        if (level > lastLevel) {
+            var subOl = document.createElement('ol');
+            if (currentOl.lastElementChild) {
+                currentOl.lastElementChild.appendChild(subOl);
+            }
+            currentOl = subOl;
+        } else if (level < lastLevel) {
+            currentOl = currentOl.parentElement
+                ? currentOl.parentElement.closest('ol') || list
+                : list;
+        }
+
+        var li = document.createElement('li');
+        var a = document.createElement('a');
+        a.href = '#' + h.id;
+        a.textContent = h.textContent;
+        li.appendChild(a);
+        currentOl.appendChild(li);
+
+        lastLevel = level;
+    }
+});
+</script>
