@@ -117,6 +117,13 @@ module GeoMetadata
       content << "> #{author_bio}" unless author_bio.empty?
       content << ''
 
+      # Project details section
+      site_desc = config['description'] || ''
+      unless site_desc.empty?
+        content << site_desc
+        content << ''
+      end
+
       unless expertise.empty?
         content << '## Expertise'
         expertise.each { |e| content << "- #{e}" }
@@ -138,14 +145,10 @@ module GeoMetadata
         # Strip HTML from excerpt if needed
         desc = desc.to_s.gsub(/<[^>]+>/, '').strip if desc
 
-        content << "### #{title}"
-        content << "- URL: #{url}"
-        content << "- Date: #{date}" if date
-        content << "- Abstract: #{desc}" if desc && !desc.empty?
-        density = post.data['geo_tech_density'] || 0
-        content << "- Tech density: #{density}"
-        content << ''
+        content << "- [#{title}](#{url}): #{desc}" if desc && !desc.empty?
+        content << "- [#{title}](#{url})" if desc.nil? || desc.empty?
       end
+      content << ''
 
       page = Jekyll::PageWithoutAFile.new(site, site.source, '', 'llms.txt')
       page.content = content.join("\n")

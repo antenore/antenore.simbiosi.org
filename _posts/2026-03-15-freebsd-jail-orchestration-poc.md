@@ -83,7 +83,7 @@ And the big one: on November 4, 2025, FreeBSD was [officially added to the OCI R
 
 ### Container Images: official since FreeBSD 14.2
 
-FreeBSD 14.2-RELEASE ships [official OCI images](https://download.freebsd.org/releases/OCI-IMAGES/14.2-RELEASE/) on Docker Hub and GHCR:
+FreeBSD ships [official OCI images](https://download.freebsd.org/releases/OCI-IMAGES/) on Docker Hub and GHCR (available since 14.2-RELEASE, also for 15.0-RELEASE):
 - Static: 5.45 MB (bare minimum)
 - Dynamic: 15.9 MB (shared libraries)
 - Minimal: 35.1 MB (shell + pkg)
@@ -106,7 +106,7 @@ VNET gives each jail its own network stack: routing tables, interfaces, firewall
 
 [Bastille](https://github.com/BastilleBSD/bastille) (1,000 stars, last release February 2026): jail manager with Bastillefiles (think Dockerfile). Zero dependencies, pure shell. Supports thin/thick/empty containers and VNET.
 
-[Pot](https://codeberg.org/bsdpot/pot) (369 stars, last release March 2025): jail framework with ZFS integration and, critically, a [Nomad driver](https://klarasystems.com/articles/cluster-provisioning-with-nomad-and-pot-on-freebsd/) for HashiCorp Nomad orchestration.
+[Pot](https://codeberg.org/bsdpot/pot) (369 stars, last release March 2025, [migrated from GitHub to Codeberg](https://github.com/bsdpot/pot)): jail framework with ZFS integration and, critically, a [Nomad driver](https://klarasystems.com/articles/cluster-provisioning-with-nomad-and-pot-on-freebsd/) for HashiCorp Nomad orchestration. Note: the GitHub repo is marked as no longer actively maintained; Codeberg is the canonical source.
 
 ### The K8s Demo
 
@@ -158,7 +158,7 @@ Based on the research and what others have hit before me, here's what I already 
 
 **Networking is the biggest blocker.** The 2024 Developer Summit identified it repeatedly. VNET gives you per-jail network stacks, pf gives you filtering and NAT, but there's no equivalent to Linux CNI plugins. No Calico, no Cilium, no Flannel. Inter-jail service discovery and load balancing: you build it yourself. This will likely be the hardest part of the series.
 
-**OCI image compatibility has limits.** You can run FreeBSD OCI images on FreeBSD, and Linux images via Linuxulator, but you can't take an arbitrary Docker Hub image and expect it to work. The FreeBSD OCI images are [small and official](https://download.freebsd.org/releases/OCI-IMAGES/14.2-RELEASE/) but the ecosystem of pre-built FreeBSD container images is tiny compared to Linux.
+**OCI image compatibility has limits.** You can run FreeBSD OCI images on FreeBSD, and Linux images via Linuxulator, but you can't take an arbitrary Docker Hub image and expect it to work. The FreeBSD OCI images are [small and official](https://download.freebsd.org/releases/OCI-IMAGES/) but the ecosystem of pre-built FreeBSD container images is tiny compared to Linux.
 
 **Podman on FreeBSD is "evaluation and non-critical production."** That's a direct quote from the [testing report](https://freebsdfoundation.org/blog/advancing-cloud-native-containers-on-freebsd-podman-testing-highlights/). They found networking stability issues, orchestration integration gaps, and the rootless limitation. Honest assessment from the Foundation: I respect that.
 
@@ -170,7 +170,7 @@ I'll document each of these as I hit them in practice. Theory is one thing, a ru
 
 This is the first post in a series. The plan:
 
-1. **Environment setup**: FreeBSD 14.2, ZFS pool, ocijail, Podman. Get a container running.
+1. **Environment setup**: FreeBSD 15.0, ZFS pool, ocijail, Podman. Get a container running.
 2. **Networking**: VNET jails with pf NAT. Inter-container communication. Service discovery.
 3. **Storage**: ZFS datasets as container volumes. Snapshots for rollback.
 4. **Scheduling**: A minimal scheduler that reads a YAML manifest and creates jails across a node.
@@ -179,7 +179,7 @@ This is the first post in a series. The plan:
 
 I'll document everything: what works, what breaks, and what's missing. If you want to follow along or contribute, the code will be on GitLab.
 
-I maintained [Remmina](https://remmina.org/) (the Linux remote desktop client) for 9 years and have been working in cloud governance at Kyndryl for over 16 years. I'm not a FreeBSD committer: I'm an infrastructure engineer who thinks FreeBSD deserves better cloud tooling than "just run Linux in a VM."
+I maintained [Remmina](https://remmina.org/) (the Linux remote desktop client) for 9 years and have been working in IT compliance and cloud governance at IBM and Kyndryl for over 16 years. I'm not a FreeBSD committer: I'm an infrastructure engineer who thinks FreeBSD deserves better cloud tooling than "just run Linux in a VM."
 
 If you've done work in this space, or you think I'm wrong about something, I want to hear about it.
 
