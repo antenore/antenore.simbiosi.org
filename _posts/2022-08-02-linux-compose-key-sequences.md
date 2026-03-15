@@ -23,10 +23,14 @@ tech_entities:
   - Unicode
 original_research: false
 code_density: low
+updated_date: 2026-03-15
 ---
+
+> **Updated March 2026**: These compose key sequences remain valid on X11 and most Wayland compositors that support XKB compose. The original source (hermit.org) is no longer online — this page serves as an updated reference.
+
 # Linux Compose Key Sequences
 
-Taken from: http://www.hermit.org/Linux/ComposeKeys.html
+Originally sourced from hermit.org/Linux/ComposeKeys.html (now offline).
 
 This table shows the compose key sequences, which can be used to enter accented and other non-standard characters in Linux.
 

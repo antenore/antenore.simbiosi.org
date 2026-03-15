@@ -5,7 +5,7 @@ layout: post
 author: antenore
 permalink: /zsh-vs-bash/
 date: 2019-10-26 12:00:00 +0100
-last_modified_at: 2025-03-14 12:00:00 +0100
+last_modified_at: 2026-03-15 12:00:00 +0100
 category: blog
 tags:
   - shell
@@ -26,6 +26,8 @@ tech_entities:
 original_research: false
 code_density: medium
 ---
+
+> **Updated March 2026**: Zsh is now the default shell on macOS since Catalina (10.15) and adopted by more Linux distributions. Oh My Zsh continues to thrive. The comparison and tips below are still accurate.
 
 ## TL;DR: Why Zsh Might Be Your Next Shell
 

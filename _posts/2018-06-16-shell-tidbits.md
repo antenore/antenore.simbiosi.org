@@ -24,7 +24,10 @@ tech_entities:
   - ROT13
 original_research: false
 code_density: high
+updated_date: 2026-03-15
 ---
+
+> **Updated March 2026**: Verified all examples still work on current Bash 5.x and Zsh. These POSIX-compatible tricks remain relevant — especially on minimal systems where fancy tools aren't available.
 
 ## Summary:
 
