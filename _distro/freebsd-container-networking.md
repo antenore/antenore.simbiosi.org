@@ -1,6 +1,6 @@
 # Distribution Template: Container Networking on FreeBSD
 
-**Source**: 2026-03-16-freebsd-container-networking.md
+**Source**: 2026-01-31-freebsd-container-networking.md
 **Words**: ~2800 | **Code blocks**: 20+ | **Tone**: technical, honest, practical
 **Original research**: Yes (all commands verified on FreeBSD 15.0 with Podman 5.7.1, CNI backend)
 

@@ -1,6 +1,6 @@
 # Distribution Template: First OCI Container on FreeBSD
 
-**Source**: 2026-03-05-freebsd-first-oci-container-jail.md
+**Source**: 2026-01-24-freebsd-first-oci-container-jail.md
 **Words**: ~2200 | **Code blocks**: 15+ | **Tone**: technical, practical, hands-on
 **Original research**: Yes (hands-on setup and testing, all commands verified on FreeBSD 15.0)
 
