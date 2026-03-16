@@ -101,7 +101,7 @@ ssh-keygen -t ed25519
 
 ## Cloud-Init: nuageinit, Not the Python One
 
-FreeBSD doesn't use the Python cloud-init you know from Ubuntu or RHEL. It has `nuageinit`: a native C implementation that reads a CD-ROM labeled `cidata` (the NoCloud datasource). It supports the basics: hostname, users, SSH keys, `write_files`, `runcmd`.
+FreeBSD doesn't use the Python cloud-init you know from Ubuntu or RHEL. It has `nuageinit`: a native C implementation that reads a CD-ROM labeled `cidata` (the NoCloud datasource). It supports the basics: hostname, users, SSH keys, `write_files`, `runcmd`, and `packages`.
 
 Create two files in `/tmp/cidata/`:
 
@@ -130,6 +130,14 @@ users:
     ssh_authorized_keys:
       - ssh-ed25519 AAAA... your-key-here
 
+packages:
+  - sudo
+
+network:
+  ethernets:
+    vtnet0:
+      dhcp4: true
+
 write_files:
   - path: /boot/loader.conf.d/serial.conf
     content: |
@@ -143,8 +151,6 @@ write_files:
 
 runcmd:
   - echo '-S115200 -Dh' > /boot.config
-  - sysrc ifconfig_vtnet0="DHCP"
-  - service netif restart
   - service sshd enable
   - service sshd start
 ```
@@ -152,7 +158,7 @@ runcmd:
 A few notes on the user-data:
 
 - Serial console goes in `/boot/loader.conf.d/serial.conf`, not the main `loader.conf`. Cleaner, and you won't accidentally overwrite existing settings.
-- DHCP is NOT enabled by default. The `runcmd` block runs `sysrc ifconfig_vtnet0="DHCP"` and restarts networking. Without this, the VM boots with no network.
+- **Update:** the `network:` block handles DHCP natively via nuageinit. My original version used `sysrc ifconfig_vtnet0="DHCP"` in `runcmd` as a workaround because I didn't know about the `network:` directive. Turns out nuageinit's code (`/usr/libexec/nuageinit`, line 403) checks for `dhcp4: true` and writes `ifconfig_vtnet0="DHCP"` to the network config. The man page even has an example with `network: ethernets:`. Thanks again to the [r/freebsd thread](https://www.reddit.com/r/freebsd/comments/1rv8mnb/comment/oar7ye2/) for pushing me to look harder.
 - Put your SSH key on both the `freebsd` user and `root`. Belt and suspenders.
 
 Build the ISO:
@@ -285,11 +291,11 @@ The nftables rules go in `/etc/nftables.conf`. Add `iif "virbr0" accept` after t
 
 The iptables-legacy rules (for Docker) require either a systemd service or removal of Docker entirely. If you don't need Docker on this host, uninstalling it simplifies your firewall considerably.
 
-## Post-Boot: sudo Is Not Installed
+## Post-Boot: sudo and the packages Directive
 
-One last surprise: nuageinit does NOT install packages. The `sudo:` directive in cloud-init user-data configures sudoers entries, but it doesn't install the `sudo` binary. FreeBSD base doesn't include it.
+**Update:** my original version of this post claimed nuageinit doesn't install packages. Wrong. Reddit user [EinalButtocks pointed out](https://www.reddit.com/r/freebsd/comments/1rv8mnb/comment/oar7ye2/) that the `packages:` directive works fine. I had a typo in my user-data and jumped to the wrong conclusion. The user-data example above now includes `packages: [sudo]`, which installs sudo on first boot automatically.
 
-Use `su` to bootstrap:
+If you're working from an older version of this guide without the `packages:` directive, you can bootstrap manually:
 
 ```bash
 ssh freebsd@192.168.122.149
@@ -297,7 +303,7 @@ su -l root -c 'pkg install -y sudo'
 su -l root -c 'echo "%wheel ALL=(ALL:ALL) NOPASSWD: ALL" > /usr/local/etc/sudoers.d/wheel'
 ```
 
-After that, `sudo` works normally for the `freebsd` user.
+Either way, the `sudo:` directive in the user config only creates sudoers entries: FreeBSD base doesn't ship sudo, so you need to install the binary separately via `packages:` or `pkg`.
 
 ## Final State
 
@@ -338,7 +344,7 @@ Seven things that will bite you if you don't see them coming:
 
 6. **Docker and libvirt: double firewall.** Docker uses iptables-legacy with FORWARD policy DROP. nftables also has a forward chain. Your VM traffic must survive both. This is the most confusing part: a packet traverses nftables, then iptables-legacy, and if either drops it, it's gone. Explicitly allow `virbr0` in both.
 
-7. **nuageinit doesn't install sudo.** FreeBSD base system doesn't include sudo. The cloud-init `sudo:` directive only creates sudoers entries. Use `su -l root` to install the package, then configure sudoers.
+7. **FreeBSD base doesn't include sudo.** The cloud-init `sudo:` directive only creates sudoers entries, it doesn't install the binary. Add `packages: [sudo]` to your user-data (nuageinit supports it), or install manually via `su -l root -c 'pkg install -y sudo'`. Thanks to [EinalButtocks on Reddit](https://www.reddit.com/r/freebsd/comments/1rv8mnb/comment/oar7ye2/) for the correction on `packages:` support.
 
 ## What's Next
 
