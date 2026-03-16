@@ -260,7 +260,7 @@ Podman CLI
 
 Podman talks OCI. ocijail translates OCI operations into jail operations. The jail gets a ZFS-backed filesystem, a VNET network stack, and pf-managed connectivity. conmon watches the process and handles restarts.
 
-No Docker daemon. No containerd. No shim processes. Just Podman, ocijail, and the FreeBSD kernel.
+The entire stack is Podman, ocijail, and the FreeBSD kernel. There's no Docker daemon, no containerd, no shim processes in between.
 
 ## Watch Out
 
@@ -274,13 +274,13 @@ Three new gotchas on top of the [7 from the VM setup post](/freebsd-vm-headless-
 
 ## What's Next
 
-The container runs. It has network access. It can serve traffic. But everything is single-node and single-container. The next posts will tackle the hard parts:
+The container runs. It has network access. It can serve traffic. But everything is single-node and single-container. The next posts tackle the hard parts:
 
-- **Networking**: VNET jails with pf NAT. Inter-container communication. Can two containers find each other by name? That's service discovery, and FreeBSD doesn't have a CNI plugin ecosystem.
+- **Networking**: [Container networking on FreeBSD](/freebsd-container-networking/) - IP connectivity, port forwarding, pods, and why DNS service discovery doesn't work out of the box.
 - **Storage**: ZFS datasets as persistent volumes. Snapshots for rollback. This is where FreeBSD should shine.
 - **Scheduling**: A minimal scheduler that reads a YAML manifest and creates jails. The beginnings of an orchestration layer.
 
-The pieces fit. Now we have to build with them.
+Next up: can these containers actually talk to each other?
 
 ---
 

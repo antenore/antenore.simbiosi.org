@@ -51,17 +51,17 @@ And yet, when you search for "Kubernetes on FreeBSD", you find workarounds runni
 
 I'm going to build a proof of concept that ties these pieces together. Not a Kubernetes clone: a FreeBSD-native orchestrator that uses jails, ZFS, and VNET the way they were meant to be used.
 
-## The "FreeBSD Isn't Ready" Narrative
+## So, is FreeBSD ready or not?
 
-Search for FreeBSD and containers, and you'll find a consistent story: close but not there yet.
+Google "FreeBSD containers" and the answer is always the same: almost, but not quite.
 
 [The Register](https://www.theregister.com/2024/12/05/freebsd_142/) (December 2024): "do still have to run it as root - even though rootless operation is one of Podman's selling points on Linux." Fair point, but rootless is a convenience feature, not a prerequisite for orchestration.
 
-The [f3s project](https://foo.zone/gemfeed/2024-11-17-f3s-kubernetes-with-freebsd-part-1.html) (November 2024): an attempt at "Kubernetes with FreeBSD" that actually runs Linux VMs on a FreeBSD host via bhyve. The author gave up on native FreeBSD because the networking stack for containers isn't there. Honest, but it reinforces the narrative.
+The [f3s project](https://foo.zone/gemfeed/2024-11-17-f3s-kubernetes-with-freebsd-part-1.html) (November 2024): an attempt at "Kubernetes with FreeBSD" that actually runs Linux VMs on a FreeBSD host via bhyve. The author gave up on native FreeBSD because the networking stack for containers isn't there. Honest, but it doesn't help.
 
 FreeBSD forums in 2025: people [asking about Docker Compose on FreeBSD](https://forums.freebsd.org/threads/linux-docker-docker-compose-in-2025.99100/), getting pointed to Linuxulator workarounds.
 
-The pattern is always the same: someone tries to replicate the Linux container experience on FreeBSD 1:1, hits the gaps, and concludes FreeBSD isn't ready.
+It's always the same loop: someone tries to replicate the Linux container experience on FreeBSD 1:1, hits the gaps, and concludes FreeBSD isn't ready.
 
 But that's the wrong question. The right question is: can FreeBSD do what containers actually DO, using its own primitives?
 
@@ -73,7 +73,7 @@ Let's look at the building blocks, with real version numbers and dates.
 
 FreeBSD jails provide process isolation, filesystem isolation, and network isolation through a single `jail(2)` system call. Where Linux bolted on namespaces incrementally (mount 2002, PID 2006, network 2009, user 2013), FreeBSD had a coherent isolation model from day one.
 
-The philosophical difference matters: Linux containers are additive (start with nothing, add capabilities). FreeBSD jails are subtractive (start with a full system, restrict). Both work. The subtractive model is arguably easier to reason about for security.
+The philosophical difference matters: Linux containers are additive (start with nothing, add capabilities). FreeBSD jails are subtractive (start with a full system, restrict). Both work. The subtractive model is which is simpler to audit.
 
 ### OCI Compliance: ocijail (2023-present)
 
@@ -114,7 +114,7 @@ In August 2023, Doug Rabson [posted on Mastodon](https://mastodon.world/@dfr/110
 
 That demo has 4 stars on GitHub. Almost nobody knows it exists.
 
-## The Gap Is Not Technology: It's Assembly
+## All the pieces, no glue
 
 Look at the list above. Isolation, OCI compliance, images, storage, networking, resource limits, container management, even a working K8s node demo. All the pieces exist.
 
@@ -132,7 +132,7 @@ That's what Kubernetes does on Linux. Not with alien technology: with syscalls, 
 
 I'm starting a POC for a FreeBSD-native orchestrator. Working name: still open. The constraints:
 
-- **FreeBSD only.** No Linux compatibility layers, no bhyve VMs, no Linuxulator.
+- **FreeBSD only.** No running Linux VMs to fake container support. Pure jails, no bhyve, no Linuxulator.
 - **Native primitives.** jails for isolation, ZFS for storage, VNET + pf for networking, rctl for resource limits.
 - **OCI-compatible.** Use ocijail as the runtime. Accept standard OCI images.
 - **Simple first.** Single-node scheduler before multi-node. `jail.conf` generation before custom API servers.
@@ -171,7 +171,7 @@ I'll document each of these as I hit them in practice. Theory is one thing, a ru
 This is the first post in a series. The plan:
 
 1. **Environment setup**: FreeBSD 15.0, ZFS pool, ocijail, Podman. Get a container running. (Start with the [headless VM setup guide](/freebsd-vm-headless-linux/), then follow the [first container walkthrough](/freebsd-first-oci-container/).)
-2. **Networking**: VNET jails with pf NAT. Inter-container communication. Service discovery.
+2. **Networking**: [Container networking on FreeBSD](/freebsd-container-networking/) - IP connectivity, port forwarding, pods, DNS service discovery gap, and the CNI deprecation risk.
 3. **Storage**: ZFS datasets as container volumes. Snapshots for rollback.
 4. **Scheduling**: A minimal scheduler that reads a YAML manifest and creates jails across a node.
 5. **Multi-node**: Extending to a second node. Overlay networking.

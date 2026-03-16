@@ -1,6 +1,6 @@
 # Distribution Template: FreeBSD VM on Headless Linux
 
-**Source**: 2026-03-16-freebsd-vm-headless-linux-cloud-init.md
+**Source**: 2026-02-23-freebsd-vm-headless-linux-cloud-init.md
 **Words**: ~2500 | **Code blocks**: 12+ | **Tone**: technical, practical, problem-solving
 **Original research**: Yes (real debugging session, all gotchas hit firsthand)
 
