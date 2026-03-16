@@ -170,7 +170,7 @@ I'll document each of these as I hit them in practice. Theory is one thing, a ru
 
 This is the first post in a series. The plan:
 
-1. **Environment setup**: FreeBSD 15.0, ZFS pool, ocijail, Podman. Get a container running.
+1. **Environment setup**: FreeBSD 15.0, ZFS pool, ocijail, Podman. Get a container running. (Start with the [headless VM setup guide](/freebsd-vm-headless-linux/) if you need a FreeBSD box first.)
 2. **Networking**: VNET jails with pf NAT. Inter-container communication. Service discovery.
 3. **Storage**: ZFS datasets as container volumes. Snapshots for rollback.
 4. **Scheduling**: A minimal scheduler that reads a YAML manifest and creates jails across a node.
