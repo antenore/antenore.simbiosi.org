@@ -39,6 +39,8 @@ layout: null
   --text-light: #333333;  // Secondary text color (dark gray)
   --background: #FFFFFF;  // Main background (white)
   --background-alt: #F5F5F5; // Secondary background (very light gray)
+  --code-bg: #F5F5F5;      // Code block background
+  --code-border: #DDDDDD;  // Code block border
   --border: #DDDDDD;      // Border color (light gray)
   --accent-color: #3D80B9; // Blue for highlights
 
@@ -91,9 +93,11 @@ layout: null
     --text-light: #DDDDDD;  // Secondary text color (light gray)
     --background: #121212;  // Main background (near black)
     --background-alt: #222222; // Secondary background (dark gray)
+    --code-bg: #1e1e1e;      // Code block background (neutral dark)
+    --code-border: #3a3a3a;  // Code block border
     --border: #444444;      // Border color (medium gray)
     --accent-color: #3D80B9; // Blue for highlights
-    
+
     // Darker shadows for dark mode
     --elevation-1: 0 1px 3px rgba(0,0,0,0.24), 0 1px 2px rgba(0,0,0,0.36);
     --elevation-2: 0 3px 6px rgba(0,0,0,0.30), 0 2px 4px rgba(0,0,0,0.24);
@@ -111,7 +115,8 @@ layout: null
   --text-light: #B0B0B0;  // Secondary text color
   --background: #121212;  // Background (near black)
   --background-alt: #1A1A2E; // Nav/alt background
-  --code-bg: #1e1e1e;     // Code block background
+  --code-bg: #1e1e1e;     // Code block background (neutral dark, not navy)
+  --code-border: #3a3a3a; // Code block border
   --border: #333333;      // Border color
   --selection: rgba(130, 183, 240, 0.3); // Selection color
 
@@ -131,9 +136,11 @@ layout: null
   --text-light: #333333;  // Secondary text color (dark gray)
   --background: #FFFFFF;  // Main background (white)
   --background-alt: #F5F5F5; // Secondary background (very light gray)
+  --code-bg: #F5F5F5;      // Code block background
+  --code-border: #DDDDDD;  // Code block border
   --border: #DDDDDD;      // Border color (light gray)
   --accent-color: #3D80B9; // Blue for highlights
-  
+
   // Light mode shadows
   --elevation-1: 0 1px 3px rgba(0,0,0,0.12), 0 1px 2px rgba(0,0,0,0.24);
   --elevation-2: 0 3px 6px rgba(0,0,0,0.15), 0 2px 4px rgba(0,0,0,0.12);
@@ -579,8 +586,8 @@ img {
 pre, code {
   font-family: var(--font-mono);
   font-size: 1.4rem;
-  background-color: var(--background-alt);
-  border: 1px solid var(--border);
+  background-color: var(--code-bg);
+  border: 1px solid var(--code-border);
 }
 
 code {

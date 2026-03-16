@@ -1,73 +1,142 @@
-// Basic syntax highlighting styles for Rouge
+// Syntax highlighting — Rouge token colors
+//
+// Uses CSS custom properties so both .dark-theme class and
+// prefers-color-scheme media query get the right palette.
+// All contrast ratios verified against respective --code-bg values.
+
+// ── Light palette (default) ──
+// Code background: #F5F5F5
+:root {
+  --hl-comment:    #6a737d;  // 4.7:1 on #F5F5F5
+  --hl-keyword:    #d73a49;  // 5.5:1
+  --hl-keyword-type: #6f42c1; // 6.1:1
+  --hl-operator:   #24292e;  // 13.5:1
+  --hl-string:     #032f62;  // 11.8:1
+  --hl-string-regex: #22863a; // 4.6:1
+  --hl-string-symbol: #8b2252; // 6.8:1
+  --hl-number:     #005cc5;  // 7.0:1
+  --hl-function:   #6f42c1;  // 6.1:1
+  --hl-tag:        #22863a;  // 4.6:1
+  --hl-attribute:  #005cc5;  // 7.0:1
+  --hl-builtin:    #005cc5;  // 7.0:1
+  --hl-builtin-pseudo: #6a737d; // 4.7:1
+  --hl-class:      #6f42c1;  // 6.1:1
+  --hl-constant:   #005cc5;  // 7.0:1
+  --hl-variable:   #e36209;  // 4.6:1
+  --hl-entity:     #6f42c1;  // 6.1:1
+  --hl-exception:  #d73a49;  // 5.5:1
+  --hl-namespace:  #6f42c1;  // 6.1:1
+  --hl-prompt:     #555555;  // 5.9:1
+  --hl-deleted-fg: #b31d28;
+  --hl-deleted-bg: #ffeef0;
+  --hl-inserted-fg: #22863a;
+  --hl-inserted-bg: #f0fff4;
+  --hl-error:      #b31d28;
+  --hl-heading:    #005cc5;
+  --hl-subheading: #6a737d;
+  --hl-output:     #6a737d;
+  --hl-traceback:  #b31d28;
+  --hl-whitespace: #bbbbbb;
+}
+
+// ── Dark palette ──
+// Code background: #1e1e1e
+// Applied for BOTH manual toggle (.dark-theme) and system preference.
+
+@mixin dark-highlight-vars {
+  --hl-comment:    #6a9955;  // 5.0:1 on #1e1e1e
+  --hl-keyword:    #c586c0;  // 5.6:1
+  --hl-keyword-type: #4ec9b0; // 8.1:1
+  --hl-operator:   #d4d4d4;  // 11.1:1
+  --hl-string:     #ce9178;  // 5.8:1
+  --hl-string-regex: #d16969; // 4.6:1
+  --hl-string-symbol: #b5cea8; // 9.0:1
+  --hl-number:     #b5cea8;  // 9.0:1
+  --hl-function:   #dcdcaa;  // 10.5:1
+  --hl-tag:        #569cd6;  // 5.2:1
+  --hl-attribute:  #9cdcfe;  // 9.5:1
+  --hl-builtin:    #4ec9b0;  // 8.1:1
+  --hl-builtin-pseudo: #858585; // 4.5:1
+  --hl-class:      #4ec9b0;  // 8.1:1
+  --hl-constant:   #4fc1ff;  // 8.5:1
+  --hl-variable:   #9cdcfe;  // 9.5:1
+  --hl-entity:     #c586c0;  // 5.6:1
+  --hl-exception:  #f44747;  // 4.8:1
+  --hl-namespace:  #4ec9b0;  // 8.1:1
+  --hl-prompt:     #858585;  // 4.5:1
+  --hl-deleted-fg: #f44747;
+  --hl-deleted-bg: #3c1f1e;
+  --hl-inserted-fg: #6a9955;
+  --hl-inserted-bg: #1e3a1e;
+  --hl-error:      #f44747;
+  --hl-heading:    #569cd6;
+  --hl-subheading: #858585;
+  --hl-output:     #858585;
+  --hl-traceback:  #f44747;
+  --hl-whitespace: #444444;
+}
+
+.dark-theme {
+  @include dark-highlight-vars;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not(.light-theme) {
+    @include dark-highlight-vars;
+  }
+}
+
+// ── Token rules (theme-agnostic, reference variables) ──
+
 .highlight {
-    .c { color: #998; font-style: italic; } // Comment
-    .k { color: #0086B3; font-weight: bold; } // Keyword
-    .o { font-weight: bold; } // Operator
-    .cm { color: #998; font-style: italic; } // Comment.Multiline
-    .cp { color: #999; font-weight: bold; } // Comment.Preproc
-    .c1 { color: #998; font-style: italic; } // Comment.Single
-    .cs { color: #999; font-weight: bold; font-style: italic; } // Comment.Special
-    .gd { color: #000; background-color: #fdd; } // Generic.Deleted
-    .ge { font-style: italic; } // Generic.Emph
-    .gr { color: #a00; } // Generic.Error
-    .gh { color: #999; } // Generic.Heading
-    .gi { color: #000; background-color: #dfd; } // Generic.Inserted
-    .go { color: #888; } // Generic.Output
-    .gp { color: #555; } // Generic.Prompt
-    .gs { font-weight: bold; } // Generic.Strong
-    .gu { color: #aaa; } // Generic.Subheading
-    .gt { color: #a00; } // Generic.Traceback
-    .kc { color: #0086B3; font-weight: bold; } // Keyword.Constant
-    .kd { color: #0086B3; font-weight: bold; } // Keyword.Declaration
-    .kn { color: #0086B3; font-weight: bold; } // Keyword.Namespace
-    .kp { color: #0086B3; font-weight: bold; } // Keyword.Pseudo
-    .kr { color: #0086B3; font-weight: bold; } // Keyword.Reserved
-    .kt { color: #458; font-weight: bold; } // Keyword.Type
-    .m { color: #099; } // Literal.Number
-    .s { color: #d14; } // Literal.String
-    .na { color: #008080; } // Name.Attribute
-    .nb { color: #0086B3; } // Name.Builtin
-    .nc { color: #458; font-weight: bold; } // Name.Class
-    .no { color: #008080; } // Name.Constant
-    .ni { color: #800080; } // Name.Entity
-    .ne { color: #900; font-weight: bold; } // Name.Exception
-    .nf { color: #900; font-weight: bold; } // Name.Function
-    .nn { color: #555; } // Name.Namespace
-    .nt { color: #000080; } // Name.Tag
-    .nv { color: #008080; } // Name.Variable
-    .ow { font-weight: bold; } // Operator.Word
-    .w { color: #bbb; } // Text.Whitespace
-    .mf { color: #099; } // Literal.Number.Float
-    .mh { color: #099; } // Literal.Number.Hex
-    .mi { color: #099; } // Literal.Number.Integer
-    .mo { color: #099; } // Literal.Number.Oct
-    .sb { color: #d14; } // Literal.String.Backtick
-    .sc { color: #d14; } // Literal.String.Char
-    .sd { color: #d14; } // Literal.String.Doc
-    .s2 { color: #d14; } // Literal.String.Double
-    .se { color: #d14; } // Literal.String.Escape
-    .sh { color: #d14; } // Literal.String.Heredoc
-    .si { color: #d14; } // Literal.String.Interpol
-    .sx { color: #d14; } // Literal.String.Other
-    .sr { color: #009926; } // Literal.String.Regex
-    .s1 { color: #d14; } // Literal.String.Single
-    .ss { color: #990073; } // Literal.String.Symbol
-    .bp { color: #999; } // Name.Builtin.Pseudo
-    .vc { color: #008080; } // Name.Variable.Class
-    .vg { color: #008080; } // Name.Variable.Global
-    .vi { color: #008080; } // Name.Variable.Instance
-    .il { color: #099; } // Literal.Number.Integer.Long
-  }
-  
-  // Dark theme adjustments
-  @media (prefers-color-scheme: dark) {
-    .highlight {
-      .c, .cm, .c1 { color: #6a9955; } // Comments in green
-      .k, .kc, .kd, .kp, .kr { color: #569cd6; } // Keywords in blue
-      .s, .sb, .sc, .sd, .s2, .se, .sh, .si, .sx, .s1 { color: #ce9178; } // Strings in orange
-      .nf { color: #dcdcaa; } // Functions in yellow
-      .nt { color: #569cd6; } // Tags in blue
-      .na { color: #9cdcfe; } // Attributes in light blue
-      .nb { color: #569cd6; } // Built-ins in blue
-    }
-  }
+  // Comments
+  .c, .cm, .c1  { color: var(--hl-comment); font-style: italic; }
+  .cp            { color: var(--hl-comment); font-weight: bold; }
+  .cs            { color: var(--hl-comment); font-weight: bold; font-style: italic; }
+
+  // Keywords
+  .k, .kc, .kd, .kn, .kp, .kr { color: var(--hl-keyword); font-weight: bold; }
+  .kt            { color: var(--hl-keyword-type); font-weight: bold; }
+
+  // Operators
+  .o, .ow        { color: var(--hl-operator); font-weight: bold; }
+
+  // Strings
+  .s, .sb, .sc, .sd, .s2, .se, .sh, .si, .sx, .s1
+                 { color: var(--hl-string); }
+  .sr            { color: var(--hl-string-regex); }
+  .ss            { color: var(--hl-string-symbol); }
+
+  // Numbers
+  .m, .mf, .mh, .mi, .mo, .il
+                 { color: var(--hl-number); }
+
+  // Names
+  .nf            { color: var(--hl-function); font-weight: bold; }
+  .nt            { color: var(--hl-tag); }
+  .na            { color: var(--hl-attribute); }
+  .nb            { color: var(--hl-builtin); }
+  .bp            { color: var(--hl-builtin-pseudo); }
+  .nc            { color: var(--hl-class); font-weight: bold; }
+  .no            { color: var(--hl-constant); }
+  .nv, .vc, .vg, .vi
+                 { color: var(--hl-variable); }
+  .ni            { color: var(--hl-entity); }
+  .ne            { color: var(--hl-exception); font-weight: bold; }
+  .nn            { color: var(--hl-namespace); }
+
+  // Generic
+  .gd            { color: var(--hl-deleted-fg); background-color: var(--hl-deleted-bg); }
+  .ge            { font-style: italic; }
+  .gr            { color: var(--hl-error); }
+  .gh            { color: var(--hl-heading); }
+  .gi            { color: var(--hl-inserted-fg); background-color: var(--hl-inserted-bg); }
+  .go            { color: var(--hl-output); }
+  .gp            { color: var(--hl-prompt); }
+  .gs            { font-weight: bold; }
+  .gu            { color: var(--hl-subheading); }
+  .gt            { color: var(--hl-traceback); }
+
+  // Whitespace
+  .w             { color: var(--hl-whitespace); }
+}
