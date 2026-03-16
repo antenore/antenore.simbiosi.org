@@ -172,10 +172,9 @@ This is the first post in a series. The plan:
 
 1. **Environment setup**: FreeBSD 15.0, ZFS pool, ocijail, Podman. Get a container running. (Start with the [headless VM setup guide](/freebsd-vm-headless-linux/), then follow the [first container walkthrough](/freebsd-first-oci-container/).)
 2. **Networking**: [Container networking on FreeBSD](/freebsd-container-networking/) - IP connectivity, port forwarding, pods, DNS service discovery gap, and the CNI deprecation risk.
-3. **Storage**: ZFS datasets as container volumes. Snapshots for rollback.
-4. **Scheduling**: A minimal scheduler that reads a YAML manifest and creates jails across a node.
-5. **Multi-node**: Extending to a second node. Overlay networking.
-6. **Real workload**: Deploy a multi-service application (web + db + cache) and stress test it.
+3. **Native tools**: [Bastille, Pot, and the Nomad stack](/freebsd-native-jail-tools/) - FreeBSD-native jail tools that solve the CNI gaps without needing Linux container infrastructure.
+4. **Deep dives**: Bastille for single-node deployments, Pot+Nomad+Consul for orchestration with service discovery.
+5. **Real workload**: Deploy a multi-service application and stress test it.
 
 I'll document everything: what works, what breaks, and what's missing. If you want to follow along or contribute, the code will be on GitLab.
 

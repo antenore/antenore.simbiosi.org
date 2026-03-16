@@ -373,7 +373,7 @@ Four new gotchas on top of the [10 from previous posts](/freebsd-first-oci-conta
 
 ## What's Next
 
-Networking works well enough for single-node setups. Next up: **storage**. ZFS datasets as container volumes, snapshots for rollback, and persistent data across container restarts. This is where FreeBSD should be ahead of Linux, not behind it.
+The CNI gaps identified here are real, but they're Podman-on-FreeBSD problems, not FreeBSD problems. FreeBSD has native jail tools that solve networking, service discovery, and orchestration without needing CNI at all. Next up: [Bastille, Pot, and the Nomad stack](/freebsd-native-jail-tools/).
 
 ---
 

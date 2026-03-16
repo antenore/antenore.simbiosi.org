@@ -276,9 +276,8 @@ Three new gotchas on top of the [7 from the VM setup post](/freebsd-vm-headless-
 
 The container runs. It has network access. It can serve traffic. But everything is single-node and single-container. The next posts tackle the hard parts:
 
-- **Networking**: [Container networking on FreeBSD](/freebsd-container-networking/) - IP connectivity, port forwarding, pods, and why DNS service discovery doesn't work out of the box.
-- **Storage**: ZFS datasets as persistent volumes. Snapshots for rollback. This is where FreeBSD should shine.
-- **Scheduling**: A minimal scheduler that reads a YAML manifest and creates jails. The beginnings of an orchestration layer.
+- **Networking**: [Container networking on FreeBSD](/freebsd-container-networking/) - IP connectivity, port forwarding, pods, and why DNS service discovery doesn't work out of the box with CNI.
+- **Native tools**: [Bastille, Pot, and the Nomad stack](/freebsd-native-jail-tools/) - FreeBSD-native jail tools that solve the networking gaps without CNI. Bastille for single-node, Pot+Nomad+Consul for orchestration.
 
 Next up: can these containers actually talk to each other?
 
