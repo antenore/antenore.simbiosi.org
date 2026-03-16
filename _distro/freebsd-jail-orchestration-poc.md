@@ -1,6 +1,6 @@
 # Distribution Template: FreeBSD Jail Orchestration POC
 
-**Source**: 2026-01-10-freebsd-jail-orchestration-poc.md
+**Source**: 2026-02-12-freebsd-jail-orchestration-poc.md
 **Words**: ~2400 | **Code blocks**: 0 | **Tone**: technical, opinionated
 **Original research**: Yes (landscape analysis + POC announcement)
 
