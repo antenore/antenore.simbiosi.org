@@ -1,61 +1,56 @@
 # Distribution Template: Linux Compose Key Sequences
 
 **Source**: 2022-08-02-linux-compose-key-sequences.md
-**Words**: 4812 | **Code blocks**: 0 | **Tone**: educational
-**Original research**: No
+**Words**: ~4812 | **Code blocks**: 0 | **Tone**: reference
+**Original research**: No (reference table, original source hermit.org is offline)
 
-## Technical Summary
+## Core Message
 
-Complete reference table of Linux compose key sequences for entering accented and special characters.
+A complete reference table of Linux compose key sequences for entering accented characters, currency symbols, and special Unicode characters. The original source (hermit.org) went offline: this page serves as an updated mirror. Updated March 2026 with Wayland compatibility notes.
 
-**Technologies**: Linux, X11, Unicode
+**Distribution priority**: Low. This is a reference page, not an article. But it has perennial search value and the original source is offline. Light distribution only.
 
 ## Hacker News
 
-**Title**: Linux Compose Key Sequences
-
-**Talking points for comments**:
-- linux compose key
-- compose key sequences
-- special characters linux
+**Skip.** Reference table, not a discussion-worthy article.
 
 ## Reddit
 
-### r/commandline
-
-**Title suggestion**: Linux Compose Key Sequences
-
-**Context note**: Adapt to subreddit rules. Self-posts preferred where required.
-
 ### r/linux
 
-**Title suggestion**: Linux Compose Key Sequences
+**Text post:**
 
-**Context note**: Adapt to subreddit rules. Self-posts preferred where required.
+**Title: Complete Linux compose key sequence reference (the hermit.org table, updated for Wayland)**
 
-### r/bash
+The best compose key reference table I've ever used was on hermit.org. That site is offline now.
 
-**Title suggestion**: Linux Compose Key Sequences
+I've been maintaining an updated copy with Wayland compatibility notes. If you type in multiple languages or need special characters regularly, the compose key is faster than hunting through character maps.
 
-**Context note**: Adapt to subreddit rules. Self-posts preferred where required.
+Quick primer if you haven't used it:
+- Set a compose key (Menu key works well) in your DE settings
+- Press Compose, then a sequence: `Compose + = + C` gives you the Euro sign
+- `Compose + " + a` gives you `a`, `Compose + ~ + n` gives you `n`, etc.
 
-### r/unixporn
+Wayland notes:
+- GNOME on Wayland (45+) supports XKB compose natively
+- Sway and wlroots compositors support it too
+- Some Wayland compositors don't: check before assuming it works
+- On i3/Sway, set it in config: `input * xkb_options compose:ralt`
 
-**Title suggestion**: Linux Compose Key Sequences
+Non-QWERTY layouts: the sequences use the character on the keycap, not the physical key position. So `Compose + a + "` still produces `a` on AZERTY, QWERTZ, or Dvorak.
 
-**Context note**: Adapt to subreddit rules. Self-posts preferred where required.
+The full table has currency symbols, math operators, accented characters for most European languages, and typographic marks.
 
-## Key Talking Points
+I keep this bookmarked as a daily reference since I write in English, French, and Italian.
 
-- linux compose key
-- compose key sequences
-- special characters linux
-- accented characters linux
-- unicode compose
-- 4812 words of educational content
+## LinkedIn
+
+**Skip.** Too niche for LinkedIn.
 
 ## Contextual Notes
 
-- Author: Antenore Gatta (25+ years IT, Kyndryl, former Remmina lead maintainer 2014-2023)
-- Blog: https://antenore.simbiosi.org
-- Tone: practitioner sharing real-world experience, not vendor marketing
+- Low distribution priority: reference content, not thought leadership
+- Perennial SEO value: people search for compose key sequences
+- The multilingual angle (EN/FR/IT) is authentic to the author
+- Original source being offline gives this page preservation value
+- Author: trilingual (EN/FR/IT), Swiss-based

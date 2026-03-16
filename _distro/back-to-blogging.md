@@ -1,60 +1,63 @@
 # Distribution Template: Returning to Blogging: AWS Governance, ARIA, and What's Next
 
 **Source**: 2025-03-06-back-to-blogging.md
-**Words**: 596 | **Code blocks**: 1 | **Tone**: technical
-**Original research**: No
+**Words**: ~596 | **Code blocks**: 1 | **Tone**: personal, professional
+**Original research**: No (introductory/roadmap post)
 
-## Technical Summary
+## Core Message
 
-Returning after years of silence to share insights on AWS governance, multi-account security, and the ARIA project.
+After years of silence, returning to blogging with a focus on AWS governance, cloud security, the ARIA project, and the human side of cloud governance. This is a roadmap post: it announces what's coming rather than delivering deep technical content.
 
-**Technologies**: AWS, IAM Identity Center, Service Control Policies, AWS Organizations, Control Tower
+**Distribution priority**: Low. This is a "hello again" post. Distribute lightly. The individual technical posts (AWS access keys, Marketplace governance, ARIA) are much stronger distribution targets.
 
 ## Hacker News
 
-**Title**: Returning to Blogging: AWS Governance, ARIA, and What's Next
-
-**Talking points for comments**:
-- aws governance blog
-- cloud security journey
-- aria project
+**Skip.** Not enough technical substance for HN. Submit the individual technical posts instead.
 
 ## Reddit
 
 ### r/aws
 
-**Title suggestion**: Returning to Blogging: AWS Governance, ARIA, and What's Next
+**Text post:**
 
-**Context note**: Adapt to subreddit rules. Self-posts preferred where required.
+**Title: Starting a blog series on real-world AWS governance patterns (SCPs, Identity Center, Marketplace controls)**
 
-### r/devops
+I'm a cloud governance engineer working with complex AWS Organizations structures. After years of not writing, I'm starting a series covering real-world patterns I've implemented:
 
-**Title suggestion**: Returning to Blogging: AWS Governance, ARIA, and What's Next
+- SCP design for preventing access key proliferation
+- AWS Marketplace governance across multi-account environments with mixed identity models
+- IAM Identity Center implementation patterns for large organizations
+- Cost optimization without compromising security posture
 
-**Context note**: Adapt to subreddit rules. Self-posts preferred where required.
+The focus is on patterns from production experience, not AWS documentation summaries. Including the gotchas and edge cases that don't appear in official guides.
 
-### r/cloudcomputing
+First posts are already up covering access key elimination and Marketplace governance. Will share those separately.
 
-**Title suggestion**: Returning to Blogging: AWS Governance, ARIA, and What's Next
+What governance topics would be most useful? I'm prioritizing based on what practitioners actually struggle with.
 
-**Context note**: Adapt to subreddit rules. Self-posts preferred where required.
+## LinkedIn
 
-### r/sysadmin
+**Post** (link goes in first comment, NOT in body):
 
-**Title suggestion**: Returning to Blogging: AWS Governance, ARIA, and What's Next
+After years focused on building rather than writing, I'm back to sharing what I've learned in the cloud governance space.
 
-**Context note**: Adapt to subreddit rules. Self-posts preferred where required.
+What's coming:
+- Real-world SCP patterns from enterprise AWS environments
+- IAM Identity Center implementation for complex organizations
+- AWS Marketplace governance (the governance problem nobody talks about until the surprise bill arrives)
+- ARIA: an open-source framework for AI participation policies in software projects
 
-## Key Talking Points
+The focus: practitioner experience, not documentation rewrites. Including the edge cases, the gotchas, and the things that only surface in production.
 
-- aws governance blog
-- cloud security journey
-- aria project
-- aws organizations
-- 596 words of technical content
+First posts are already live. More coming monthly.
+
+#AWS #CloudGovernance #CloudSecurity #OpenSource
+
+**First comment**: "Blog is at [link]. First technical posts cover access key elimination and Marketplace governance."
 
 ## Contextual Notes
 
-- Author: Antenore Gatta (25+ years IT, Kyndryl, former Remmina lead maintainer 2014-2023)
-- Blog: https://antenore.simbiosi.org
-- Tone: practitioner sharing real-world experience, not vendor marketing
+- Low distribution priority: roadmap post, not standalone technical content
+- Better to distribute the actual technical posts and link back to this as context
+- Useful for LinkedIn to establish the series and set expectations
+- Author: 25+ years IT, currently Kyndryl cloud governance
