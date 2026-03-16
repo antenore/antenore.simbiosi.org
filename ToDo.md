@@ -115,13 +115,30 @@
 ### Priority 2: Content and Features
 - [ ] Create dedicated page for certifications with logos and descriptions
 - [ ] Add project portfolio with case studies
-- [ ] Implement reading time estimate for blog posts
-- [ ] Add table of contents for longer posts
+- [x] Implement reading time estimate for blog posts (read-time.html include)
+- [x] Add table of contents for longer posts (toc.html include, auto-generated JS)
 - [ ] Create category pages with descriptions
 
 ### Priority 3: User Experience
 - [ ] Implement search functionality
-- [ ] Add related posts based on tags
+- [x] Add related posts based on tags (in post.html layout)
 - [ ] Create custom 404 page with search and popular posts
 - [ ] Add progress bar for blog posts
-- [ ] Implement syntax highlighting for code blocks
+- [x] Implement syntax highlighting for code blocks (rouge highlighter configured)
+
+### Priority 4: GEO Optimization (Completed 2026-03-15)
+- [x] JSON-LD structured data plugin (_plugins/geo_metadata.rb)
+- [x] Auto-generated llms.txt for LLM discoverability
+- [x] Contextual donation CTAs (per-post donation_context front matter)
+- [x] "Watch Out" gotcha sections across all technical posts
+- [x] Content audit: all posts enriched with keywords, tech_entities, excerpt
+- [x] Distribution templates for social media (_distro/)
+
+### Priority 5: FreeBSD Orchestration Series (In Progress)
+- [x] Post 0: Landscape analysis and POC announcement (2026-03-15)
+- [x] Post 1.5: FreeBSD VM headless setup guide (2026-03-16)
+- [ ] Post 2: Environment setup - ocijail, Podman, first container
+- [ ] Post 3: Networking - VNET jails, pf NAT, service discovery
+- [ ] Post 4: Storage - ZFS datasets as container volumes
+- [ ] Post 5: Scheduling - minimal scheduler with YAML manifests
+- [ ] Post 6: Multi-node and real workloads
