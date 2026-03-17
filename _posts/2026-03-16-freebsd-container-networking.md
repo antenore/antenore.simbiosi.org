@@ -1,5 +1,5 @@
 ---
-title: "Container Networking on FreeBSD: What Works, What Doesn't, and the Real Risk"
+title: "Container Networking on FreeBSD: IP, Ports, Pods, and the DNS Gap"
 layout: post
 permalink: /freebsd-container-networking/
 tags:
@@ -257,7 +257,7 @@ Three jails, all with hostname `mypod`. JID 15 is the infra container (owns the 
 
 For containers that need to talk to each other on FreeBSD right now, pods are the simplest approach: everything goes through localhost, so DNS and IP management are irrelevant.
 
-## Multi-Container App: The "So What"
+## Multi-Container App: Frontend + Backend in a Pod
 
 To see if this actually holds up, I put together a frontend + backend in a pod:
 

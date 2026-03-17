@@ -63,7 +63,7 @@ FreeBSD forums in 2025: people [asking about Docker Compose on FreeBSD](https://
 
 It's always the same loop: someone tries to replicate the Linux container experience on FreeBSD 1:1, hits the gaps, and concludes FreeBSD isn't ready.
 
-But that's the wrong question. The right question is: can FreeBSD do what containers actually DO, using its own primitives?
+The better question: can FreeBSD do what containers actually DO, using its own primitives?
 
 ## What Actually Exists Today
 
@@ -138,7 +138,7 @@ I'm starting a POC for a FreeBSD-native orchestrator. Working name: still open. 
 - **Simple first.** Single-node scheduler before multi-node. `jail.conf` generation before custom API servers.
 - **Real workloads.** Run actual services (web server, database, monitoring) not just `echo hello`.
 
-The goal is not to replace Kubernetes. K8s is a 4-million-line codebase with 10 years of production hardening. The goal is to prove that FreeBSD's primitives are sufficient for container orchestration, and to document the journey so others can build on it.
+I'm not trying to replace Kubernetes: K8s is a 4-million-line codebase with 10 years of production hardening. I want to prove that FreeBSD's primitives are sufficient for container orchestration, and document the process so others can build on it.
 
 ## Why Now
 

@@ -138,7 +138,7 @@ No port forwarding needed. The jails are on the same subnet as the VM.
 
 ### Bastillefiles
 
-This is where Bastille gets interesting. Bastillefiles are a declarative config language for jail provisioning:
+Bastillefiles are a declarative config language for jail provisioning:
 
 ```bash
 PKG nginx
@@ -283,7 +283,7 @@ One gotcha: only `single`-type pots can be exported. The default `multi` type us
 
 ## Pot + Nomad + Consul: the full stack
 
-This is where it gets real. Nomad is HashiCorp's workload scheduler. Consul is their service discovery and health check system. The `nomad-pot-driver` connects them to Pot. Together, they give FreeBSD something it never had: a real orchestration stack.
+Nomad is HashiCorp's workload scheduler. Consul is their service discovery and health check system. The `nomad-pot-driver` connects them to Pot. Together, they give FreeBSD something it never had: a real orchestration stack.
 
 ### Setup
 

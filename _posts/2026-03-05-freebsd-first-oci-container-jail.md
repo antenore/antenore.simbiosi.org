@@ -1,5 +1,5 @@
 ---
-title: "Your First OCI Container on FreeBSD Is a Jail (And That's the Point)"
+title: "Your First OCI Container on FreeBSD Is a Jail"
 layout: post
 permalink: /freebsd-first-oci-container/
 tags:
@@ -12,7 +12,7 @@ tags:
   - orchestration
 category: blog
 author: antenore
-description: "Install ocijail and Podman on FreeBSD 15.0, configure ZFS container storage and pf networking, and run your first OCI container. It's a jail under the hood, and that's exactly the point."
+description: "Install ocijail and Podman on FreeBSD 15.0, configure ZFS container storage and pf networking, and run your first OCI container. It runs as a jail: jls shows the JID, ZFS backs the rootfs, VNET owns the network."
 excerpt: "Podman 5.7.1, ocijail 0.4.0, ZFS storage, pf NAT: all it takes to run OCI containers natively on FreeBSD 15.0. The container shows up in jls. Nginx serves pages from inside a jail. Here's the full setup with 3 new gotchas."
 keywords:
   - freebsd oci container jail
@@ -44,7 +44,7 @@ donation_context_title: "Keep the Lab Running"
 
 ## TL;DR
 
-On a fresh FreeBSD 15.0 with ZFS, installing Podman and ocijail takes one `pkg install` command and 4 configuration steps. After that, `podman run` pulls OCI images from Docker Hub and runs them as native FreeBSD jails. Run `jls` while a container is up: it shows a jail with a JID, a ZFS-backed rootfs, and a VNET network interface. Nginx serves pages from inside a jail-based container. The whole point of this series is proving that the pieces fit together, and they do.
+On a fresh FreeBSD 15.0 with ZFS, installing Podman and ocijail takes one `pkg install` command and 4 configuration steps. After that, `podman run` pulls OCI images from Docker Hub and runs them as native FreeBSD jails. Run `jls` while a container is up: it shows a jail with a JID, a ZFS-backed rootfs, and a VNET network interface. Nginx serves pages from inside a jail-based container.
 
 ## Install the Tooling
 

@@ -28,6 +28,10 @@ permalink: /:title/
 # To enable google analytics, supply your token below
 # analytics-google: 'G-BQW332C6TV'
 
+# Search engine verification (via jekyll-seo-tag)
+webmaster_verifications:
+  google: v8OukS3OjQtovPUpKCIf-rISgolrGzrQBdj-GXLvA8M
+
 # To enable no-comment plugin
 
 no_comment_url: https://no-comment.antenore.workers.dev/
