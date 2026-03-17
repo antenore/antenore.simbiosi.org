@@ -25,8 +25,7 @@ url: https://antenore.simbiosi.org
 
 permalink: /:title/
 
-# To enable google analytics, supply your token below
-# analytics-google: 'G-BQW332C6TV'
+# Analytics: removed GTM/GA in favor of Google Search Console (no JS, no cookies)
 
 # Search engine verification (via jekyll-seo-tag)
 webmaster_verifications:

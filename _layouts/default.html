@@ -4,28 +4,6 @@ layout: compress
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <!-- Google Tag Manager -->
-    <script>
-        /* Configure default consent state for GTM */
-        (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-        new Date().getTime(),event:'gtm.js'});
-        w[l].push({
-            'gtm.consent_default': {
-                'ad_storage': 'denied',
-                'analytics_storage': 'denied',
-                'functionality_storage': 'denied',
-                'personalization_storage': 'denied',
-                'security_storage': 'granted',
-                'ad_user_data': 'denied',
-                'ad_personalization': 'denied'
-            }
-        });
-        var f=d.getElementsByTagName(s)[0],
-        j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-        'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-        })(window,document,'script','dataLayer','GTM-KQ55VPD2');
-    </script>
-    <!-- End Google Tag Manager -->
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="author" content="{{ site.name }}">
@@ -91,14 +69,6 @@ layout: compress
     <!-- Skip to content link for keyboard users -->
     <a href="#main-content" class="skip-to-content">Skip to content</a>
     
-    <!-- Google Tag Manager (noscript) -->
-    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KQ55VPD2"
-    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-    <!-- End Google Tag Manager (noscript) -->
-    
-    <!-- Include cookie consent banner -->
-    {% include cookie-consent.html %}
-
     <div class="wrapper">
         <!-- Unified header for all pages -->
         {% include header.html %}
