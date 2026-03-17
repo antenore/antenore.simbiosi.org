@@ -1,0 +1,122 @@
+// Home page components
+
+.home-container {
+  margin: 0;
+}
+
+.home-intro,
+.home-projects {
+  margin-bottom: var(--space-4);
+}
+
+// Posts grid
+.posts-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: var(--space-3);
+  margin: var(--space-2) 0;
+}
+
+.post-card {
+  padding: var(--space-3);
+  border: 1px solid var(--border);
+  border-radius: var(--border-radius);
+  background-color: var(--background);
+  box-shadow: var(--elevation-1);
+  transition: box-shadow var(--transition-speed) ease, transform var(--transition-speed) ease;
+
+  &:hover {
+    box-shadow: var(--elevation-2);
+    transform: translateY(-2px);
+  }
+
+  .post-title {
+    font-size: 1.8rem;
+    margin: 0 0 var(--space-1);
+  }
+
+  .post-date {
+    display: block;
+    font-size: 1.3rem;
+    color: var(--text-light);
+    margin-bottom: var(--space-1);
+  }
+
+  .post-excerpt {
+    font-size: 1.4rem;
+    color: var(--text-light);
+    margin-bottom: var(--space-2);
+  }
+}
+
+.read-more-link {
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+// Projects grid
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: var(--space-3);
+  margin: var(--space-2) 0;
+}
+
+.project-card {
+  padding: var(--space-3);
+  border: 1px solid var(--border);
+  border-radius: var(--border-radius);
+  background-color: var(--background);
+  box-shadow: var(--elevation-1);
+  transition: box-shadow var(--transition-speed) ease, transform var(--transition-speed) ease;
+
+  &:hover {
+    box-shadow: var(--elevation-2);
+    transform: translateY(-2px);
+  }
+
+  h3 {
+    margin: 0 0 var(--space-1);
+    font-size: 1.8rem;
+  }
+
+  p {
+    font-size: 1.4rem;
+    color: var(--text-light);
+    margin-bottom: var(--space-2);
+  }
+}
+
+.project-link {
+  font-size: 1.4rem;
+  font-weight: 600;
+}
+
+// See more
+.see-more {
+  text-align: center;
+  margin: var(--space-3) 0;
+}
+
+.see-more-link {
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: underline;
+  transition: all var(--transition-speed) ease;
+  padding: var(--space-1);
+  border-radius: var(--border-radius);
+
+  &:hover,
+  &:focus {
+    color: var(--accent-hover);
+    background-color: rgba(0, 102, 204, 0.1);
+  }
+}
+
+@media (max-width: 480px) {
+  .posts-grid,
+  .projects-grid {
+    grid-template-columns: 1fr;
+  }
+}
