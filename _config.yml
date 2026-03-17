@@ -122,6 +122,7 @@ defaults:
 
 plugins:
   - jekyll-seo-tag
+  - jekyll-sitemap
   - jekyll-feed
 
 # HTML Compression settings
