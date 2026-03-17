@@ -20,7 +20,7 @@ title: Home
                             {{ post.content | strip_html | truncatewords: 15 }}
                         {% endif %}
                     </div>
-                    <a href="{{ site.url }}{{ post.url }}" class="read-more-link">Read more</a>
+                    <a href="{{ site.url }}{{ post.url }}" class="read-more-link">Read more<span class="visually-hidden">: {{ post.title }}</span></a>
                 </div>
             </article>
             {% endfor %}

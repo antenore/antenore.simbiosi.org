@@ -119,31 +119,32 @@ layout: compress
     <!-- Lazy loading script -->
     <script src="{{ '/assets/js/lazy-loading.js' | relative_url }}"></script>
     
-    <!-- Mermaid diagram support -->
-    <script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
+    <!-- Mermaid diagram support: only loaded on pages that use ```mermaid code blocks -->
     <script>
         document.addEventListener('DOMContentLoaded', function() {
-            /* Initialize Mermaid with theme detection */
-            mermaid.initialize({
-                startOnLoad: false,  /* We'll manually initialize */
-                theme: document.documentElement.classList.contains('dark-theme') ? 'dark' : 'default'
-            });
-            
-            /* Only target specific mermaid code blocks without affecting other content */
-            document.querySelectorAll('pre > code.language-mermaid').forEach(function(codeBlock) {
-                /* Create a div for mermaid */
-                const mermaidDiv = document.createElement('div');
-                mermaidDiv.className = 'mermaid';
-                mermaidDiv.innerHTML = codeBlock.textContent;
-                
-                /* Replace only the code block, not its parent containers */
-                const preElement = codeBlock.parentNode;
-                preElement.parentNode.insertBefore(mermaidDiv, preElement);
-                preElement.style.display = 'none';
-            });
-            
-            /* Initialize mermaid after we've set up the divs */
-            mermaid.init(undefined, '.mermaid');
+            var mermaidBlocks = document.querySelectorAll('pre > code.language-mermaid');
+            if (mermaidBlocks.length === 0) return;
+
+            var script = document.createElement('script');
+            script.src = 'https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js';
+            script.onload = function() {
+                mermaid.initialize({
+                    startOnLoad: false,
+                    theme: document.documentElement.classList.contains('dark-theme') ? 'dark' : 'default'
+                });
+
+                mermaidBlocks.forEach(function(codeBlock) {
+                    var mermaidDiv = document.createElement('div');
+                    mermaidDiv.className = 'mermaid';
+                    mermaidDiv.innerHTML = codeBlock.textContent;
+                    var preElement = codeBlock.parentNode;
+                    preElement.parentNode.insertBefore(mermaidDiv, preElement);
+                    preElement.style.display = 'none';
+                });
+
+                mermaid.init(undefined, '.mermaid');
+            };
+            document.head.appendChild(script);
         });
     </script>
 </body>
