@@ -34,8 +34,8 @@
     --line-height: 1.5;
     
     /* Container widths */
-    --content-width: 800px;
-    --wide-width: 1200px;
+    --content-max-width: 78rem;  /* 780px — consistent across header, nav, content, footer */
+    --content-width-full: min(95vw, 1200px);  /* Apps like StrengthLog */
 }
 
 /* Dark theme variables */
@@ -83,7 +83,7 @@ body {
 .header-wrapper {
     position: relative;
     padding: var(--space-4) var(--space-2);
-    max-width: 75ch;
+    max-width: var(--content-max-width);
     margin: 0 auto;
 }
 
@@ -151,7 +151,7 @@ body {
     list-style: none;
     padding: 0 var(--space-2);
     margin: 0 auto;
-    max-width: 75ch;
+    max-width: var(--content-max-width);
     justify-content: flex-start;
 }
 
@@ -210,7 +210,7 @@ body {
 
 /* Main Content Area */
 .content {
-    max-width: 75ch;
+    max-width: var(--content-max-width);
     margin: 0 auto;
     padding: var(--space-2) 0;
     background-color: var(--background);
@@ -249,7 +249,7 @@ body {
 }
 
 .footer .container {
-    max-width: 75ch;
+    max-width: var(--content-max-width);
     margin: 0 auto;
     padding: 0 var(--space-2);
 }

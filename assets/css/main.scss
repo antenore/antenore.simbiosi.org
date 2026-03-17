@@ -73,11 +73,9 @@ layout: null
   --breakpoint-tablet: 1050px;
   --breakpoint-content: 780px;
 
-  // Layout dimensions - Modern responsive approach
-  --content-width-narrow: 65ch;        // ~520px - optimal for reading
-  --content-width-normal: 75ch;        // ~600px - normal content
-  --content-width-wide: 90ch;          // ~720px - wide content
-  --content-width-full: min(95vw, 1200px); // Full width for apps
+  // Layout dimensions
+  --content-max-width: 78rem;             // 780px — consistent across all sections
+  --content-width-full: min(95vw, 1200px); // Full width for apps (StrengthLog)
   --container-padding: clamp(1rem, 2vw, 2rem);
   --spacing-unit: 1rem;
 }
@@ -198,30 +196,16 @@ a {
 
 // content-container layout defined in critical.css
 
-// Content type specific widths
+// Content widths — one standard, one wide for apps
 .content {
   width: 100%;
+  max-width: var(--content-max-width);
   margin: 0 auto;
   padding: var(--space-2) 0;
-  
-  // Default content width (good for most pages)
-  &.page {
-    max-width: var(--content-width-normal);
-  }
-  
-  // Blog posts - optimized for reading
-  &.post {
-    max-width: var(--content-width-narrow);
-  }
-  
-  // Wide layouts for apps/tools
+
+  // Wide layouts for apps/tools (StrengthLog)
   &.wide {
-    max-width: var(--content-width-full) !important;
-  }
-  
-  // Projects page - bit wider for project cards
-  &.projects {
-    max-width: var(--content-width-wide);
+    max-width: var(--content-width-full);
   }
 }
 
@@ -233,10 +217,7 @@ a {
   
   .content {
     padding: var(--space-1) 0;
-    
-    &.page, &.post, &.wide, &.projects {
-      max-width: none; // Full width on mobile
-    }
+    max-width: none; // Full width on mobile
   }
 }
 
@@ -293,7 +274,7 @@ a {
 .header-wrapper {
   position: relative;
   padding: var(--space-4) var(--space-2);
-  max-width: 75ch;
+  max-width: var(--content-max-width);
   margin: 0 auto;
 }
 
@@ -361,7 +342,7 @@ a {
     list-style: none;
     padding: 0 var(--space-2);
     margin: 0 auto;
-    max-width: 75ch;
+    max-width: var(--content-max-width);
     justify-content: flex-start;
   }
   
@@ -480,7 +461,7 @@ a {
   border-top: 1px solid var(--border);
   
   .container {
-    max-width: 75ch;
+    max-width: var(--content-max-width);
     margin: 0 auto;
     padding: 0 var(--space-2);
   }

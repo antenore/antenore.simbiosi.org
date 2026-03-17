@@ -236,7 +236,7 @@ $ sudo jls
    JID  IP Address  Hostname      Path
      7              f9a6ce316139  /var/db/containers/storage/zfs/graph/6058e5...
 
-$ NGINX_IP=$(sudo podman inspect nginx-jail --format '{{.NetworkSettings.IPAddress}}')
+$ NGINX_IP=$(sudo podman inspect nginx-jail --format '{% raw %}{{.NetworkSettings.IPAddress}}{% endraw %}')
 $ fetch -qo- http://$NGINX_IP
 FreeBSD jail-based container serving via OCI
 ```
