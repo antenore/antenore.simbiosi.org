@@ -1,0 +1,127 @@
+// Navigation — all states, themes, and responsive rules in one place
+
+.nav-home {
+  width: 100%;
+  margin-bottom: var(--space-4);
+  background-color: var(--background-alt);
+  border-bottom: 1px solid var(--border);
+  box-shadow: var(--elevation-1);
+
+  .list {
+    display: flex;
+    flex-wrap: wrap;
+    list-style: none;
+    padding: 0 var(--space-2);
+    margin: 0 auto;
+    max-width: var(--content-max-width);
+    justify-content: flex-start;
+  }
+
+  .item {
+    margin: 0;
+  }
+
+  .link {
+    display: block;
+    color: var(--text-main);
+    padding: var(--space-2);
+    text-decoration: none;
+    font-weight: 500;
+    transition: background-color var(--transition-speed), color var(--transition-speed);
+    position: relative;
+    font-size: 1.6rem;
+    min-height: 44px;
+
+    &:hover,
+    &:focus {
+      background-color: rgba(0, 0, 0, 0.05);
+      color: var(--accent-hover);
+    }
+
+    &.active {
+      font-weight: 700;
+      color: var(--accent);
+
+      &::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: var(--space-2);
+        right: var(--space-2);
+        height: 3px;
+        background-color: var(--accent);
+      }
+    }
+  }
+}
+
+// Light theme nav — WCAG compliant
+// Non-active: #333 on #F5F5F5 = 9.7:1
+:not(.dark-theme) .nav-home .link {
+  color: #333333;
+}
+
+:not(.dark-theme) .nav-home .link:hover,
+:not(.dark-theme) .nav-home .link:focus {
+  color: #004c99;
+  background-color: rgba(0, 0, 0, 0.05);
+}
+
+:not(.dark-theme) .nav-home .link.active {
+  color: #000000;
+  background-color: transparent;
+}
+
+// Dark theme nav — WCAG compliant
+// Non-active: #B0B0B0 on #1A1A2E = 7.5:1
+.dark-theme .nav-home {
+  background-color: #1A1A2E;
+  border-bottom-color: #333;
+
+  .link {
+    color: #B0B0B0;
+
+    &:hover,
+    &:focus {
+      color: #FFFFFF;
+      background-color: rgba(255, 255, 255, 0.08);
+    }
+
+    &.active {
+      color: #FFFFFF;
+      background-color: transparent;
+
+      &::after {
+        background-color: #82B7F0;
+      }
+    }
+  }
+}
+
+// Responsive
+@media (max-width: 768px) {
+  .nav-home .list {
+    justify-content: space-between;
+    max-width: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .nav-home {
+    .list {
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .item {
+      flex: 0 0 auto;
+      min-width: 100px;
+      text-align: center;
+    }
+
+    .link {
+      padding: var(--space-1) var(--space-2);
+      text-align: center;
+    }
+  }
+}

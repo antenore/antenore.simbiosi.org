@@ -15,7 +15,7 @@
 /* Title visibility fix - Ensure proper contrast in both light and dark modes */
 .diabetes-guide h1,
 .diabetes-guide .title {
-  color: var(--primary, #000000) !important; /* Force primary color and override any conflicting rules */
+  color: var(--primary, #000000); /* Force primary color and override any conflicting rules */
   font-size: 2.8rem;
   margin-bottom: 1.5rem;
   text-align: center;
@@ -25,12 +25,12 @@
 /* Dark mode specific title fixes */
 .dark-theme .diabetes-guide h1,
 .dark-theme .diabetes-guide .title {
-  color: var(--primary, #FFFFFF) !important; /* Use primary color for better contrast in dark mode */
+  color: var(--primary, #FFFFFF); /* Use primary color for better contrast in dark mode */
 }
 
 /* Subtitle visibility improvements */
 .diabetes-guide .subtitle {
-  color: var(--text-main, #000000) !important;
+  color: var(--text-main, #000000);
   font-size: 1.6rem;
   margin-bottom: 2rem;
   text-align: center;
@@ -38,7 +38,7 @@
 
 /* Dark mode subtitle fix */
 .dark-theme .diabetes-guide .subtitle {
-  color: var(--text-main, #FFFFFF) !important;
+  color: var(--text-main, #FFFFFF);
 }
 
 /* Tab buttons styling */
@@ -59,7 +59,7 @@
 
 .diabetes-guide .tab-button.active {
   background-color: var(--accent, #0066cc);
-  color: white !important;
+  color: white;
   border-color: var(--accent, #0066cc);
   font-weight: bold;
 }
@@ -78,7 +78,7 @@
 
 .dark-theme .diabetes-guide .tab-button.active {
   background-color: var(--accent, #4D9FFF);
-  color: white !important;
+  color: white;
   border-color: var(--accent, #4D9FFF);
 }
 
@@ -105,22 +105,22 @@
   font-weight: 700;
   font-size: 1.8rem;
   margin-bottom: 1rem;
-  color: var(--primary, #000000) !important;
+  color: var(--primary, #000000);
 }
 
 /* Dark mode specific section title fixes */
 .dark-theme .diabetes-guide .section-title {
-  color: var(--primary, #FFFFFF) !important;
+  color: var(--primary, #FFFFFF);
 }
 
 /* Headings styling with visibility fixes */
 .diabetes-guide h2 {
-  color: var(--primary, #000000) !important;
+  color: var(--primary, #000000);
   font-size: 2.2rem;
 }
 
 .diabetes-guide h3 {
-  color: var(--primary, #000000) !important;
+  color: var(--primary, #000000);
   font-size: 1.8rem;
 }
 
@@ -133,7 +133,7 @@
 .dark-theme .diabetes-guide h2,
 .dark-theme .diabetes-guide h3,
 .dark-theme .diabetes-guide h4 {
-  color: var(--primary, #FFFFFF) !important;
+  color: var(--primary, #FFFFFF);
 }
 
 /* Text styling */
@@ -145,7 +145,7 @@
 }
 
 .diabetes-guide .text-gray-600 {
-  color: var(--text-light, #333333) !important;
+  color: var(--text-light, #333333);
   font-size: 1.4rem;
 }
 
@@ -157,7 +157,7 @@
 }
 
 .dark-theme .diabetes-guide .text-gray-600 {
-  color: var(--text-light, #CCCCCC) !important;
+  color: var(--text-light, #CCCCCC);
 }
 
 /* List styling */
@@ -441,7 +441,7 @@
 }
 
 .diabetes-guide .bg-blue-50 h2 {
-  color: white !important;
+  color: white;
   text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
   font-weight: bold;
   margin: 0;
@@ -458,15 +458,3 @@
   border-color: var(--accent, #4D9FFF);
 }
 
-/* Accessibility helper for screen readers */
-.sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border-width: 0;
-}

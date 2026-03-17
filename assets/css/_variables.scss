@@ -1,0 +1,136 @@
+// Single source of truth for all CSS custom properties
+// No other file should define :root, .dark-theme, or .light-theme variables
+
+// Font optimization
+@font-face {
+  font-family: 'Helvetica Neue';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: local('Helvetica Neue'), local('HelveticaNeue');
+}
+
+@font-face {
+  font-family: 'Helvetica Neue';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: local('Helvetica Neue Bold'), local('HelveticaNeue-Bold');
+}
+
+// ── Light mode (default) ──
+:root {
+  // Colors
+  --primary: #000000;
+  --secondary: #333333;
+  --accent: #0066cc;
+  --accent-hover: #004c99;
+  --text-main: #000000;
+  --text-light: #333333;
+  --background: #FFFFFF;
+  --background-alt: #F5F5F5;
+  --code-bg: #F5F5F5;
+  --code-border: #DDDDDD;
+  --border: #DDDDDD;
+  --accent-color: #3D80B9;
+  --selection: rgba(0, 102, 204, 0.3);
+
+  // Material Design
+  --elevation-1: 0 1px 3px rgba(0,0,0,0.12), 0 1px 2px rgba(0,0,0,0.24);
+  --elevation-2: 0 3px 6px rgba(0,0,0,0.15), 0 2px 4px rgba(0,0,0,0.12);
+  --elevation-3: 0 10px 20px rgba(0,0,0,0.15), 0 3px 6px rgba(0,0,0,0.10);
+  --border-radius: 4px;
+  --transition-speed: 0.2s;
+
+  // Spacing (8px grid)
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 32px;
+  --space-5: 40px;
+  --space-6: 48px;
+
+  // Typography
+  --font-sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-mono: "Consolas", "Liberation Mono", Menlo, Courier, monospace;
+  --font-weight-normal: 400;
+  --font-weight-light: 300;
+  --font-weight-bold: 700;
+  --font-size-base: 1.6rem;
+  --line-height-base: 1.7;
+
+  // Layout
+  --content-max-width: 78rem;
+  --content-width-full: min(95vw, 1200px);
+  --container-padding: clamp(1rem, 2vw, 2rem);
+  --spacing-unit: 1rem;
+
+  // Breakpoints (for reference; used as literals in media queries)
+  --breakpoint-mobile: 400px;
+  --breakpoint-tablet: 1050px;
+  --breakpoint-content: 780px;
+}
+
+// ── Dark theme via class (overrides system preference) ──
+.dark-theme {
+  --primary: #FFFFFF;
+  --secondary: #DDDDDD;
+  --accent: #82B7F0;
+  --accent-hover: #FFFFFF;
+  --text-main: #E0E0E0;
+  --text-light: #B0B0B0;
+  --background: #121212;
+  --background-alt: #1A1A2E;
+  --code-bg: #1e1e1e;
+  --code-border: #3a3a3a;
+  --border: #444444;
+  --accent-color: #3D80B9;
+  --selection: rgba(130, 183, 240, 0.3);
+
+  --elevation-1: 0 1px 3px rgba(0,0,0,0.24), 0 1px 2px rgba(0,0,0,0.36);
+  --elevation-2: 0 3px 6px rgba(0,0,0,0.30), 0 2px 4px rgba(0,0,0,0.24);
+  --elevation-3: 0 10px 20px rgba(0,0,0,0.30), 0 3px 6px rgba(0,0,0,0.20);
+}
+
+// ── Light theme via class (explicit override = same as :root) ──
+.light-theme {
+  --primary: #000000;
+  --secondary: #333333;
+  --accent: #0066cc;
+  --accent-hover: #004c99;
+  --text-main: #000000;
+  --text-light: #333333;
+  --background: #FFFFFF;
+  --background-alt: #F5F5F5;
+  --code-bg: #F5F5F5;
+  --code-border: #DDDDDD;
+  --border: #DDDDDD;
+  --accent-color: #3D80B9;
+
+  --elevation-1: 0 1px 3px rgba(0,0,0,0.12), 0 1px 2px rgba(0,0,0,0.24);
+  --elevation-2: 0 3px 6px rgba(0,0,0,0.15), 0 2px 4px rgba(0,0,0,0.12);
+  --elevation-3: 0 10px 20px rgba(0,0,0,0.15), 0 3px 6px rgba(0,0,0,0.10);
+}
+
+// ── System preference fallback ──
+@media (prefers-color-scheme: dark) {
+  :root:not(.light-theme) {
+    --primary: #FFFFFF;
+    --secondary: #DDDDDD;
+    --accent: #82B7F0;
+    --accent-hover: #FFFFFF;
+    --text-main: #E0E0E0;
+    --text-light: #B0B0B0;
+    --background: #121212;
+    --background-alt: #1A1A2E;
+    --code-bg: #1e1e1e;
+    --code-border: #3a3a3a;
+    --border: #444444;
+    --accent-color: #3D80B9;
+    --selection: rgba(130, 183, 240, 0.3);
+
+    --elevation-1: 0 1px 3px rgba(0,0,0,0.24), 0 1px 2px rgba(0,0,0,0.36);
+    --elevation-2: 0 3px 6px rgba(0,0,0,0.30), 0 2px 4px rgba(0,0,0,0.24);
+    --elevation-3: 0 10px 20px rgba(0,0,0,0.30), 0 3px 6px rgba(0,0,0,0.20);
+  }
+}
