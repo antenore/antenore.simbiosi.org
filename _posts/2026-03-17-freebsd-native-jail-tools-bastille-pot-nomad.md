@@ -54,7 +54,7 @@ FreeBSD doesn't need a Netavark port to get container orchestration working. It 
 
 All tests run on FreeBSD 15.0-RELEASE in a QEMU/KVM VM (4 GB RAM, 2 vCPUs, 30 GB ZFS) on a Manjaro host. Same VM from the [headless setup guide](/freebsd-vm-headless-linux/).
 
-```
+```bash
 $ uname -r
 15.0-RELEASE
 
@@ -69,21 +69,21 @@ zroot  28.5G  3.58G  24.9G  ONLINE
 
 ### Setup
 
-```
+```bash
 # Install
 pkg install -y bastille
 ```
 
 Edit `/usr/local/etc/bastille/bastille.conf` to enable ZFS:
 
-```
+```bash
 bastille_zfs_enable="YES"
 bastille_zfs_zpool="zroot"
 ```
 
 Bootstrap a release (downloads base.txz, ~157 MB, validates checksum):
 
-```
+```bash
 $ bastille bootstrap 15.0-RELEASE
 Fetching MANIFEST...
 Fetching distfile: base.txz  157 MB  14 MBps  11s
@@ -98,14 +98,14 @@ That's it. You're ready to create jails.
 
 The `-V` flag creates a VNET jail with its own network stack. You assign an IP on your existing subnet and specify the host interface:
 
-```
+```bash
 $ bastille create -V jail1 15.0-RELEASE 192.168.122.50/24 vtnet0
 $ bastille create -V jail2 15.0-RELEASE 192.168.122.51/24 vtnet0
 ```
 
 Bastille creates epair interfaces, bridges them to `vtnet0bridge`, sets the default route, copies the host's resolv.conf, and applies default templates. The jails are up and running:
 
-```
+```bash
 $ bastille list
  JID  Name   State  Type   IP Address      Release
  2    jail1  Up     thin   192.168.122.50  15.0-RELEASE
@@ -116,7 +116,7 @@ $ bastille list
 
 Jail-to-jail, jail-to-host, jail-to-internet: all sub-millisecond on the bridge, no configuration beyond what Bastille already did.
 
-```
+```bash
 $ bastille cmd jail1 ping -c 2 192.168.122.51
 64 bytes from 192.168.122.51: icmp_seq=0 ttl=64 time=0.063 ms
 64 bytes from 192.168.122.51: icmp_seq=1 ttl=64 time=0.111 ms
@@ -129,7 +129,7 @@ External DNS works out of the box (resolv.conf points to the libvirt gateway's d
 
 VNET jails sit directly on the bridge as first-class network citizens. From the Linux host:
 
-```
+```bash
 $ curl http://192.168.122.50/
 Hello from jail1
 ```
@@ -140,7 +140,7 @@ No port forwarding needed. The jails are on the same subnet as the VM.
 
 This is where Bastille gets interesting. Bastillefiles are a declarative config language for jail provisioning:
 
-```
+```bash
 PKG nginx
 SYSRC nginx_enable=YES
 CMD echo 'Hello from Bastillefile jail' > /usr/local/www/nginx/index.html
@@ -149,7 +149,7 @@ SERVICE nginx start
 
 Save it as a template, create a jail, apply it:
 
-```
+```bash
 $ bastille create -V jail3 15.0-RELEASE 192.168.122.52/24 vtnet0
 $ bastille template jail3 local/nginx
 [jail3]: Installing nginx-1.28.0...
@@ -158,7 +158,7 @@ $ bastille template jail3 local/nginx
 Template applied: local/nginx
 ```
 
-```
+```bash
 $ fetch -qo - http://192.168.122.52/
 Hello from Bastillefile jail
 ```
@@ -169,7 +169,7 @@ From zero to a running nginx jail in two commands. Bastillefile supports PKG, SY
 
 Bastille creates a ZFS dataset per jail with compression enabled:
 
-```
+```bash
 $ zfs list -r zroot/bastille/jails
 NAME                                  USED  AVAIL  MOUNTPOINT
 zroot/bastille/jails                  159M  24.0G  /usr/local/bastille/jails
@@ -185,13 +185,13 @@ Default jails are "thin" (shared base via nullfs mounts). Snapshots, clones, rol
 
 ### Setup
 
-```
+```bash
 pkg install -y pot potnet nomad-pot-driver
 ```
 
 Edit `/usr/local/etc/pot/pot.conf`:
 
-```
+```bash
 POT_ZFS_ROOT=zroot/pot
 POT_FS_ROOT=/opt/pot
 POT_NETWORK=10.192.0.0/10
@@ -204,7 +204,7 @@ POT_DNS_IP=10.192.0.2
 
 Enable PF (Pot needs it for NAT) and initialize:
 
-```
+```bash
 kldload pf
 sysrc pf_enable=YES
 pfctl -e
@@ -215,13 +215,13 @@ Pot creates a bridge (`bridge1`), configures PF NAT anchors, and reserves IPs fo
 
 Create the base:
 
-```
+```bash
 pot create-base -r 15.0
 ```
 
 ### Creating pots
 
-```
+```bash
 $ pot create -p pot1 -b 15.0 -N public-bridge -i auto
 ===>  pot name     : pot1
 ===>  network-type : public-bridge
@@ -233,7 +233,7 @@ $ pot create -p pot2 -b 15.0 -N public-bridge -i auto
 
 The `-i auto` flag assigns IPs automatically from the 10.192.0.0/10 pool. `potnet show` gives you the full topology:
 
-```
+```bash
 $ potnet show
 Network topology:
     network : 10.192.0.0/10
@@ -250,7 +250,7 @@ This is already more structured than anything CNI gives you on FreeBSD.
 
 Same result as Bastille: full connectivity between pots, to the gateway, to the internet. The difference is the network model. Pot uses an isolated 10.192.0.0/10 subnet with PF NAT for internet access, while Bastille puts jails directly on the host bridge.
 
-```
+```bash
 $ jexec pot1 ping -c 2 10.192.0.4
 64 bytes from 10.192.0.4: icmp_seq=0 ttl=64 time=0.120 ms
 
@@ -265,7 +265,7 @@ google.com has address 74.125.29.102
 
 Pot can export jails as compressed images, which is the key for Nomad integration:
 
-```
+```bash
 $ pot create -p nginx-img -b 15.0 -t single -N public-bridge -i auto
 $ pot start nginx-img
 $ jexec nginx-img pkg install -y nginx
@@ -287,7 +287,7 @@ This is where it gets real. Nomad is HashiCorp's workload scheduler. Consul is t
 
 ### Setup
 
-```
+```bash
 pkg install -y nomad consul
 ```
 
@@ -320,7 +320,7 @@ consul     { address = "192.168.122.20:8500" }
 
 Start both:
 
-```
+```bash
 $ service consul start
 Starting consul.
 
@@ -332,7 +332,7 @@ One gotcha: the Nomad rc.d script returns before Nomad is fully ready. Give it a
 
 ### Verification
 
-```
+```bash
 $ consul members
 Node               Address              Status  Type    Build
 freebsd-oci.local  192.168.122.20:8301  alive   server  1.22.2
@@ -353,7 +353,7 @@ Nomad sees the pot driver, Consul is running. The stack is up.
 
 Move the exported image to Pot's cache:
 
-```
+```bash
 cp nginx-img_1.0.xz* /var/cache/pot/
 ```
 
@@ -399,7 +399,7 @@ Three things to know about this job file:
 2. `command` needs the full path (`/usr/local/sbin/nginx`), not just `nginx`.
 3. The process must run in the foreground. Nomad monitors the process: if it daemonizes and the parent exits, Nomad thinks the task died. `daemon off;` keeps nginx in the foreground.
 
-```
+```bash
 $ nomad job run web.nomad
 ==> Monitoring deployment "b1371352"
     Deployment completed successfully
@@ -413,7 +413,7 @@ web         1        1       1        0
 
 The moment the pot started, Consul registered it:
 
-```
+```bash
 $ consul catalog services
 consul
 nomad
@@ -423,7 +423,7 @@ web-nginx
 
 The Consul API returns the full service record:
 
-```
+```bash
 $ fetch -qo - http://127.0.0.1:8500/v1/catalog/service/web-nginx | python3 -m json.tool
 [
     {
@@ -441,7 +441,7 @@ $ fetch -qo - http://127.0.0.1:8500/v1/catalog/service/web-nginx | python3 -m js
 
 And the pot serves its content:
 
-```
+```bash
 $ fetch -qo - http://10.192.0.7/
 Hello from Nomad-scheduled pot
 ```
