@@ -314,9 +314,9 @@ a:hover .simple-icon {
 
 .support-section {
   margin: var(--space-5) 0 var(--space-4);
-  padding: var(--space-3);
+  padding: var(--space-4) var(--space-3);
   border-radius: 8px;
-  background-color: var(--background);
+  background-color: var(--background-alt);
   box-shadow: var(--elevation-2);
   border: 1px solid var(--border);
 }
@@ -325,15 +325,17 @@ a:hover .simple-icon {
   text-align: center;
 
   h4 {
-    margin-bottom: 0.75rem;
-    color: var(--primary);
-    font-size: 1.3rem;
+    margin-bottom: var(--space-2);
+    color: var(--text-main);
+    font-size: 2rem;
+    font-weight: var(--font-weight-bold);
   }
 
   p {
-    margin-bottom: 1.25rem;
-    font-size: 1rem;
-    color: var(--primary);
+    margin-bottom: var(--space-2);
+    font-size: var(--font-size-base);
+    color: var(--text-main);
+    line-height: var(--line-height-base);
   }
 
   .research-effort {
@@ -345,20 +347,20 @@ a:hover .simple-icon {
 .support-buttons {
   display: flex;
   justify-content: center;
-  gap: 1rem;
+  gap: var(--space-2);
   flex-wrap: wrap;
+  margin-top: var(--space-3);
 }
 
 .support-button {
   display: inline-block;
-  padding: 0.6rem 1.2rem;
+  padding: var(--space-1) var(--space-3);
   border-radius: var(--border-radius);
-  font-weight: bold;
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-bold);
   text-decoration: none;
   transition: all 0.3s ease;
   border: 2px solid transparent;
-  background-color: var(--background);
-  color: var(--accent);
 
   &:hover,
   &:focus {
@@ -370,27 +372,35 @@ a:hover .simple-icon {
 
 .more-options-button {
   background-color: var(--accent);
-  color: var(--background);
+  color: #FFFFFF;
 
   &:hover,
   &:focus {
-    background-color: var(--accent-hover);
+    background-color: var(--accent-color);
+    color: #FFFFFF;
   }
 }
 
 .coffee-button {
   background-color: #FFDD00;
-  color: #000000;
+  color: #1a1a00;
 
   &:hover,
   &:focus {
     background-color: #E5C700;
+    color: #1a1a00;
   }
 }
 
 @media (max-width: 480px) {
   .support-buttons {
     flex-direction: column;
+    align-items: center;
+  }
+
+  .support-button {
+    width: 100%;
+    text-align: center;
   }
 }
 
