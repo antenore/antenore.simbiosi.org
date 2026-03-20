@@ -371,12 +371,23 @@ a:hover .simple-icon {
 }
 
 .more-options-button {
-  background-color: var(--accent);
+  background-color: var(--accent-color);
   color: #FFFFFF;
 
   &:hover,
   &:focus {
-    background-color: var(--accent-color);
+    background-color: var(--accent);
+    color: #FFFFFF;
+  }
+}
+
+.dark-theme .more-options-button {
+  background-color: var(--accent-color);
+  color: #FFFFFF;
+
+  &:hover,
+  &:focus {
+    background-color: #2A6A9E;
     color: #FFFFFF;
   }
 }
