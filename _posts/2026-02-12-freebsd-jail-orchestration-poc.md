@@ -106,7 +106,7 @@ I'm not building a Kubernetes replacement. K8s is a 4-million-line codebase with
 1. **Environment setup**: FreeBSD 15.0, ZFS pool, ocijail, Podman. Get a container running. (Start with the [headless VM setup guide](/freebsd-vm-headless-linux/), then follow the [first container walkthrough](/freebsd-first-oci-container/).)
 2. **Networking**: [Container networking on FreeBSD](/freebsd-container-networking/) - IP connectivity, port forwarding, pods, DNS service discovery gap, and the CNI deprecation risk.
 3. **Native tools**: [Bastille, Pot, and the Nomad stack](/freebsd-native-jail-tools/) - FreeBSD-native jail tools that solve the CNI gaps without needing Linux container infrastructure.
-4. **Deep dives**: Bastille for single-node deployments, Pot+Nomad+Consul for orchestration with service discovery.
+4. **Deep dives**: [Bastille with VNET jails](/freebsd-bastille-vnet-jails/) for single-node deployments, Pot+Nomad+Consul for orchestration with service discovery.
 5. **Real workload**: Deploy a multi-service application and stress test it.
 
 I'm an infrastructure engineer, not a FreeBSD committer. I maintained [Remmina](https://remmina.org/) for 9 years and spent 16 years in IT compliance and cloud governance. FreeBSD deserves better cloud tooling than "just run Linux in a VM" - that is, tooling that actually uses its own primitives. I could be wrong about how close it is. That's what this series is for.

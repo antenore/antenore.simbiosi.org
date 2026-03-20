@@ -481,7 +481,7 @@ I think the comparison undersells Bastille a bit - for most single-node use case
 
 ## What's next
 
-Bastille gets a dedicated post with a full Bastillefile walkthrough for a multi-service setup. Pot + Nomad + Consul gets a deep dive on building images, writing job files, and wiring up service discovery end-to-end. Both with reproducible sessions you can follow along.
+The [Bastille deep dive](/freebsd-bastille-vnet-jails/) covers the full multi-service setup: two VNET jails on a bridge, Bastillefiles with CP directives, ZFS snapshots, live clone, and all the networking that the quick test above didn't need. Pot + Nomad + Consul gets a deep dive on building images, writing job files, and wiring up service discovery end-to-end.
 
 ---
 
