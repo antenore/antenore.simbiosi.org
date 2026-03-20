@@ -1,7 +1,7 @@
 # Distribution Template: FreeBSD Jail Orchestration POC
 
 **Source**: 2026-02-12-freebsd-jail-orchestration-poc.md
-**Words**: ~2400 | **Code blocks**: 0 | **Tone**: technical, opinionated
+**Words**: ~2400 | **Code blocks**: 0 | **Tone**: technical, opinionated, self-deprecating
 **Original research**: Yes (landscape analysis + POC announcement)
 
 ## Core Message
@@ -16,7 +16,7 @@ FreeBSD has had jails since 2000 (before Linux cgroups), got official OCI spec s
 
 **Comment talking points** (post one as first comment for context):
 - OCI Runtime Spec v1.3 added FreeBSD (unanimous 9-0 vote, Nov 2025)
-- Jails predate Linux containers by 8 years, ZFS is natively superior to OverlayFS for container layers
+- Jails have been around since 2000, ZFS is natively superior to OverlayFS for container layers
 - Doug Rabson demoed native K8s on FreeBSD in Aug 2023, the repo has 4 stars
 - NOT trying to replace K8s. Proving the primitives work.
 - CRA compliance angle: organizations need alternatives to Linux-only container workflows
@@ -37,14 +37,14 @@ I've been looking into the FreeBSD container ecosystem and I'm genuinely surpris
 
 Quick summary of where things stand in 2026:
 
-- **Isolation**: jails since 2000. Subtractive model (start with full system, restrict) vs Linux additive model (start with nothing, add capabilities). 26 years of production use.
-- **OCI compliance**: ocijail by Doug Rabson. OCI-compatible runtime that uses jails. 96 GitHub stars. Required by the Podman and Buildah ports.
+- **Isolation**: jails since 2000. Subtractive model (start with full system, restrict) vs Linux additive model (start with nothing, add capabilities).
+- **OCI compliance**: ocijail by Doug Rabson. OCI-compatible runtime that uses jails. Required by the Podman and Buildah ports.
 - **The big one**: FreeBSD was officially added to the OCI Runtime Specification v1.3 in November 2025. Unanimous 9-0 vote. The `freebsd` object in the spec defines how to implement containers using jails.
-- **Images**: official OCI images on Docker Hub since 14.2-RELEASE. Static (5 MB), dynamic (16 MB), minimal (35 MB). Both amd64 and arm64.
+- **Images**: official OCI images on Docker Hub. Both amd64 and arm64.
 - **Storage**: ZFS natively. Copy-on-write, instant cloning, checksumming. Better than OverlayFS for container layers.
 - **Networking**: VNET + pf. Per-jail network stacks, packet filtering, NAT. All kernel-native.
-- **Management**: Bastille (1000 stars, Bastillefiles), Pot (369 stars, Nomad driver)
-- **K8s demo**: Doug Rabson showed a FreeBSD native K8s node with CRI-O in August 2023. `kubectl describe node freebsd0`. The repo has 4 stars.
+- **Management**: Bastille (Bastillefiles), Pot (Nomad driver)
+- **K8s demo**: Doug Rabson showed a FreeBSD native K8s node with CRI-O in August 2023. Almost nobody noticed.
 
 The gap isn't technology. It's assembly. Nobody has tied these into a coherent orchestration layer that schedules jail-based containers, manages networking between them, and provides a declarative API.
 
@@ -96,7 +96,7 @@ Has anyone here looked at the FreeBSD CRI-O work or tried running K8s components
 
 **Post** (link goes in first comment, NOT in body):
 
-FreeBSD jails have been around since 2000: 8 years before Linux cgroups, 13 years before Docker.
+FreeBSD jails have been around since 2000.
 
 In November 2025, FreeBSD was officially added to the OCI Runtime Specification v1.3. Unanimous vote.
 

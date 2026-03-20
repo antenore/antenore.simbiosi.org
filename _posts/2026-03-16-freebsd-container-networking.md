@@ -13,8 +13,8 @@ tags:
   - CNI
 category: blog
 author: antenore
-description: "FreeBSD container networking tested: IP connectivity, port forwarding via pf, pods with shared localhost, and the DNS service discovery gap. Post 0 called networking the biggest blocker. Here's what actually works on FreeBSD 15.0."
-excerpt: "Post 0 called networking the biggest blocker for FreeBSD container orchestration. After testing IP connectivity, port forwarding, pods, and DNS service discovery on FreeBSD 15.0 with Podman and CNI, the gap is real but smaller than expected for single-node setups. The honest finding: DNS-based service discovery doesn't work out of the box."
+description: "Container networking on FreeBSD 15.0 with Podman and CNI - what works, what doesn't, and the Netavark problem nobody's talking about."
+excerpt: "IP connectivity works, port forwarding mostly works, pods work after a hidden dependency. DNS service discovery doesn't. And upstream is migrating away from the only network backend FreeBSD supports."
 keywords:
   - freebsd container networking
   - freebsd podman networking
@@ -43,13 +43,11 @@ donation_context: "Testing container networking means running experiments, break
 donation_context_title: "Keep the Lab Running"
 ---
 
-> This is post 3 in the [FreeBSD jail orchestration series](/freebsd-jail-orchestration/). Post 2 got [a container running](/freebsd-first-oci-container/) with ZFS storage, pf NAT, and VNET. Now: can containers talk to each other?
+Post 0 called networking the biggest risk for FreeBSD container orchestration. After getting a [container running](/freebsd-first-oci-container/) with ZFS and pf, the next question was obvious: can two containers actually talk to each other? The short answer is yes - by IP. The longer answer involves a DNS gap and a deprecation risk that I didn't expect.
 
 ## TL;DR
 
-IP connectivity between containers works out of the box: same bridge, ping by IP, sub-millisecond latency. Port forwarding via pf works from external hosts but NOT from the FreeBSD host itself (a `net.pf.filter_local` / conmon socket interaction). Pods work and share localhost (after installing `catatonit`). DNS-based service discovery does NOT work: the `dnsname` CNI plugin is not included in FreeBSD's `containernetworking-plugins`. The workaround is `--add-host` for static name resolution, or pods for shared-localhost communication.
-
-The gap is real but smaller than I expected for single-node setups. The real problem isn't what's missing today: it's that upstream Podman is migrating from CNI to Netavark, and Netavark doesn't support FreeBSD.
+IP connectivity between containers works out of the box. Port forwarding works from external hosts but not from the FreeBSD host itself. Pods share localhost and work after installing `catatonit`. DNS-based service discovery does not work - the `dnsname` CNI plugin isn't included on FreeBSD. And the real problem: upstream Podman is migrating from CNI to Netavark, which doesn't support FreeBSD.
 
 ## The Default Network
 
@@ -84,7 +82,7 @@ $ ls /usr/local/libexec/cni/
 bridge    firewall    host-local    loopback    portmap    static    tuning
 ```
 
-No `dnsname`. No `dnsmasq`. Custom networks you create also get `dns_enabled: false`. This is the key difference from Linux, where Podman's default network includes DNS-based container name resolution via the dnsname plugin.
+No `dnsname`. No `dnsmasq`. So that's where we are. Custom networks you create also get `dns_enabled: false`. This is the key difference from Linux, where Podman's default network includes DNS-based container name resolution via the dnsname plugin.
 
 ## IP Connectivity: It Just Works
 
@@ -114,7 +112,7 @@ $ sudo podman exec c1 ping -c 2 c2
 ping: cannot resolve c2: Name does not resolve
 ```
 
-DNS lookup goes to the host's resolver (192.168.122.1 in my case), which obviously doesn't know about container names. NXDOMAIN, as expected.
+DNS lookup goes to the host's resolver (192.168.122.1 in my case), which obviously doesn't know about container names. NXDOMAIN. Not surprising, but I had to check.
 
 ## Port Forwarding: Works, With a Gotcha
 
@@ -159,7 +157,7 @@ fetch: http://192.168.122.149:8080: Operation timed out
 
 Connection refused on localhost, timeout on the VM's own IP. The `conmon` process IS listening on port 8080 (`sockstat` confirms it), but the connection doesn't reach the container.
 
-What happens: `conmon` binds the port to reserve it, but the actual traffic routing relies on pf `rdr` rules. Locally-generated packets hit the conmon socket instead of going through pf's redirect. Setting `net.pf.filter_local=1` doesn't fix it.
+What I think happens: `conmon` binds the port to reserve it, but the actual traffic routing relies on pf `rdr` rules. Locally-generated packets hit the conmon socket instead of going through pf's redirect. Setting `net.pf.filter_local=1` doesn't fix it.
 
 From another container on the same network, port forwarding works fine:
 
@@ -175,7 +173,7 @@ So: port forwarding works for external clients and for container-to-container vi
 
 This is the big one. On Linux, when you create a Podman network, the `dnsname` CNI plugin sets up a dnsmasq instance per network. Containers on the same network can find each other by name. On FreeBSD, that plugin doesn't exist.
 
-`dnsmasq` IS available as a FreeBSD package. The `dnsname` plugin could theoretically be built from source ([github.com/containers/dnsname](https://github.com/containers/dnsname)). I didn't go down that path because the dnsname plugin is being deprecated upstream along with the rest of CNI in favor of Netavark/Aardvark-dns, and Netavark doesn't support FreeBSD. Building a dependency on a deprecated plugin seemed like the wrong investment.
+`dnsmasq` IS available as a FreeBSD package. The `dnsname` plugin could theoretically be built from source ([github.com/containers/dnsname](https://github.com/containers/dnsname)). I didn't go down that path because the dnsname plugin is being deprecated upstream along with the rest of CNI in favor of Netavark/Aardvark-dns, and Netavark doesn't support FreeBSD. Building on a deprecated plugin felt like the wrong bet.
 
 ### Workaround: --add-host
 
@@ -335,7 +333,7 @@ Tested and documented:
 
 **Port forwarding fails from the host to itself.** External clients and other containers can reach published ports. The FreeBSD host can't reach its own forwarded ports via localhost or its own IP. Use the container IP directly for local testing.
 
-**No network isolation between custom networks.** I created an `isolated-net` custom network and launched a container on it. That container could ping pods on the default `podman` network (different subnet, but routed through the host at ttl=63). CNI on FreeBSD doesn't enforce cross-network isolation.
+**No network isolation between custom networks.** I created an `isolated-net` custom network and launched a container on it. That container could ping pods on the default `podman` network (different subnet, but routed through the host at ttl=63). From what I've seen, CNI on FreeBSD doesn't enforce cross-network isolation.
 
 **IP addresses change on restart.** A pod restarted from 10.88.0.17 to 10.88.0.18. No IP persistence, no static assignment by default. If you're using `--add-host`, a restart breaks name resolution.
 
@@ -355,13 +353,13 @@ This matters because:
 2. The `dnsname` plugin (which would fix the DNS gap) is part of the CNI ecosystem that's being deprecated.
 3. As Linux Podman moves further ahead with Netavark features, the gap between Linux and FreeBSD Podman will grow.
 
-Porting Netavark (and Aardvark-dns) to FreeBSD is the real path forward, not building dnsname on a deprecated stack. That's a non-trivial effort: Netavark is written in Rust and makes heavy use of Linux-specific netlink APIs for network configuration. Someone would need to replace those with FreeBSD's `ifconfig`/`route`/VNET equivalents.
+I think porting Netavark (and Aardvark-dns) to FreeBSD is the real path forward, not building dnsname on a deprecated stack. That's a non-trivial effort: Netavark is written in Rust and makes heavy use of Linux-specific netlink APIs for network configuration. Someone would need to replace those with FreeBSD's `ifconfig`/`route`/VNET equivalents.
 
 Until that happens, FreeBSD container networking works for single-node setups where you control the topology, but it's missing the automatic service discovery and network isolation that Linux users take for granted.
 
 ## Watch Out
 
-Four new gotchas on top of the [10 from previous posts](/freebsd-first-oci-container/):
+More gotchas, on top of the [previous ones](/freebsd-first-oci-container/):
 
 1. **`catatonit` is not installed with Podman.** Pods fail with a cryptic "finding catatonit binary" error. `pkg install catatonit` fixes it. Should be a dependency of the Podman package, but isn't.
 

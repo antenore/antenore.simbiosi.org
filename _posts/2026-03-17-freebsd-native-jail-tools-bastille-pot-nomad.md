@@ -14,8 +14,8 @@ tags:
   - ZFS
 category: blog
 author: antenore
-description: "Bastille and Pot tested on FreeBSD 15.0 with real VNET jails, ZFS, and a working Nomad+Consul orchestration stack. Comparison matrix, full terminal sessions, and the verdict on which tool fits which job."
-excerpt: "Post 3 identified CNI networking gaps on FreeBSD. The answer isn't porting Linux tools: it's using what FreeBSD already has. Bastille for single-node simplicity, Pot+Nomad+Consul for real orchestration. Both tested on 15.0 with VNET jails, ZFS, and nginx. Here are the results."
+description: "I tested Bastille and Pot on FreeBSD 15.0 with real VNET jails, ZFS, and a working Nomad+Consul orchestration stack. Here's what actually works and which tool fits which job."
+excerpt: "After hitting the limits of Podman's CNI on FreeBSD, I tested the native tools instead. Bastille for single-node simplicity, Pot+Nomad+Consul for orchestration. I think one of these is the right path forward - maybe both."
 keywords:
   - freebsd bastille jails
   - freebsd pot nomad consul
@@ -44,11 +44,11 @@ donation_context: "Three tools tested, dozens of jails created and destroyed, on
 donation_context_title: "Keep the Lab Running"
 ---
 
-> This is post 4 in the [FreeBSD jail orchestration series](/freebsd-jail-orchestration/). Post 3 tested [container networking with Podman and CNI](/freebsd-container-networking/) and found the limits: no DNS service discovery, no network isolation, CNI deprecated upstream. This post goes native.
+After spending a post documenting everything that doesn't work with [Podman's CNI networking on FreeBSD](/freebsd-container-networking/), the obvious question was: is there a better way? Turns out FreeBSD has had its own jail management tools for years. I tested two of them - Bastille and Pot - and then stood up a full Nomad+Consul orchestration stack. The results surprised me.
 
 ## TL;DR
 
-FreeBSD doesn't need a Netavark port to get container orchestration working. It has native tools that are already there. Bastille gives you VNET jails with a Dockerfile-like config language and ZFS integration in under 5 minutes. Pot gives you exportable jail images and a Nomad driver for real scheduling. Pot + Nomad + Consul gives you the full stack: scheduled jails, automatic service registration, health checks, and a path to multi-node. Both tested on FreeBSD 15.0-RELEASE, both work, and neither needs CNI.
+Bastille gives you VNET jails with a Dockerfile-like config in under 5 minutes. Pot gives you exportable jail images and a Nomad driver. Pot + Nomad + Consul gives you scheduled jails with service discovery and health checks. Both work on FreeBSD 15.0, neither needs CNI. I think Bastille is the right choice for single-node, Pot+Nomad for anything bigger.
 
 ## The environment
 
@@ -65,7 +65,7 @@ zroot  28.5G  3.58G  24.9G  ONLINE
 
 ## Bastille: single-node jail management done right
 
-[Bastille](https://bastillebsd.org/) is a jail automation framework. One package, one config file, and you're creating VNET jails with ZFS-backed storage.
+[Bastille](https://bastillebsd.org/) is a jail automation framework. One package, one config file, and you're creating VNET jails with ZFS-backed storage. I was genuinely surprised how little friction there was.
 
 ### Setup
 
@@ -125,7 +125,7 @@ $ bastille cmd jail1 ping -c 2 8.8.8.8
 64 bytes from 8.8.8.8: icmp_seq=0 ttl=116 time=11.877 ms
 ```
 
-External DNS works out of the box (resolv.conf points to the libvirt gateway's dnsmasq). Jail-to-jail by name does NOT work: Bastille has no built-in service discovery. That's the same gap as CNI, but here it's the only gap. Everything else works without touching pf rules, without NAT configuration, without CNI plugins.
+External DNS works out of the box (resolv.conf points to the libvirt gateway's dnsmasq). Jail-to-jail by name does NOT work: Bastille has no built-in service discovery. That's the same DNS gap as CNI, but here it's the only gap. Everything else just works without touching pf rules, without NAT configuration, without CNI plugins. Which kind of proves the point.
 
 VNET jails sit directly on the bridge as first-class network citizens. From the Linux host:
 
@@ -163,7 +163,7 @@ $ fetch -qo - http://192.168.122.52/
 Hello from Bastillefile jail
 ```
 
-From zero to a running nginx jail in two commands. Bastillefile supports PKG, SYSRC, CMD, SERVICE, CP, MOUNT, and more. It's not trying to be Docker: it's jail-native and it fits the FreeBSD model.
+From zero to a running nginx jail in two commands. I think this is where Bastille really shines. Bastillefile supports PKG, SYSRC, CMD, SERVICE, CP, MOUNT, and more. It's not trying to be Docker: it's jail-native and it fits the FreeBSD model.
 
 ### ZFS integration
 
@@ -283,7 +283,7 @@ One gotcha: only `single`-type pots can be exported. The default `multi` type us
 
 ## Pot + Nomad + Consul: the full stack
 
-Nomad is HashiCorp's workload scheduler. Consul is their service discovery and health check system. The `nomad-pot-driver` connects them to Pot. Together, they give FreeBSD something it never had: a real orchestration stack.
+Nomad is HashiCorp's workload scheduler. Consul is their service discovery and health check system. The `nomad-pot-driver` connects them to Pot. Together, they give FreeBSD something it's been missing: a real orchestration stack.
 
 ### Setup
 
@@ -437,7 +437,7 @@ $ fetch -qo - http://127.0.0.1:8500/v1/catalog/service/web-nginx | python3 -m js
 ]
 ```
 
-`external-source: nomad` confirms it: Nomad scheduled the pot, Consul registered the service, and the whole thing is queryable via the API. For DNS-based discovery, Consul listens on port 8600, but you'll need to configure PF to allow UDP on loopback or set up dnsmasq forwarding. The API path works immediately.
+`external-source: nomad` confirms it - that's the whole thing working end-to-end. Nomad scheduled the pot, Consul registered the service, and the whole thing is queryable via the API. For DNS-based discovery, Consul listens on port 8600, but you'll need to configure PF to allow UDP on loopback or set up dnsmasq forwarding. The API path works immediately.
 
 And the pot serves its content:
 
@@ -462,6 +462,8 @@ Hello from Nomad-scheduled pot
 | Multi-node | no | no | yes (designed for it) |
 | Setup complexity | high | low | medium-high |
 | OCI compatibility | yes | no | no |
+
+I think the comparison undersells Bastille a bit - for most single-node use cases, the simplicity alone is worth it.
 
 ## Watch Out
 

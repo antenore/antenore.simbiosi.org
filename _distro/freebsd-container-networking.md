@@ -10,7 +10,7 @@
 
 **Submission**: Link post.
 
-**First comment**: "Post 3 in my FreeBSD jail orchestration series. IP connectivity between containers works out of the box (0.085 ms on the bridge). Port forwarding via pf works from external hosts but not from the FreeBSD host itself. Pods work and share localhost. DNS service discovery does NOT work: the dnsname CNI plugin isn't included on FreeBSD. The real risk isn't today's gaps, it's that upstream Podman is migrating from CNI to Netavark, and Netavark doesn't support FreeBSD."
+**First comment**: "Post 3 in my FreeBSD jail orchestration series. IP connectivity between containers works out of the box (sub-millisecond on the bridge). Port forwarding via pf works from external hosts but not from the FreeBSD host itself. Pods work and share localhost. DNS service discovery does NOT work: the dnsname CNI plugin isn't included on FreeBSD. The real risk isn't today's gaps, it's that upstream Podman is migrating from CNI to Netavark, and Netavark doesn't support FreeBSD. Several gotchas documented in the post."
 
 **Prepare for**:
 - "Just use Netavark" - That's the point. It doesn't exist on FreeBSD. Someone needs to port it.
@@ -39,7 +39,7 @@ I built a frontend + backend webapp in a pod: nginx reverse proxy on port 80, JS
 
 The strategic concern: upstream Podman migrated to Netavark as the network backend on Linux. Netavark has built-in DNS (Aardvark-dns), proper network isolation, and is actively developed. FreeBSD Podman is pinned to CNI because Netavark doesn't support FreeBSD. As the gap widens, someone will need to port Netavark - it's Rust with heavy use of Linux netlink APIs that would need FreeBSD equivalents.
 
-Four new gotchas: catatonit not installed with Podman, port forwarding fails from host to itself, no DNS resolution by name, custom networks don't isolate from each other. Details in the post if anyone wants them.
+A few gotchas worth knowing: catatonit not installed with Podman, port forwarding fails from host to itself, no DNS resolution by name, custom networks don't isolate from each other. Details in the post if anyone wants them.
 
 Anyone working on Netavark for FreeBSD? Or has a different approach to container DNS?
 
@@ -91,7 +91,7 @@ For single-node setups with controlled topology: it works. For anything approach
 
 Tested container networking on FreeBSD 15.0 with Podman and CNI. Post 3 in my FreeBSD jail orchestration series.
 
-Post 0 called networking "the biggest blocker." After hands-on testing: the gap is real but smaller than expected.
+Post 0 called networking "the biggest blocker." After hands-on testing: the gap is real. But it's not where I expected it.
 
 IP connectivity between containers: works, sub-millisecond. Port forwarding via pf: works for external clients. Pods with shared localhost: work (after installing a missing dependency). Built a frontend + backend app in a pod, exposed on one port, served from separate jails. The pieces fit.
 

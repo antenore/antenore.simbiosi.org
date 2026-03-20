@@ -12,8 +12,8 @@ tags:
   - Podman
 category: blog
 author: antenore
-description: "Deploying a multi-service application (web server, database, cache) on FreeBSD using jail-based OCI containers. The final test: does the orchestration stack hold up under real workload?"
-excerpt: "Blog posts and proof of concepts are nice, but the real question is whether FreeBSD's container stack can run a production-like workload. Web frontend, PostgreSQL, Redis, all in jails, all managed by Podman."
+description: "Deploying a multi-service application on FreeBSD using Bastille jails and the Pot+Nomad stack. The final test: does it hold up under a real workload?"
+excerpt: "Blog posts and proof of concepts are nice, but the real question is whether FreeBSD's jail tools can run a production-like workload. Web frontend, PostgreSQL, Redis - all in jails, managed by Bastille or Nomad."
 keywords:
   - freebsd container production workload
   - freebsd jail postgresql container
@@ -35,7 +35,7 @@ donation_context: "Running a multi-service stack means real compute, real storag
 donation_context_title: "Keep the Lab Running"
 ---
 
-> This is post 6 in the [FreeBSD jail orchestration series](/freebsd-jail-orchestration/). Previous posts covered [networking](/freebsd-container-networking/), [storage](/freebsd-container-storage-zfs/), and [scheduling](/freebsd-container-scheduling/). Now: does it work for real?
+The [orchestration series](/freebsd-jail-orchestration/) has tested the primitives: [networking](/freebsd-container-networking/), [native tools](/freebsd-native-jail-tools/), and the Bastille/Pot stacks. Now the question that actually matters: can I run a real multi-service application on this?
 
 ## TL;DR
 
@@ -45,10 +45,10 @@ donation_context_title: "Keep the Lab Running"
 
 <!-- Target workload:
 - nginx (reverse proxy, frontend)
-- Application server (Python/Go/whatever has a FreeBSD OCI image)
+- Application server (Python/Go/whatever has a FreeBSD package)
 - PostgreSQL (data)
 - Redis (cache/sessions)
-- All in pods or connected via networking from post 3
+- Test with Bastille jails first (simpler), then with Pot+Nomad
 -->
 
 ## Building FreeBSD Container Images

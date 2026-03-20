@@ -10,7 +10,7 @@
 
 **Submission**: Link post.
 
-**First comment**: "Post 2 in the series. The money shot: run `podman run -d` then run `jls`. Same process, both sides. Podman container IS a FreeBSD jail. ZFS for storage (each image layer is a dataset), pf for NAT, VNET for per-container network stacks. No Docker daemon, no containerd. Nginx serving pages from inside a jail-based container."
+**First comment**: "Post 2 in the series. The key finding: run `podman run -d` then run `jls`. Same process, both sides. Podman container IS a FreeBSD jail. ZFS for storage (each image layer is a dataset), pf for NAT, VNET for per-container network stacks. No Docker daemon, no containerd. Nginx serving pages from inside a jail-based container."
 
 **Prepare for**:
 - "Cool but what about rootless?" - Known gap, documented by Foundation. Not a blocker for a POC.
@@ -23,7 +23,7 @@
 
 **Text post:**
 
-Got Podman 5.7.1 and ocijail 0.4.0 running on FreeBSD 15.0. Wanted to share the setup and a few things that weren't obvious.
+Got Podman and ocijail running on FreeBSD 15.0. Wanted to share the setup and a few things that weren't obvious.
 
 The installation is one command: `pkg install ocijail podman buildah`. 34 packages with deps. But before your first container runs, you need 4 config steps that the pkg install messages tell you about (read them carefully):
 
@@ -50,7 +50,7 @@ The Podman container IS a FreeBSD jail. Same process, visible from both `podman 
 
 I also ran Nginx inside a container (using the `notoolchain` image, the `runtime` one is too minimal for pkg). Installed nginx via pkg inside the container, it serves pages at its container IP. pf handles the NAT.
 
-Three gotchas:
+A few gotchas:
 - Image tags are `15.0`, NOT `15.0-RELEASE`. You'll get "manifest unknown" if you use the wrong one.
 - The `runtime` image has no pkg, no DNS tools, no getent. DNS lookups fail silently. Use `notoolchain` for real testing.
 - Both Podman and Buildah are marked "experimental" on FreeBSD. Honest labeling.
@@ -104,7 +104,7 @@ Got my first OCI container running natively on FreeBSD 15.0 today. Not through a
 
 `podman run` pulls from Docker Hub. `jls` shows a FreeBSD jail. Same process, seen from two angles. That's the whole design: OCI container management using FreeBSD's native jail isolation.
 
-The stack: Podman 5.7.1 talks OCI. ocijail 0.4.0 translates that into jail(2) system calls. ZFS provides the storage backend: each image layer is a ZFS dataset with copy-on-write, instant clones, and checksumming. pf handles NAT. VNET gives each container its own network stack.
+The stack: Podman talks OCI. ocijail translates that into jail(2) system calls. ZFS provides the storage backend: each image layer is a ZFS dataset with copy-on-write, instant clones, and checksumming. pf handles NAT. VNET gives each container its own network stack.
 
 No Docker daemon. No containerd. No shim processes. Just Podman, ocijail, and the FreeBSD kernel.
 

@@ -12,8 +12,8 @@ tags:
   - storage
 category: blog
 author: antenore
-description: "ZFS datasets as container volumes on FreeBSD: persistent storage, snapshots for rollback, and how Podman uses ZFS natively for image layers. This is where FreeBSD's container story gets ahead of Linux."
-excerpt: "Post 2 showed ZFS handles image layers automatically. But can we use ZFS for persistent volumes, snapshot a running container, and roll back? Testing ZFS as a real container storage backend on FreeBSD 15.0."
+description: "ZFS as a container storage backend on FreeBSD: persistent volumes, snapshots for rollback, and how both Podman and Bastille use ZFS natively. This is where FreeBSD's container story gets genuinely interesting."
+excerpt: "Both Podman and Bastille use ZFS for container storage. But can we use ZFS for persistent volumes, snapshot a running jail, and roll back? Testing ZFS as a real storage backend on FreeBSD 15.0."
 keywords:
   - freebsd zfs container volumes
   - podman zfs storage driver
@@ -33,19 +33,20 @@ donation_context: "Testing storage means creating, snapshotting, breaking, and r
 donation_context_title: "Keep the Lab Running"
 ---
 
-> This is post 4 in the [FreeBSD jail orchestration series](/freebsd-jail-orchestration/). Post 3 covered [container networking](/freebsd-container-networking/). Now: persistent storage.
+The [orchestration series](/freebsd-jail-orchestration/) has covered networking, native tools, and the Podman-to-Bastille pivot. Now I want to dig into the part where FreeBSD actually has an advantage: ZFS as a container storage backend.
 
 ## TL;DR
 
 <!-- TODO: Summary after testing -->
 
-## How Podman Uses ZFS for Image Layers
+## How Podman and Bastille Use ZFS
 
-<!-- Post 2 showed each image layer = ZFS dataset. Dig deeper:
-- zfs list -r zroot/containers
-- Show the dataset hierarchy
+<!-- Post 2 showed each Podman image layer = ZFS dataset. Bastille creates a dataset per jail.
+- zfs list -r zroot/containers AND zfs list -r zroot/bastille
+- Show both dataset hierarchies
 - Explain COW and clones
 - Compare to OverlayFS on Linux
+- Pot also uses ZFS - compare all three approaches
 -->
 
 ## Persistent Volumes with ZFS Datasets

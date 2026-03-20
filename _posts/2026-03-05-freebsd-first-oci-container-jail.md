@@ -12,8 +12,8 @@ tags:
   - orchestration
 category: blog
 author: antenore
-description: "Install ocijail and Podman on FreeBSD 15.0, configure ZFS container storage and pf networking, and run your first OCI container. It runs as a jail: jls shows the JID, ZFS backs the rootfs, VNET owns the network."
-excerpt: "Podman 5.7.1, ocijail 0.4.0, ZFS storage, pf NAT: all it takes to run OCI containers natively on FreeBSD 15.0. The container shows up in jls. Nginx serves pages from inside a jail. Here's the full setup with 3 new gotchas."
+description: "One pkg install, 4 config steps, and OCI containers run as native FreeBSD jails. ZFS backs the rootfs, VNET owns the network, no Docker daemon in sight."
+excerpt: "Podman, ocijail, ZFS storage, pf NAT: all it takes to run OCI containers natively on FreeBSD 15.0. The container shows up in jls. Nginx serves pages from inside a jail. Here's the full setup with fresh gotchas."
 keywords:
   - freebsd oci container jail
   - podman freebsd 15
@@ -40,11 +40,13 @@ donation_context: "This series runs on real hardware and real hours of debugging
 donation_context_title: "Keep the Lab Running"
 ---
 
-> This is post 2 in the [FreeBSD jail orchestration series](/freebsd-jail-orchestration/). If you don't have a FreeBSD box yet, start with the [headless VM setup guide](/freebsd-vm-headless-linux/).
+Post 0 laid out the question: can FreeBSD's own primitives handle container orchestration? Before getting anywhere near that, I needed a container running. The actual install turned out to be the easy part - the interesting discovery is what happens underneath.
+
+If you don't have a FreeBSD box yet, start with the [headless VM setup guide](/freebsd-vm-headless-linux/).
 
 ## TL;DR
 
-On a fresh FreeBSD 15.0 with ZFS, installing Podman and ocijail takes one `pkg install` command and 4 configuration steps. After that, `podman run` pulls OCI images from Docker Hub and runs them as native FreeBSD jails. Run `jls` while a container is up: it shows a jail with a JID, a ZFS-backed rootfs, and a VNET network interface. Nginx serves pages from inside a jail-based container.
+One `pkg install`, 4 config steps, and you're running OCI containers that show up as jails in `jls`. ZFS backs the rootfs, VNET owns the network. The whole stack is native FreeBSD - no Docker daemon, no containerd.
 
 ## Install the Tooling
 
@@ -54,7 +56,7 @@ Three packages, 34 dependencies, one command:
 sudo pkg install -y ocijail podman buildah
 ```
 
-What you get:
+What you actually get:
 - **ocijail 0.4.0**: the OCI-compatible runtime that creates jails. Think of it as the FreeBSD equivalent of runc/crun.
 - **Podman 5.7.1**: container lifecycle management. Same CLI as Docker, no daemon.
 - **Buildah 1.42.2**: OCI image builder. Same role as `docker build`, but standalone.
@@ -65,7 +67,7 @@ Both Podman and Buildah are marked "experimental, for evaluation and testing pur
 
 ## Four Things to Configure Before Your First Container
 
-The `pkg install` output tells you everything, but you have to read it. Here are the 4 steps, in order.
+The `pkg install` output tells you everything, but you have to actually read it. Here are the 4 steps, in order.
 
 ### 1. ZFS Dataset for Container Storage
 
@@ -154,7 +156,7 @@ Everything runs as root. Rootless Podman is not available on FreeBSD yet: it's a
 
 ## FreeBSD OCI Images
 
-FreeBSD ships official OCI images on Docker Hub. The tag naming is NOT what you'd expect:
+FreeBSD ships official OCI images on Docker Hub. Fair warning - the tag naming will trip you up:
 
 | Image | Tag | Size | What's in it |
 |-------|-----|------|-------------|
@@ -184,7 +186,7 @@ FreeBSD 15.0-RELEASE running inside a jail, managed by Podman, pulled from Docke
 
 ## The Proof: Container = Jail
 
-This is the money shot. Run a container in the background:
+This is what I was looking for. Run a container in the background:
 
 ```bash
 $ sudo podman run -d --name test-jail docker.io/freebsd/freebsd-runtime:15.0 sleep 300
@@ -264,7 +266,7 @@ The entire stack is Podman, ocijail, and the FreeBSD kernel. There's no Docker d
 
 ## Watch Out
 
-Three new gotchas on top of the [7 from the VM setup post](/freebsd-vm-headless-linux/):
+More gotchas, on top of the [VM setup ones](/freebsd-vm-headless-linux/):
 
 1. **The `runtime` image is too minimal for real work.** No `pkg`, no `drill`, no `host`, no `getent`. DNS lookups fail silently because the resolver infrastructure is incomplete. Use `freebsd-notoolchain` for testing: it's 280 MB but has a full userland.
 

@@ -11,8 +11,8 @@ tags:
   - containers
 category: blog
 author: antenore
-description: "Full Bastille walkthrough on FreeBSD 15.0: VNET jails with ZFS, Bastillefiles for declarative provisioning, multi-service setup with nginx and a backend, networking gotchas, and a reproducible test script."
-excerpt: "Post 4 introduced Bastille. This post goes deep: a multi-service setup with two VNET jails communicating over the bridge, Bastillefiles for repeatable provisioning, ZFS snapshots, and every gotcha documented. Includes a reproducible test script."
+description: "Full Bastille walkthrough on FreeBSD 15.0: VNET jails, Bastillefiles, ZFS snapshots, multi-service setup. Everything I learned going deeper than the quick test in the comparison post."
+excerpt: "The comparison post showed Bastille works. This post is what happens when you actually try to build something with it - multi-service setup, Bastillefiles, ZFS snapshots, and the gotchas that only show up when you push harder."
 keywords:
   - bastille freebsd tutorial
   - bastille vnet jail setup
@@ -34,11 +34,11 @@ donation_context: "Every command in this post was tested on a real FreeBSD 15.0 
 donation_context_title: "Keep the Lab Running"
 ---
 
-> This is post 5 in the [FreeBSD jail orchestration series](/freebsd-jail-orchestration/). Post 4 compared [Bastille, Pot, and the Nomad stack](/freebsd-native-jail-tools/). This post is the Bastille deep dive.
+The [comparison post](/freebsd-native-jail-tools/) showed Bastille works - VNET jails in two commands, networking without touching pf. But that was a quick test. This post is what happens when I actually try to build a multi-service setup with it, push the Bastillefile system, and see where the rough edges are.
 
 ## TL;DR
 
-TODO: Full Bastille walkthrough with multi-service setup.
+<!-- TODO: after testing. Keep it short and honest. -->
 
 ## Notes for writing
 

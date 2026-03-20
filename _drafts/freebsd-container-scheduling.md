@@ -12,8 +12,8 @@ tags:
   - Podman
 category: blog
 author: antenore
-description: "Building a minimal container scheduler on FreeBSD: read a YAML manifest, create pods and jails via Podman, manage lifecycle. The first step toward actual orchestration."
-excerpt: "A container that runs is nice. A container that gets created from a declarative spec, restarted on failure, and cleaned up on shutdown is orchestration. Building a minimal scheduler on FreeBSD."
+description: "Exploring scheduling options on FreeBSD: Nomad with Pot, Bastille's template system, and whether a minimal custom scheduler makes sense. The gap between 'jails work' and 'jails are orchestrated'."
+excerpt: "Jails work. Bastille and Pot make them easy to manage. But the gap between 'I can create a jail' and 'jails get scheduled, restarted on failure, and cleaned up' is where things get interesting. Exploring what's already there."
 keywords:
   - freebsd container scheduler
   - freebsd jail orchestration yaml
@@ -34,7 +34,7 @@ donation_context: "Writing an orchestrator from scratch takes time and broken pr
 donation_context_title: "Keep the Lab Running"
 ---
 
-> This is post 5 in the [FreeBSD jail orchestration series](/freebsd-jail-orchestration/). Post 4 covered [ZFS storage](/freebsd-container-storage-zfs/). Now: making containers declarative.
+The [orchestration series](/freebsd-jail-orchestration/) showed that [Nomad+Pot](/freebsd-native-jail-tools/) already does real scheduling. But I want to understand the gap better - what does it take to go from "I can create jails" to "jails get scheduled and managed"?
 
 ## TL;DR
 
@@ -59,13 +59,13 @@ donation_context_title: "Keep the Lab Running"
 - Show an example manifest for the webapp from post 3
 -->
 
-## Implementation: Shell or Something Else?
+## What Already Exists
 
-<!-- Options:
-- Pure shell script (simplest, FreeBSD-native)
-- Python (available on FreeBSD, more maintainable)
-- Go or Rust (more robust, but heavier dependency)
-- Start with shell, see where it breaks
+<!-- Options that already work:
+- Nomad + Pot (tested in post 4, works)
+- Bastille templates + rc.d (simpler, single-node)
+- jail.conf + custom scripts (the manual approach)
+- Does building a custom scheduler even make sense when Nomad exists?
 -->
 
 ## Health Checks and Restart

@@ -12,8 +12,8 @@ tags:
   - ZFS
 category: blog
 author: antenore
-description: "Full Pot+Nomad+Consul walkthrough on FreeBSD 15.0: building pot images, writing Nomad job files, Consul service discovery, and wiring it all together into a working orchestration stack."
-excerpt: "Post 4 proved the Pot+Nomad+Consul stack works. This post goes end-to-end: building a pot image from scratch, writing Nomad job files, getting Consul DNS working, deploying two services that discover each other, and every configuration detail along the way."
+description: "Full Pot+Nomad+Consul walkthrough on FreeBSD 15.0: building images, writing job files, getting Consul DNS working, and deploying services that discover each other. The details the comparison post didn't have room for."
+excerpt: "The comparison post showed Pot+Nomad+Consul works. This post is the full walkthrough - building images, writing job files, wiring up Consul DNS, and deploying two services that actually discover each other. Plus everything that went wrong along the way."
 keywords:
   - pot nomad freebsd tutorial
   - freebsd jail orchestration nomad
@@ -36,11 +36,11 @@ donation_context: "Standing up a full orchestration stack on FreeBSD took dozens
 donation_context_title: "Keep the Lab Running"
 ---
 
-> This is post 6 in the [FreeBSD jail orchestration series](/freebsd-jail-orchestration/). Post 4 compared [Bastille, Pot, and the Nomad stack](/freebsd-native-jail-tools/). This post is the Pot+Nomad+Consul deep dive.
+The [comparison post](/freebsd-native-jail-tools/) got Nomad scheduling a pot and Consul registering the service. But it was a single nginx, no inter-service communication, and I skipped over a lot of configuration details. This post is the real walkthrough - two services that need to find each other, Consul DNS that actually resolves, and every config file along the way.
 
 ## TL;DR
 
-TODO: Full Pot+Nomad+Consul walkthrough with two services discovering each other.
+<!-- TODO: after testing. Keep it honest about what worked and what needed workarounds. -->
 
 ## Notes for writing
 
