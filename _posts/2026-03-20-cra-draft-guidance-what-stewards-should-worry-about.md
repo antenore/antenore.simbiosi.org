@@ -45,7 +45,7 @@ Paragraph 46 of the guidance frames steward responsibility around "publishing" o
 
 This sounds like an internal detail, but it's not. If the guidance makes "publishing" central to the steward definition, foundations that support without publishing could fall outside the definition entirely. That would be absurd: the FreeBSD Foundation, the Apache Software Foundation, the Python Software Foundation - they're all structured this way. They steward the project without being the publisher.
 
-I wrote a comment on the [ORC WG Google Doc](https://docs.google.com/document/d/1teqYvaLHmMifChKiss7QT_cYjeyFsHyTlwR_9JfbkK0/edit) explaining the FreeBSD example. Alice Sowerby from the Foundation raised the complementary point: if publishing becomes the test, the Foundation could end up OUTSIDE the steward classification. Which would mean no obligations, but also no recognized role in the CRA framework. Not great for anyone.
+I wrote a comment on the ORC WG's shared review document explaining the FreeBSD example. Alice Sowerby from the Foundation raised the complementary point: if publishing becomes the test, the Foundation could end up OUTSIDE the steward classification. Which would mean no obligations, but also no recognized role in the CRA framework. Not great for anyone.
 
 One thing I got wrong initially: I stated that the Foundation "manages the security team." Anne Dickison (Deputy Director) corrected me - the Foundation has a staff member on the security team but doesn't manage it. The security team is part of the Project's governance. I updated the comment. Small detail, but it matters when you're trying to explain how a foundation works to regulators who may not know the difference.
 
@@ -81,7 +81,7 @@ I left a comment suggesting the guidance add a step: verify with the upstream pr
 
 I'm not writing this as a policy expert. I'm a compliance practitioner with 16 years in IT governance (IBM, Kyndryl) who also happened to maintain an open source project for 9 years. I think that combination is useful here: I understand both the regulatory framework and what it's like to be the person who gets the vulnerability report at 11 PM.
 
-All the feedback is going through the ORC WG's formal channels - [Google Doc comments](https://docs.google.com/document/d/1teqYvaLHmMifChKiss7QT_cYjeyFsHyTlwR_9JfbkK0/edit), [GitHub issues](https://github.com/orcwg/orcwg/issues/252), and the Cyber Resilience SIG meetings. The consultation deadline is **March 31, 2026**. If you work with or for an open source foundation, I'd encourage you to read the draft and comment. The ORC WG's [cra-hub repository](https://github.com/orcwg/cra-hub) has the full text and the process for submitting feedback.
+All the feedback is going through the ORC WG's formal channels - [GitHub issues](https://github.com/orcwg/orcwg/issues/252) and the Cyber Resilience SIG meetings. The consultation deadline is **March 31, 2026**. If you work with or for an open source foundation, I'd encourage you to read the draft and comment. The ORC WG's [cra-hub repository](https://github.com/orcwg/cra-hub) has the full text and the process for submitting feedback.
 
 The guidance is a draft. It can change. But only if the people who understand how open source actually works tell the EC where the gaps are.
 
@@ -92,4 +92,3 @@ The guidance is a draft. It can change. But only if the people who understand ho
 - [ORC WG feedback issues](https://github.com/orcwg/orcwg/issues/252) (parent tracking issue)
 - [FreeBSD Foundation CRA readiness project](https://freebsdfoundation.org/blog/getting-ready-for-the-cyber-resilience-act/)
 - [EU Cyber Resilience Act - full text](https://eur-lex.europa.eu/eli/reg/2024/2847/oj)
-- [ORC WG Google Doc for comments](https://docs.google.com/document/d/1teqYvaLHmMifChKiss7QT_cYjeyFsHyTlwR_9JfbkK0/edit)
