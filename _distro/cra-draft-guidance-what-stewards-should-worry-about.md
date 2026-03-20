@@ -20,11 +20,13 @@
 
 ## Reddit
 
-### r/opensource
+### r/opensource (POSTED 2026-03-20)
 
 **Text post:**
 
-I spent this week reviewing the European Commission's draft guidance for the Cyber Resilience Act with the FreeBSD Foundation. The 75-page document is supposed to clarify how the CRA applies to open source. Some of it does. Some of it creates new problems.
+This is something important for maintainers of FL/OSS. It might sound political at first, but it's regulation that directly affects how foundations and maintainers operate.
+
+I spent many hours reviewing the European Commission's draft guidance for the Cyber Resilience Act. The 75-page document is supposed to clarify how the CRA applies to open source. Some of it does. Some of it creates new problems.
 
 Four gaps I found:
 
@@ -32,11 +34,13 @@ Four gaps I found:
 
 2. The 24h/72h vulnerability reporting clock (Art. 14) is explained entirely in terms of manufacturers and "its product." A steward doesn't have "a product" - they support software in thousands of products. There's no guidance at all for when the clock starts for stewards.
 
-3. The three-tier steward model (non-technical / IT infra / engineering) doesn't handle organizations that span tiers. The FreeBSD Foundation does IT infrastructure AND employs engineers. Which tier? Cumulative obligations? Nobody knows.
+3. The three-tier steward model doesn't handle organizations that span tiers. A foundation that provides IT infrastructure AND employs engineers (which is most of them) doesn't fit neatly into one tier.
 
 4. Manufacturers must report vulnerabilities upstream, but there's no step to check if the vulnerability is already known. For widely-embedded projects, this means duplicate reports flooding volunteer security teams.
 
 Consultation deadline: March 31, 2026. If you work with an open source foundation, the ORC WG cra-hub repo (github.com/orcwg/cra-hub) has the draft and the process for commenting.
+
+If there's interest, I can share an article I wrote about it.
 
 ### r/freebsd
 
