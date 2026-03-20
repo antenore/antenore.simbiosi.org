@@ -36,13 +36,13 @@ donation_context: "Every command in this post was tested on a real FreeBSD 15.0 
 donation_context_title: "Keep the Lab Running"
 ---
 
-The [comparison post](/freebsd-native-jail-tools/) showed Bastille works: VNET jails in two commands, networking without touching pf. But that was a single jail running nginx. This post is what happens when I try to build something real with it: two jails that need to talk to each other, Bastillefiles that deploy a service in one command, and every networking detail that the quick test didn't cover.
+The [comparison post](/freebsd-native-jail-tools/) left me with a single jail running nginx. That's a demo, not a test. So I set up something closer to real: two VNET jails on a bridge, one running nginx as a reverse proxy, the other serving a backend on port 8080. Deployed with Bastillefiles. The kind of thing you'd actually want to run.
 
-Fair warning: the networking section is where most of the pain lives. Bastille's `setup` command gets you 80% of the way. The last 20% is bridge configuration, PF rules, and routing that you have to do yourself. I'll show exactly what that looks like.
+The commands themselves are fine. I spent most of my time fighting PF and bridge routing.
 
 ## The VM
 
-Same setup from the [headless VM guide](/freebsd-vm-headless-linux/). The only change is the cloud-init `packages:` list:
+Same VM from the [headless guide](/freebsd-vm-headless-linux/). I just added Bastille to cloud-init:
 
 ```yaml
 packages:
@@ -56,7 +56,7 @@ That gives me Bastille pre-installed on first boot. Everything else (4 GB RAM, 2
 
 ## Bastille setup
 
-`bastille setup` does the initial configuration: enables ZFS on zroot, creates the bastille0 loopback interface, generates a PF skeleton in `/etc/pf.conf`.
+First thing after boot: `bastille setup`. It enables ZFS, creates a loopback interface, and drops a PF skeleton in `/etc/pf.conf`.
 
 ```
 $ sudo bastille setup
@@ -81,7 +81,7 @@ pf_enable: NO -> YES
 pf ruleset created, please review /etc/pf.conf and enable it using 'service pf start'.
 ```
 
-Then bootstrap the release:
+Then you bootstrap a release:
 
 ```
 $ sudo bastille bootstrap 15.0-RELEASE update
@@ -91,15 +91,13 @@ Fetching distfile: base.txz
 Bootstrap successful.
 ```
 
-157 MB download, and you have a base system to create jails from.
+157 MB and you have a base system ready for jails. So far, easy.
 
 ## The networking problem
 
-This is the part the comparison post glossed over.
+This is where the comparison post stopped being useful to me.
 
-Bastille's `setup` creates a loopback interface (bastille0) and a PF config that works for shared-IP jails. But if you want VNET jails on their own subnet - and you do, because that's where the real isolation lives - you need a bridge. Bastille doesn't create one for you.
-
-Here's what I had to do:
+Bastille's `setup` creates a loopback interface and a PF config. That works for shared-IP jails. But I wanted VNET jails on their own subnet, which means a bridge, and Bastille doesn't create one. You do it yourself:
 
 ```
 $ sudo ifconfig bridge create
@@ -110,9 +108,9 @@ $ sudo sysctl net.inet.ip.forwarding=1
 net.inet.ip.forwarding: 0 -> 1
 ```
 
-The bridge is the subnet for the jails. 10.0.0.254 is the host acting as gateway. IP forwarding lets traffic flow between the bridge network and the outside world.
+10.0.0.254 is the host side of the bridge, acting as gateway. IP forwarding because otherwise nothing goes anywhere.
 
-Now PF. The skeleton from `bastille setup` looks like this:
+Then PF. The skeleton that `bastille setup` generated looks like this:
 
 ```
 ext_if="vtnet0"
@@ -131,7 +129,7 @@ antispoof for $ext_if
 pass in proto tcp from any to any port ssh flags S/SA keep state
 ```
 
-This blocks everything on bridge0. Jails can't talk to each other, can't reach the internet, can't resolve DNS. I had to rewrite it:
+This took me a while to figure out. With this config, jails on the bridge can't talk to each other, can't reach the internet, can't resolve DNS. The `block in all` rule kills everything on bridge0. I rewrote it:
 
 ```
 ext_if="vtnet0"
@@ -153,9 +151,7 @@ antispoof for $ext_if
 pass in proto tcp from any to any port ssh flags S/SA keep state
 ```
 
-The key line is `set skip on $bridge_if`. Without it, PF inspects all traffic between jails on the bridge and the `block in all` rule drops it. With it, jail-to-jail traffic flows freely.
-
-The NAT rule changed too: from `<jails>` (the shared-IP table, which is empty for VNET jails) to the actual jail subnet.
+`set skip on $bridge_if` is what fixed it. Without that, PF inspects every packet between jails on the bridge and drops them all. I also changed the NAT rule from `<jails>` (the shared-IP table, empty for VNET jails) to the actual subnet.
 
 ## Two jails, one bridge
 
@@ -173,9 +169,9 @@ Valid interface: bridge0
 Creating a thinjail...
 ```
 
-`-B` means bridge-based VNET. Not `-V`, which is for physical interface passthrough. I got this wrong the first time.
+`-B` is bridge-based VNET. I initially used `-V`, which is for physical interface passthrough - not what I wanted.
 
-Both jails start automatically on create. But there's a routing problem: Bastille sets `defaultrouter` to 192.168.122.1 (the libvirt gateway on the host's external network). The jails can't reach that. They need the bridge gateway:
+Both jails start on create, but they can't reach anything. Bastille sets `defaultrouter` to 192.168.122.1 (the libvirt gateway on the host side). The jails are on 10.0.0.0/24, they need the bridge as gateway:
 
 ```
 $ sudo bastille cmd web route add default 10.0.0.254
@@ -185,7 +181,7 @@ $ sudo bastille cmd backend route add default 10.0.0.254
 add net default: gateway 10.0.0.254
 ```
 
-Now they can reach each other and the internet:
+After that, both jails can reach each other and the internet:
 
 ```
 $ sudo bastille cmd web ping -c 1 10.0.0.2
@@ -197,21 +193,19 @@ PING 8.8.8.8 (8.8.8.8): 56 data bytes
 64 bytes from 8.8.8.8: icmp_seq=0 ttl=115 time=12.475 ms
 ```
 
-0.039ms jail-to-jail. That's the epair+bridge overhead: basically nothing.
+0.039ms jail-to-jail. The epair+bridge overhead is basically zero.
 
-One more gotcha: VNET jail names cannot contain `-` or `_`. I tried `template-test` and got:
+Oh, and VNET jail names can't have `-` or `_`. I tried `template-test` first:
 
 ```
 [ERROR]: VNET jail names may not contain (-|_) characters.
 ```
 
-This is an epair interface naming limitation. The jail name becomes part of the interface name (`e0a_web`, `e0b_web`), and hyphens cause problems. Use short alphanumeric names.
+The jail name ends up in the epair interface name (`e0a_web`, `e0b_web`), and hyphens break it. Alphanumeric only.
 
 ## The multi-service setup
 
-Backend jail serves a simple page on port 8080. Web jail runs nginx as a reverse proxy on port 80, forwarding to the backend.
-
-Install nginx in both jails:
+Nothing fancy: backend serves a page on port 8080, web runs nginx as reverse proxy on port 80 forwarding to backend. Install nginx in both:
 
 ```
 $ sudo bastille pkg web install -y nginx
@@ -284,13 +278,13 @@ $ curl -s http://10.0.0.1/
 Hello from backend jail (10.0.0.2)
 ```
 
-The last line is the one that matters: the request went to web:80, got proxied to backend:8080, and the response came back. Two jails, one bridge, zero fuss once you get past the PF config.
+That last curl is the one I cared about: the request hit web:80, got proxied to backend:8080, and came back. The PF config is the real work here, the rest is just Bastille commands.
 
 ## Bastillefiles
 
-Bastillefiles are Bastille's version of Dockerfiles. You write a template with directives (PKG, CP, SYSRC, SERVICE, etc.) and apply it to a jail. The jail gets configured in one shot.
+Bastille has its own template system - think Dockerfiles, but simpler. You put directives (PKG, CP, SYSRC, SERVICE) in a Bastillefile and apply it to a jail.
 
-I created a template at `/usr/local/bastille/templates/local/nginx-proxy/`:
+I wrote one at `/usr/local/bastille/templates/local/nginx-proxy/`:
 
 ```
 # Bastillefile
@@ -300,7 +294,7 @@ SYSRC nginx_enable=YES
 SERVICE nginx start
 ```
 
-The `CP` directive copies a file from the template directory into the jail. So I put an `nginx.conf` next to the Bastillefile:
+`CP` copies a file from the template directory into the jail. I put an `nginx.conf` next to the Bastillefile:
 
 ```nginx
 worker_processes 1;
@@ -316,7 +310,7 @@ http {
 }
 ```
 
-Applied it to a fresh jail:
+Fresh jail, apply the template:
 
 ```
 $ sudo bastille create -B tmpltest 15.0-RELEASE 10.0.0.3/24 bridge0
@@ -349,18 +343,18 @@ $ curl -s http://10.0.0.3/
 Deployed via Bastillefile
 ```
 
-One command: package installed, config copied, service enabled and started. This is what makes Bastille practical for repeatable deployments. Write the template once, apply it to as many jails as you need.
+Package installed, config in place, service running. One command. I can see myself using this for any jail that needs more than a couple of packages.
 
 ## Thin vs thick jails
 
-By default Bastille creates thin jails: the base system is shared via nullfs mounts from the release, and the jail only stores its own modifications. Thick jails get a full copy.
+Bastille creates thin jails by default: the base system is shared via nullfs from the release, the jail only has its own changes. You can also create thick jails with `-T`, which get a full copy of everything.
 
 ```
 $ sudo bastille create -T -B thicktest 15.0-RELEASE 10.0.0.4/24 bridge0
 Creating a thickjail. This may take a while...
 ```
 
-The size difference:
+The difference in disk usage is pretty clear:
 
 ```
 $ sudo zfs list zroot/bastille/jails/web
@@ -376,13 +370,13 @@ NAME                                   USED  AVAIL  REFER  MOUNTPOINT
 zroot/bastille/releases/15.0-RELEASE   374M  23.6G   374M  /usr/local/bastille/releases/15.0-RELEASE
 ```
 
-The thin jail with nginx installed: 76 MB. The thick jail with nothing extra: 374 MB (the full release). If you're running 10 jails, thin saves you over 3 GB of duplicated base system.
+76 MB for a thin jail with nginx vs 374 MB for a thick jail with nothing installed. With 10 jails, that's over 3 GB of duplicated base system you don't need.
 
-Thick jails make sense when you need to modify base system files or want a completely self-contained jail you can move to another machine. For most use cases, thin is the right default.
+Thick jails make sense if you need to modify base system files or want something fully portable. For everything else, thin.
 
 ## ZFS snapshots and rollback
 
-Bastille wraps ZFS snapshots neatly:
+This part I liked. Bastille wraps ZFS snapshots directly:
 
 ```
 $ sudo bastille zfs web snap beforechange
@@ -402,11 +396,11 @@ nginx
 nginx-dist
 ```
 
-The file is gone. Rollback covers both the jail config and the root filesystem. This is one of those things that ZFS makes trivially easy and that you'd miss on any other filesystem.
+File gone. Rollback covers both jail config and the root filesystem. ZFS makes this trivial, and once you're used to it you really don't want to go back to anything else.
 
 ## Live clone and export
 
-Bastille can clone a running jail via ZFS snapshot:
+You can clone a running jail. Bastille snapshots via ZFS and duplicates it:
 
 ```
 $ sudo bastille clone -l web webclone 10.0.0.5
@@ -417,7 +411,7 @@ ifconfig_vnet0: inet 10.0.0.1/24 -> inet 10.0.0.5/24
 Cloned 'web' to 'webclone' successfully.
 ```
 
-The clone starts immediately with the updated IP. The nginx reverse proxy config came along:
+Starts immediately with the new IP. The whole nginx config came along:
 
 ```
 $ sudo bastille cmd webclone route add default 10.0.0.254
@@ -425,7 +419,7 @@ $ curl -s http://10.0.0.5/
 Hello from backend jail (10.0.0.2)
 ```
 
-For backups or migration, `bastille export` creates a compressed ZFS stream:
+`bastille export` creates a compressed ZFS stream for backups or migration:
 
 ```
 $ sudo bastille export -l --xz web
@@ -435,18 +429,18 @@ Sending ZFS data stream...
 Exported '/usr/local/bastille/backups/web_2026-03-20-160851.xz' successfully.
 ```
 
-43 MB compressed. The `-l` flag means you don't have to stop the jail. Without `--xz` (or `--gz`, `--zst`), the raw ZFS stream goes to stdout, which is probably not what you want: 121 MB of binary data in your terminal.
+43 MB compressed. `-l` means you don't have to stop the jail first. Without `--xz` (or `--gz`, `--zst`), you get 121 MB of raw ZFS stream dumped to stdout. I found out the hard way.
 
 ## Port forwarding from the host
 
-I expected `bastille rdr` to handle this:
+I expected this to be simple:
 
 ```
 $ sudo bastille rdr web tcp 8080 80
 [ERROR]: VNET jails do not support rdr.
 ```
 
-Makes sense when you think about it: `bastille rdr` works with the shared-IP loopback model. VNET jails have their own network stack, so you need PF rdr rules directly:
+Right. `bastille rdr` is for the shared-IP loopback model. VNET jails have their own network stack, so you write PF rdr rules directly:
 
 ```
 # In /etc/pf.conf, in the translation section (before filter rules):
@@ -462,7 +456,7 @@ $ curl -s http://192.168.122.105:8080/
 Hello from backend jail (10.0.0.2)
 ```
 
-Works. But the PF ordering matters: rdr rules must come before filter rules, or you get `Rules must be in order: options, ethernet, normalization, queueing, translation, filtering`. I got that error on the first try.
+Works, but PF rule ordering bit me again: rdr rules must come before filter rules, or you get `Rules must be in order: options, ethernet, normalization, queueing, translation, filtering`.
 
 ## Watch Out
 
@@ -480,9 +474,9 @@ Works. But the PF ordering matters: rdr rules must come before filter rules, or 
 
 ## What's next
 
-This was Bastille for single-node: two services finding each other on a bridge, deployed via Bastillefiles, backed by ZFS snapshots. It works well. The networking setup is the main friction point, and once you've done it once you can repeat it.
+Bastille for single-node works. The Bastillefiles, the ZFS integration, the jail management itself - all solid. The networking is where you pay the price, and I think Bastille could do more there: create the bridge, set the right default route, maybe even generate working PF rules for VNET. But once you've set it up once, you can repeat it.
 
-The [Pot + Nomad + Consul deep dive](/freebsd-pot-nomad-consul/) is the other side: what happens when you want scheduling, service discovery, and health checks. That's a different kind of complexity.
+Next I want to look at [Pot + Nomad + Consul](/freebsd-pot-nomad-consul/) - scheduling, service discovery, health checks. A different set of problems.
 
 ---
 
