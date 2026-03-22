@@ -2,7 +2,9 @@
 title: Accessibility Improvements
 layout: page
 permalink: /accessibility/
+sitemap: false
 ---
+<meta name="robots" content="noindex">
 
 # Accessibility Improvements
 

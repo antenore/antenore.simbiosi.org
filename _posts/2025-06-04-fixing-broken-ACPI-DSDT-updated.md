@@ -359,4 +359,4 @@ I'd love to hear about your own battles with hardware compatibility! Drop a comm
 
 ---
 
-*This post is part of my ongoing series about Linux system administration and the weird stuff we have to deal with. If you enjoyed this trip down memory lane, check out my other posts about [system debugging](/tags/troubleshooting/) and [Linux kernel adventures](/tags/kernel/).*
+*This post is part of my ongoing series about Linux system administration and the weird stuff we have to deal with. If you enjoyed this trip down memory lane, check out my other posts about [system debugging](/tags/#troubleshooting) and [Linux kernel adventures](/tags/#kernel).*

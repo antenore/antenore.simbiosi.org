@@ -1,5 +1,9 @@
 User-agent: *
 Allow: /
+Disallow: /assets/css/
+Disallow: /assets/js/
+Disallow: /thanks/
+Disallow: /403.html
 
 # Sitemap location
 Sitemap: https://antenore.simbiosi.org/sitemap.xml
