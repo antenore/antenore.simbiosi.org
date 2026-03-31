@@ -10,7 +10,7 @@ tags:
   - policy
 category: blog
 author: antenore
-description: "The EC published draft guidance for the Cyber Resilience Act. I reviewed it with the FreeBSD Foundation and found 4 gaps that affect every open source steward. The deadline for feedback is March 31, 2026."
+description: "The EC published draft guidance for the Cyber Resilience Act. I reviewed it with the FreeBSD Foundation and found 4 gaps that affect every open source steward. The deadline for feedback has been extended to April 13, 2026."
 excerpt: "I spent this week reviewing the EC's CRA draft guidance with the FreeBSD Foundation. The 75-page document is supposed to clarify how the Cyber Resilience Act applies to open source. Some of it does. Some of it creates new problems."
 keywords:
   - cyber resilience act open source
@@ -35,7 +35,7 @@ donation_context_title: "Support the Projects Doing the Work"
 
 This week I sat down with the European Commission's draft guidance for the Cyber Resilience Act - 75 pages of legal text explaining how the CRA applies to open source software. I reviewed it as a volunteer with the FreeBSD Foundation's CRA readiness effort, coordinating through the [ORC Working Group](https://github.com/orcwg/orcwg).
 
-The CRA entered into force in December 2024. Full requirements kick in December 2027. Reporting obligations start September 2026, that is, six months from now. The draft guidance is the EC's attempt to clarify the grey areas before the deadlines hit. The [consultation is open until March 31](https://github.com/orcwg/cra-hub), and I think every open source foundation should be paying attention to it.
+The CRA entered into force in December 2024. Full requirements kick in December 2027. Reporting obligations start September 2026, that is, six months from now. The draft guidance is the EC's attempt to clarify the grey areas before the deadlines hit. The consultation was originally open until March 31, but has since been [extended to April 13](https://github.com/orcwg/cra-hub). Every open source foundation should be paying attention to it.
 
 I found 4 gaps that concern me. Not obscure edge cases - structural problems that affect how stewards operate.
 
@@ -81,7 +81,7 @@ I left a comment suggesting the guidance add a step: verify with the upstream pr
 
 I'm not writing this as a policy expert. I'm a compliance practitioner with 16 years in IT governance (IBM, Kyndryl) who also happened to maintain an open source project for 9 years. I think that combination is useful here: I understand both the regulatory framework and what it's like to be the person who gets the vulnerability report at 11 PM.
 
-All the feedback is going through the ORC WG's formal channels - [GitHub issues](https://github.com/orcwg/orcwg/issues/252) and the Cyber Resilience SIG meetings. The consultation deadline is **March 31, 2026**. If you work with or for an open source foundation, I'd encourage you to read the draft and comment. The ORC WG's [cra-hub repository](https://github.com/orcwg/cra-hub) has the full text and the process for submitting feedback.
+All the feedback is going through the ORC WG's formal channels - [GitHub issues](https://github.com/orcwg/orcwg/issues/252) and the Cyber Resilience SIG meetings. The consultation deadline has been extended to **April 13, 2026**. If you work with or for an open source foundation, there's still time to read the draft and comment. The ORC WG's [cra-hub repository](https://github.com/orcwg/cra-hub) has the full text and the process for submitting feedback.
 
 The guidance is a draft. It can change. But only if the people who understand how open source actually works tell the EC where the gaps are.
 

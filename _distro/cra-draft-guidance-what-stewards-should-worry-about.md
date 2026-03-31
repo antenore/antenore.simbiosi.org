@@ -3,7 +3,7 @@
 **Source**: 2026-03-20-cra-draft-guidance-what-stewards-should-worry-about.md
 **Words**: ~1500 | **Code blocks**: 0 | **Tone**: technical compliance, practitioner perspective
 **Original research**: Yes (direct review of EC draft guidance, coordination with FreeBSD Foundation)
-**Timing note**: Consultation deadline March 31, 2026. Post ASAP, social distribution can wait until Monday.
+**Timing note**: Consultation deadline extended to April 13, 2026 (was March 31). More time for engagement.
 
 ## Hacker News
 
@@ -11,7 +11,7 @@
 
 **Submission**: Link post.
 
-**First comment**: "I reviewed the EC's CRA draft guidance as a volunteer with the FreeBSD Foundation. Four gaps that affect every open source steward: (1) the steward definition is tied to 'publishing' but most foundations don't publish, (2) the 24h vulnerability reporting clock has no guidance for stewards at all, (3) the three-tier steward model doesn't handle foundations that span tiers, (4) no deduplication step for upstream vulnerability reports. Consultation closes March 31. The ORC WG cra-hub repo has the process for commenting."
+**First comment**: "I reviewed the EC's CRA draft guidance as a volunteer with the FreeBSD Foundation. Four gaps that affect every open source steward: (1) the steward definition is tied to 'publishing' but most foundations don't publish, (2) the 24h vulnerability reporting clock has no guidance for stewards at all, (3) the three-tier steward model doesn't handle foundations that span tiers, (4) no deduplication step for upstream vulnerability reports. Consultation has been extended to April 13. The ORC WG cra-hub repo has the process for commenting."
 
 **Prepare for**:
 - "This only applies to the EU" - CRA applies to any software placed on the EU market. US foundations with EU users are affected.
@@ -38,7 +38,7 @@ Four gaps I found:
 
 4. Manufacturers must report vulnerabilities upstream, but there's no step to check if the vulnerability is already known. For widely-embedded projects, this means duplicate reports flooding volunteer security teams.
 
-Consultation deadline: March 31, 2026. If you work with an open source foundation, the ORC WG cra-hub repo (github.com/orcwg/cra-hub) has the draft and the process for commenting.
+The consultation deadline has been extended to April 13, 2026. If you work with an open source foundation, the ORC WG cra-hub repo (github.com/orcwg/cra-hub) has the draft and the process for commenting.
 
 If there's interest, I can share an article I wrote about it.
 
@@ -56,7 +56,7 @@ This matters for the CRA because the steward classification determines your obli
 
 The other big gap: the 24h vulnerability reporting clock (Art. 14) has zero guidance for stewards. All the explanatory text is about manufacturers and "its product." When a vuln is found in FreeBSD, who is "aware"? The volunteer security team? The Foundation staff member on that team? The Foundation as an organization? The guidance doesn't say.
 
-Consultation closes March 31. Comments go through the ORC WG: github.com/orcwg/cra-hub
+Consultation extended to April 13. Comments go through the ORC WG: github.com/orcwg/cra-hub
 
 ## LinkedIn
 
@@ -74,7 +74,7 @@ The three-tier steward model is too vague. Real foundations span multiple tiers.
 
 And upstream vulnerability reporting has no deduplication step. For widely-embedded projects, this means volunteer security teams drowning in duplicate reports.
 
-Consultation deadline: March 31, 2026.
+Consultation deadline extended to April 13, 2026.
 
 #CyberResilienceAct #OpenSource #CRA #FreeBSD #Compliance #EURegulation
 
