@@ -3,7 +3,9 @@ layout: page
 title: Projects
 permalink: /projects/
 ---
+
 <section class="list">
+    <h2>Apps & Tools</h2>
     {% for post in site.posts %}
         {% if post.projects %}
             <div class="item {% if post.star %}star{% endif %}">
@@ -14,21 +16,21 @@ permalink: /projects/
             </div>
         {% endif %}
     {% endfor %}
-    
+
     <div class="item">
         <a class="url" href="/strengthlog-analyzer/">
             <aside><time datetime="18-07-2025">Jul 18 2025</time></aside>
             <h3 class="title">StrengthLog Analyzer</h3>
         </a>
     </div>
-    
+
     <div class="item">
         <a class="url" href="/exercises-db/">
             <aside><time datetime="02-04-2025">Apr 02 2025</time></aside>
             <h3 class="title">Exercise Database</h3>
         </a>
     </div>
-    
+
     <div class="item">
         <a class="url" href="/diabetes-guide/">
             <aside><time datetime="31-10-2024">Oct 31 2024</time></aside>
@@ -37,43 +39,50 @@ permalink: /projects/
     </div>
 </section>
 
+{% assign created = site.data.projects.created %}
+{% if created.size > 0 %}
+<section class="list">
+    <h2>Created & Maintained</h2>
+    {% for p in created %}
+    <div class="item">
+        <a class="url" href="{{ p.url }}">
+            <aside><span class="project-role-tag">{{ p.role }}</span></aside>
+            <h3 class="title">{{ p.name }}</h3>
+            <p class="project-desc">{{ p.desc }}</p>
+        </a>
+    </div>
+    {% endfor %}
+</section>
+{% endif %}
+
+{% assign contributed = site.data.projects.contributed %}
+{% if contributed.size > 0 %}
+<section class="list">
+    <h2>Contributed To</h2>
+    {% for p in contributed %}
+    <div class="item">
+        <a class="url" href="{{ p.url }}">
+            <aside><span class="project-role-tag">{{ p.role }}</span></aside>
+            <h3 class="title">{{ p.name }}</h3>
+            <p class="project-desc">{{ p.desc }}</p>
+        </a>
+    </div>
+    {% endfor %}
+</section>
+{% endif %}
+
+{% assign supported = site.data.projects.supported %}
+{% if supported.size > 0 %}
 <section class="supported-projects">
     <h2>Projects I Support</h2>
     <p>Open source projects I contribute to financially. If you use these, consider donating too.</p>
     <div class="supported-list">
-        <a class="supported-item" href="https://freebsdfoundation.org/donate" target="_blank" rel="noopener">
-            <img src="{{ '/assets/images/freebsd-donor.png' | relative_url }}" alt="" class="supported-logo">
-            <span class="supported-name">FreeBSD</span>
-            <span class="supported-role">Donor</span>
+        {% for p in supported %}
+        <a class="supported-item" href="{{ p.url }}" target="_blank" rel="noopener">
+            <span class="supported-name">{{ p.name }}</span>
+            <span class="supported-role">{{ p.role }}</span>
         </a>
-        <a class="supported-item" href="https://www.openbsdfoundation.org/donations.html" target="_blank" rel="noopener">
-            <img src="{{ '/assets/images/openbsd-logo.svg' | relative_url }}" alt="" class="supported-logo">
-            <span class="supported-name">OpenBSD</span>
-            <span class="supported-role">Donor</span>
-        </a>
-        <a class="supported-item" href="https://donate.wikimedia.org/" target="_blank" rel="noopener">
-            <span class="supported-name">Wikipedia</span>
-            <span class="supported-role">Donor + Editor</span>
-        </a>
-        <a class="supported-item" href="https://darkreader.org/" target="_blank" rel="noopener">
-            <span class="supported-name">Dark Reader</span>
-            <span class="supported-role">Donor</span>
-        </a>
-        <a class="supported-item" href="https://github.com/beemdevelopment/Aegis" target="_blank" rel="noopener">
-            <span class="supported-name">Aegis Authenticator</span>
-            <span class="supported-role">Donor</span>
-        </a>
-        <a class="supported-item" href="https://github.com/Waboodoo/HTTP-Shortcuts" target="_blank" rel="noopener">
-            <span class="supported-name">HTTP Shortcuts</span>
-            <span class="supported-role">Donor</span>
-        </a>
-        <a class="supported-item" href="https://wger.de/" target="_blank" rel="noopener">
-            <span class="supported-name">wger</span>
-            <span class="supported-role">Donor</span>
-        </a>
-        <a class="supported-item" href="https://rvm.io/" target="_blank" rel="noopener">
-            <span class="supported-name">RVM</span>
-            <span class="supported-role">Donor</span>
-        </a>
+        {% endfor %}
     </div>
 </section>
+{% endif %}

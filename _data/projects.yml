@@ -1,0 +1,106 @@
+# ============================================================
+# Projects data
+# ============================================================
+
+created:
+  - name: Remmina
+    url: https://remmina.org
+    role: Maintainer 9yr
+    desc: GTK remote desktop client. 150k+ users, 8000+ commits, 200+ contributors. Maintained 2014-2023.
+
+  - name: SolarCV
+    url: https://github.com/antenore/solarcv
+    role: Creator
+    desc: LaTeX CV template based on Friggeri CV using the Solarized color palette.
+
+  - name: vim-safe
+    url: https://github.com/antenore/vim-safe
+    role: Creator
+    desc: VIM-based password vault tool.
+
+  - name: Voynich Toolkit
+    url: https://github.com/antenore/voynich-toolkit
+    role: Creator
+    desc: Computational analysis toolkit for the Voynich Manuscript.
+
+  - name: deecli-go
+    url: https://github.com/antenore/deecli-go
+    role: Creator
+    desc: Terminal-based AI assistant for code analysis and development.
+
+contributed:
+  - name: FreeRDP/Remmina
+    url: https://github.com/FreeRDP/Remmina
+    role: 58 PRs
+    desc: UI/UX redesign, SSH/SFTP, protocol plugins, CI/CD, GNOME guidelines compliance.
+
+  - name: Flathub/Remmina
+    url: https://github.com/flathub/org.remmina.Remmina
+    role: 14 PRs
+    desc: Flatpak packaging, GNOME runtime updates, FreeRDP version management.
+
+  - name: FreeRDP
+    url: https://github.com/FreeRDP/FreeRDP
+    role: Contributor
+    desc: CMake libcairo dependency handling improvements.
+
+  - name: libvncserver
+    url: https://github.com/LibVNC/libvncserver
+    role: Contributor
+    desc: Build fixes for avcodec integration.
+
+  - name: iTerm2 Color Schemes
+    url: https://github.com/mbadolato/iTerm2-Color-Schemes
+    role: 4 PRs
+    desc: Remmina color scheme, Zenbones additions, tooling improvements.
+
+  - name: no-comment
+    url: https://github.com/GeoffWilliams/no-comment
+    role: 2 PRs
+    desc: GitLab provider support, RSA email decryption for Akismet spam filtering.
+
+  - name: Indigo theme
+    url: https://github.com/sergiokopplin/indigo
+    role: Contributor
+    desc: GitLab social link and SVG icon support.
+
+supported:
+  - name: FreeBSD
+    url: https://freebsdfoundation.org/donate
+    role: Donor
+    desc: "The operating system that powers Netflix, Sony, Juniper."
+
+  - name: OpenBSD
+    url: https://www.openbsdfoundation.org/donations.html
+    role: Donor
+    desc: "Home of OpenSSH, LibreSSL, and OpenNTPD. $350K budget, 0 paid staff."
+
+  - name: Wikipedia
+    url: https://donate.wikimedia.org/
+    role: Donor + Editor
+    desc: The free encyclopedia.
+
+  - name: Dark Reader
+    url: https://darkreader.org/
+    role: Donor
+    desc: Open source browser extension that creates dark mode for every website. 5M+ users.
+
+  - name: Aegis Authenticator
+    url: https://github.com/beemdevelopment/Aegis
+    role: Donor
+    desc: Free and open source 2FA app for Android with encrypted vault backup.
+
+  - name: HTTP Shortcuts
+    url: https://github.com/Waboodoo/HTTP-Shortcuts
+    role: Donor
+    desc: Android app for creating home screen shortcuts to HTTP requests and scripts.
+
+  - name: wger
+    url: https://wger.de/
+    role: Donor
+    desc: Open source workout manager for tracking exercises, nutrition, and body weight.
+
+  - name: RVM
+    url: https://rvm.io/
+    role: Donor
+    desc: Ruby Version Manager.
