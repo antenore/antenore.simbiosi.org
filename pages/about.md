@@ -3,57 +3,48 @@ title: About
 layout: page
 permalink: /about/
 ---
-## Who I Am
 
-Hey there! I'm Antenore Gatta - an Italian-Swiss cloud governance specialist, AWS enthusiast, FLOSS contributor, and proud father of five.
+## Who I am
 
-With over 20 years in tech and the last 6+ years focused on cloud architecture, I currently work as a **Senior Lead Cloud Governance & Security Engineer** at Kyndryl, specializing in building and managing enterprise-scale AWS environments through robust governance frameworks.
+Antenore Gatta. Italian-Swiss. Father of five. Senior Lead Cloud Governance & Security Engineer at Kyndryl. Powerlifter. Hacker in the original sense.
 
-## My Expertise
+30 years in IT. I started with GNU projects in the early 2000s, co-administered [GNU Herds](https://savannah.nongnu.org/projects/gnuherds-app/) with the [Free Software Foundation Europe](https://fsfe.org/), got [Richard Stallman](https://en.wikipedia.org/wiki/Richard_Stallman)'s attention with an idea about building a company entirely on free software. Then life, kids, and paying rent took over.
 
-I design and implement complex AWS Organizations structures with a focus on security, compliance, and cost optimization. My core strengths include:
+## What I do for a living
 
-- **Multi-Account Architecture**: Implementing AWS Control Tower, designing account structures, and establishing landing zones for enterprise organizations
-- **Security & Governance**: Developing comprehensive Service Control Policies (SCPs), IAM Identity Center solutions, and security frameworks
-- **Cost Management**: Implementing CUR 2.0 solutions and creating QuickSight dashboards for cost analysis and optimization
-- **Infrastructure as Code**: Automating cloud infrastructure using CloudFormation and Terraform
+I design and manage enterprise-scale AWS environments at Kyndryl. Multi-account architecture, security frameworks, cost optimization. The kind of work where you build guardrails so 500 engineers don't accidentally expose a database to the internet.
 
-In addition to my cloud expertise, I maintain a strong foundation in Linux/UNIX systems, containerization (OpenShift), and CI/CD practices gained from my previous systems engineering roles.
+Core areas:
 
-## Certifications
-
-- AWS Certified Solutions Architect - Associate (2022-2025)
-- AWS Certified Cloud Practitioner (2022-2025)
-- Red Hat OpenShift Administration (DO180/280, DO425)
-- IBM Professional Development (Strategic OSS Committer, Architecture)
-
-## Open Source Contributions
-
-From 2014 to 2023, I served as lead maintainer of [Remmina](https://gitlab.com/Remmina/Remmina), an open-source remote desktop client serving over 150,000 users globally. Our team reviewed 8,000+ commits from 200+ contributors, implementing comprehensive CI/CD workflows and enhancing protocol support.
-
-I remain active in open source communities, focusing on system administration tools and infrastructure automation projects.
-
-## Beyond Technology
-
-When I'm not architecting cloud solutions or contributing to open source, I'm dedicated to fitness and powerlifting. This balance of technical problem-solving and physical discipline helps me maintain perspective and energy.
-
-I believe in continuously expanding my skills, and I'm currently focusing on integrating AI capabilities with cloud architecture to enhance governance and security models.
-
-Feel free to connect with me about AWS architecture, cloud governance, open source, or fitness!
-
-## Core Skills
-
-- AWS Organizations & Control Tower
-- Service Control Policies (SCPs)
-- IAM Identity Center implementation
-- Cost optimization (CUR 2.0, QuickSight)
-- Security Hub & compliance frameworks
-- Multi-account architecture
+- AWS Organizations, Control Tower, landing zones
+- Service Control Policies, IAM Identity Center
+- Cost management (CUR 2.0, QuickSight dashboards)
 - Infrastructure as Code (CloudFormation, Terraform)
-- Linux/UNIX administration
-- CI/CD pipelines & DevOps practices
-- OpenShift & container security
+- Linux/UNIX systems, OpenShift, CI/CD
 
-## Support My Work
+Certifications: AWS Solutions Architect Associate, AWS Cloud Practitioner, Red Hat OpenShift Administration (DO180/280, DO425).
 
-If you find my content or open-source contributions helpful, you can [support my work](/support/) through various options. Your support helps me dedicate more time to creating quality content and contributing to open-source projects.
+## What I do for free
+
+From 2014 to 2023 I maintained [Remmina](https://remmina.org), a GTK remote desktop client. 150,000+ users, 8,000+ commits from 200+ contributors. CI/CD pipelines, releases, bug triage, community management. Nine years, on top of a day job.
+
+Total donations over that period: about 1,000 CHF per year. Roughly 110 CHF per month for what was basically a second full-time job.
+
+That experience changed how I think about open source. At some point the frustration almost got to me: bug reports from companies deploying the software on hundreds of machines, zero contributions back. I was close to hating the whole ecosystem, which would have been the wrong conclusion. Instead I started studying what was actually going on: who gets funded and who doesn't, the behavioral research behind it, the economics.
+
+The short version: the system makes it easy to take and hard to give back. [Mancur Olson](https://en.wikipedia.org/wiki/Mancur_Olson) called it the free rider problem in 1965. [Darley and Latane](https://en.wikipedia.org/wiki/Bystander_effect) called it the bystander effect. [Nadia Eghbal](https://nadia.xyz/) applied both to open source in *[Roads and Bridges](https://www.fordfoundation.org/work/learning/research-reports/roads-and-bridges-the-unseen-labor-behind-our-digital-infrastructure/)*. The research is 60 years old. The open source community is still catching up.
+
+So I relaunched [simbiosi.org](https://simbiosi.org): data-driven advocacy for open source sustainability. Case studies with real financial analysis, policy work on the EU [Cyber Resilience Act](https://digital-strategy.ec.europa.eu/en/policies/cyber-resilience-act), and practical tools like donation page redesigns. Not a business: a community project.
+
+Currently I volunteer on [FreeBSD](https://www.freebsd.org/) CRA compliance through the [ORC Working Group](https://orcwg.org/)'s Cyber Resilience SIG, reviewing the EC's draft guidance. 16 years of compliance work at IBM and Kyndryl, years maintaining an open source project: this is where those two things finally meet.
+
+## Where to find me
+
+- **Blog**: you're on it
+- **Advocacy**: [simbiosi.org](https://simbiosi.org)
+- **Code**: [GitLab](https://gitlab.com/antenore), [GitHub](https://github.com/antenore)
+- **Professional**: [LinkedIn](https://www.linkedin.com/in/antenore)
+
+## Support my work
+
+If you find my content or open source work useful, you can [support me](/support/). Or better: pick an open source project you depend on and donate to them directly. That's the whole point.
