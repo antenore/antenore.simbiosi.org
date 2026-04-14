@@ -1,5 +1,5 @@
 ---
-title: "FreeBSD 15.0 on a Headless Linux Host: Cloud-Init, nftables, and Everything I Got Wrong"
+title: "FreeBSD 15.0 on a Headless Linux Host with Cloud-Init and nftables"
 layout: post
 permalink: /freebsd-vm-headless-linux/
 tags:
@@ -12,8 +12,8 @@ tags:
   - ZFS
 category: blog
 author: antenore
-description: "How to get FreeBSD 15.0 running on a headless Linux host with libvirt, cloud-init (nuageinit), and ZFS. The VM setup is the easy part - the real fight is your nftables firewall and Docker's iptables-legacy rules."
-excerpt: "I needed a FreeBSD box and my only server is a headless Linux machine. The VM part took 15 minutes. The firewall debugging took the rest of the afternoon. Here's everything I got wrong so you don't have to."
+description: "How to get FreeBSD 15.0 running on a headless Linux host with libvirt, nuageinit, nftables, and ZFS, including the firewall rules that can block DHCP and outbound traffic."
+excerpt: "I needed a FreeBSD box and my only server is a headless Linux machine. This guide covers the FreeBSD cloud image, libvirt, nuageinit, and the host firewall rules that blocked DHCP and outbound traffic."
 keywords:
   - freebsd vm linux headless
   - freebsd cloud-init nuageinit
@@ -41,15 +41,13 @@ donation_context: "This guide came from a real afternoon of debugging. If it sav
 donation_context_title: "Save Someone Else the Same Afternoon"
 ---
 
-I needed a FreeBSD box to test jail orchestration, and my only server is a headless Linux machine I access over SSH. No monitor, no keyboard, no VGA. How hard can it be to boot a VM?
-
-Turns out the VM part is easy. The part that ate my afternoon was my own Linux firewall.
+I needed a FreeBSD box to test jail orchestration, and my only server is a headless Linux machine I access over SSH. That meant working without local console access and relying on the FreeBSD cloud image, libvirt, and a serial console from the start.
 
 This is a companion to the [FreeBSD jail orchestration series](/freebsd-jail-orchestration/) - you need a working FreeBSD before you can build anything on it. If your host runs nftables with `policy drop` (and especially if Docker is also installed), you'll want to read the firewall section before you start wondering why your VM boots into a network black hole.
 
-## The Wrong Image Will Waste Your Afternoon
+## Picking the Right Image
 
-FreeBSD 15.0-RELEASE ships four qcow2 VM images. They look similar, they are NOT interchangeable:
+FreeBSD 15.0-RELEASE ships four qcow2 VM images. They look similar, but they are not interchangeable:
 
 | Image | Filesystem | Cloud-init | Headless-friendly |
 |-------|-----------|------------|-------------------|
@@ -58,7 +56,7 @@ FreeBSD 15.0-RELEASE ships four qcow2 VM images. They look similar, they are NOT
 | `amd64-BASIC-CLOUDINIT-ufs.qcow2.xz` | UFS | nuageinit | Yes |
 | `amd64-BASIC-CLOUDINIT-zfs.qcow2.xz` | ZFS | nuageinit | Yes |
 
-The non-CLOUDINIT images ship with no root password, no SSH keys, no DHCP client, and no serial console. If you boot one on a headless host, your VM is running but you have zero way to reach it. I learned this the hard way.
+The non-CLOUDINIT images ship without a root password, SSH keys, a DHCP client, or a serial console. On a headless host, that leaves you with a running VM and no practical way to reach it.
 
 If you need ZFS (and you do, if you're planning to work with jails or bhyve), pick `BASIC-CLOUDINIT-zfs`. You cannot convert UFS to ZFS in-place after the fact.
 
@@ -73,20 +71,20 @@ wget -O ~/Downloads/FreeBSD-15.0-RELEASE-amd64-BASIC-CLOUDINIT-zfs.qcow2.xz \
 
 ## What You Need on the Linux Host
 
-I'm running Manjaro (Arch-based), kernel 6.12. Nothing exotic - the standard libvirt/QEMU stack plus a few extras:
+I'm running Manjaro (Arch-based), kernel 6.12. The setup is the standard libvirt/QEMU stack plus a few extras:
 
 ```bash
 sudo pacman -S qemu-full libvirt virt-install dnsmasq edk2-ovmf cdrtools
 sudo systemctl enable --now libvirtd
 ```
 
-The one that's easy to miss is `edk2-ovmf` - FreeBSD cloud images are UEFI-only, so you need OVMF firmware. And `cdrtools` gives you `mkisofs` for building the cloud-init seed ISO. The rest is the usual libvirt setup.
+The easy package to miss is `edk2-ovmf`: FreeBSD cloud images are UEFI-only, so you need OVMF firmware. `cdrtools` provides `mkisofs` for building the cloud-init seed ISO. The rest is standard libvirt setup.
 
 You also need an SSH key (`ssh-keygen -t ed25519` if you don't have one).
 
-## Cloud-Init: nuageinit, Not the Python One
+## Cloud-Init with nuageinit
 
-If you've used cloud-init on Ubuntu or RHEL, forget most of what you know. FreeBSD has `nuageinit` - a native C implementation that reads a CD-ROM labeled `cidata` (the NoCloud datasource). It handles the basics: hostname, users, SSH keys, `write_files`, `runcmd`, and `packages`. It does NOT handle everything the Python cloud-init does, so don't get creative with the config.
+If you've used cloud-init on Ubuntu or RHEL, the FreeBSD version is narrower. FreeBSD has `nuageinit`, a native C implementation that reads a CD-ROM labeled `cidata` (the NoCloud datasource). It handles hostname, users, SSH keys, `write_files`, `runcmd`, and `packages`, but it does not cover the full Python cloud-init feature set.
 
 Create two files in `/tmp/cidata/`:
 
@@ -193,11 +191,11 @@ The flags that matter:
 - `--graphics vnc,listen=127.0.0.1`: VNC bound to localhost only. You can tunnel it with `ssh -L 5900:127.0.0.1:5900` if you need visual access. SPICE does NOT work with FreeBSD on QEMU.
 - `--noautoconsole`: critical for headless operation. Without this, virt-install tries to open an interactive console and hangs.
 
-## The Firewall Problem (Where the Real Debugging Starts)
+## Firewall Issues
 
-So the VM booted. I waited. And waited. No DHCP lease. `virsh net-dhcp-leases default` returned nothing for over 3 minutes.
+The VM booted, but there was no DHCP lease. `virsh net-dhcp-leases default` returned nothing for more than 3 minutes.
 
-I could confirm the VM was actually running (`virsh qemu-monitor-command freebsd-oci "info status" --hmp`), the network interface was attached, dnsmasq was listening on virbr0. Everything looked right. But no DHCP traffic was getting through, and I spent a good while staring at this before it clicked.
+I could confirm that the VM was running (`virsh qemu-monitor-command freebsd-oci "info status" --hmp`), the network interface was attached, and `dnsmasq` was listening on `virbr0`. The missing part was DHCP traffic reaching the bridge.
 
 ### Problem 1: nftables Blocking DHCP on the Bridge
 
@@ -213,11 +211,11 @@ chain input {
 }
 ```
 
-The VM sends a DHCPDISCOVER from `0.0.0.0` on `virbr0`. That's not the loopback interface, and `0.0.0.0` is not in `192.168.1.0/24`. nftables drops it. dnsmasq never sees the request.
+The VM sends a DHCPDISCOVER from `0.0.0.0` on `virbr0`. That traffic does not match the loopback rule, and `0.0.0.0` is not in `192.168.1.0/24`, so nftables drops it before `dnsmasq` sees the request.
 
-Here's the thing that's not obvious: libvirt creates its own nftables table (`ip libvirt_network`) with proper rules for the bridge. But it can't touch your custom `inet filter` table. The two tables are independent - both are evaluated, and if either one drops the packet, it's gone. So libvirt does everything right, and your firewall quietly undoes it.
+The non-obvious part is that libvirt creates its own nftables table (`ip libvirt_network`) with the right bridge rules, but it cannot modify your custom `inet filter` table. Both tables are evaluated. If either one drops the packet, it is gone.
 
-Fix: accept all traffic on the bridge interface.
+The fix is to accept bridge traffic on `virbr0`.
 
 ```bash
 # Runtime (immediate)
@@ -231,7 +229,7 @@ After adding the rule and rebooting the VM: DHCP lease within 10 seconds.
 
 ### Problem 2: No Internet from the VM
 
-SSH worked. The VM had an IP. But `ping 8.8.8.8` showed 100% packet loss. DNS resolution worked (dnsmasq handles that locally), but routed traffic couldn't leave the host.
+SSH worked and the VM had an IP, but `ping 8.8.8.8` showed 100% packet loss. DNS resolution still worked because `dnsmasq` handled that locally, while routed traffic could not leave the host.
 
 Two firewalls were blocking forward traffic:
 
@@ -251,7 +249,7 @@ Chain FORWARD (policy DROP)
     DOCKER-USER -> DOCKER-FORWARD -> DROP
 ```
 
-Docker installs iptables-legacy rules alongside your nftables. Both have a FORWARD chain, both default to DROP, and a packet must survive BOTH to be forwarded. I think this is the single most confusing networking setup on modern Linux - two firewalls, two rule syntaxes, and zero coordination between them.
+Docker installs iptables-legacy rules alongside nftables. Each has a `FORWARD` chain, each defaults to `DROP`, and the packet has to survive both paths to be forwarded. It is an awkward setup because the two firewalls use different rule syntaxes and do not coordinate with each other.
 
 Fix for nftables:
 
@@ -268,17 +266,17 @@ sudo iptables-legacy -I DOCKER-USER -i virbr0 -j ACCEPT
 sudo iptables-legacy -I DOCKER-USER -o virbr0 -m conntrack --ctstate ESTABLISHED,RELATED -j ACCEPT
 ```
 
-After both: full internet connectivity from the VM.
+After both sets of rules were in place, the VM had full internet connectivity.
 
 ### Making the Rules Persistent
 
 The nftables rules go in `/etc/nftables.conf`. Add `iif "virbr0" accept` after the loopback rule in the input chain, and add the three forward rules inside the forward chain.
 
-The iptables-legacy rules (for Docker) are trickier - you need either a systemd service or to remove Docker entirely. Honestly, if you don't need Docker on this host, uninstalling it simplifies your firewall considerably. I'm seriously considering it.
+The iptables-legacy rules for Docker are trickier to persist: you need either a systemd service or to remove Docker entirely. If this host does not need Docker, removing it makes the firewall much simpler.
 
 ## Post-Boot: sudo and the packages Directive
 
-**Update:** my original version of this post claimed nuageinit doesn't install packages. I was wrong - Reddit user [EinalButtocks pointed out](https://www.reddit.com/r/freebsd/comments/1rv8mnb/comment/oar7ye2/) that the `packages:` directive works fine. I had a typo in my user-data and jumped to the wrong conclusion. Lesson learned: read the error message before blaming the tool. The user-data example above now includes `packages: [sudo]`, which installs sudo on first boot automatically.
+**Update:** my original version of this post claimed nuageinit doesn't install packages. I was wrong. Reddit user [EinalButtocks pointed out](https://www.reddit.com/r/freebsd/comments/1rv8mnb/comment/oar7ye2/) that the `packages:` directive works fine. I had a typo in my user-data and jumped to the wrong conclusion. The user-data example above now includes `packages: [sudo]`, which installs sudo on first boot automatically.
 
 If you're working from an older version of this guide without the `packages:` directive, you can bootstrap manually:
 
@@ -333,7 +331,7 @@ Seven things that will bite you if you don't see them coming:
 
 ## What's Next
 
-This VM is the lab for the [FreeBSD jail orchestration series](/freebsd-jail-orchestration/). The ZFS pool is ready, the network works, and we have a clean FreeBSD 15.0 to build on. Next step is figuring out which jail management tool actually works well enough to recommend - I'm testing a few options and I'll write about the one that sticks.
+This VM is the lab for the [FreeBSD jail orchestration series](/freebsd-jail-orchestration/). The base FreeBSD 15.0 install is in place, with ZFS and working network access. The next step is testing jail management tools on top of it.
 
 ---
 
