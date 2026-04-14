@@ -1,5 +1,5 @@
 ---
-title: "I Read the EU's 75-Page CRA Draft Guidance. Here's What Open Source Stewards Should Worry About."
+title: "CRA Draft Guidance and Open Source Stewards"
 layout: post
 permalink: /cra-draft-guidance-stewards/
 tags:
@@ -10,8 +10,8 @@ tags:
   - policy
 category: blog
 author: antenore
-description: "The EC published draft guidance for the Cyber Resilience Act. I reviewed it with the FreeBSD Foundation and found 4 gaps that affect every open source steward. The deadline for feedback has been extended to April 13, 2026."
-excerpt: "I spent this week reviewing the EC's CRA draft guidance with the FreeBSD Foundation. The 75-page document is supposed to clarify how the Cyber Resilience Act applies to open source. Some of it does. Some of it creates new problems."
+description: "Notes from reviewing the European Commission's CRA draft guidance with the FreeBSD Foundation, focusing on steward definition, reporting deadlines, tiering, and upstream reporting."
+excerpt: "I reviewed the EC's CRA draft guidance with the FreeBSD Foundation and the ORC Working Group. Four points stood out around steward classification, reporting timelines, tiering, and duplicate upstream reporting."
 keywords:
   - cyber resilience act open source
   - cra steward obligations
@@ -33,57 +33,51 @@ donation_context: "CRA compliance work takes real hours of reading dense legal t
 donation_context_title: "Support the Projects Doing the Work"
 ---
 
-This week I sat down with the European Commission's draft guidance for the Cyber Resilience Act - 75 pages of legal text explaining how the CRA applies to open source software. I reviewed it as a volunteer with the FreeBSD Foundation's CRA readiness effort, coordinating through the [ORC Working Group](https://github.com/orcwg/orcwg).
+I reviewed the European Commission's draft guidance for the Cyber Resilience Act as part of the FreeBSD Foundation's CRA readiness work, coordinating through the [ORC Working Group](https://github.com/orcwg/orcwg). The document is meant to clarify how the CRA applies to open source software and open source stewards.
 
-The CRA entered into force in December 2024. Full requirements kick in December 2027. Reporting obligations start September 2026, that is, six months from now. The draft guidance is the EC's attempt to clarify the grey areas before the deadlines hit. The consultation was originally open until March 31, but has since been [extended to April 13](https://github.com/orcwg/cra-hub). Every open source foundation should be paying attention to it.
+The CRA entered into force in December 2024. Full requirements apply in December 2027, and reporting obligations start in September 2026. The draft guidance is the Commission's attempt to narrow some of the grey areas before those deadlines arrive. The consultation was originally open until March 31 and has since been [extended to April 13](https://github.com/orcwg/cra-hub).
 
-I found 4 gaps that concern me. Not obscure edge cases - structural problems that affect how stewards operate.
+Four points stood out because they affect how foundations describe their role and how they would operationalize the CRA.
 
-## The steward definition doesn't match how foundations actually work
+## Steward definition and publication
 
 Paragraph 46 of the guidance frames steward responsibility around "publishing" open source software and "exercising primary control." The FreeBSD Foundation meets every criterion in Article 19 of the CRA for being a steward: sustained support, funding infrastructure, employing developers, ensuring the project's viability. But the Foundation does not publish FreeBSD. The Project publishes. Release engineering is handled by volunteers. The Foundation provides staff support and infrastructure, but governance and releases are separate.
 
-This sounds like an internal detail, but it's not. If the guidance makes "publishing" central to the steward definition, foundations that support without publishing could fall outside the definition entirely. That would be absurd: the FreeBSD Foundation, the Apache Software Foundation, the Python Software Foundation - they're all structured this way. They steward the project without being the publisher.
+If the guidance makes "publishing" central to the steward definition, foundations that support a project without publishing it could fall outside the definition entirely. The FreeBSD Foundation is not unusual in that respect, and the same general pattern exists in other project foundations where governance, release engineering, and institutional support are split across different bodies.
 
-I wrote a comment on the ORC WG's shared review document explaining the FreeBSD example. Alice Sowerby from the Foundation raised the complementary point: if publishing becomes the test, the Foundation could end up OUTSIDE the steward classification. Which would mean no obligations, but also no recognized role in the CRA framework. Not great for anyone.
+I wrote a comment on the ORC WG's shared review document explaining the FreeBSD example. Alice Sowerby from the Foundation raised the complementary point that, if publishing becomes the test, the Foundation could end up outside the steward classification. That would leave a gap between the role foundations play in practice and the role recognized by the CRA framework.
 
-One thing I got wrong initially: I stated that the Foundation "manages the security team." Anne Dickison (Deputy Director) corrected me - the Foundation has a staff member on the security team but doesn't manage it. The security team is part of the Project's governance. I updated the comment. Small detail, but it matters when you're trying to explain how a foundation works to regulators who may not know the difference.
+One thing I got wrong initially: I stated that the Foundation "manages the security team." Anne Dickison (Deputy Director) corrected me. The Foundation has a staff member on the security team but does not manage it; the security team is part of the Project's governance. I updated the comment because that distinction matters when describing how a foundation and a project relate to each other.
 
-## Nobody knows when the clock starts for stewards
+## When reporting obligations start for stewards
 
-This is the finding that surprised me most, and from what I hear, it hasn't been discussed much yet.
+Article 14 of the CRA requires reporting actively exploited vulnerabilities within 24 hours and full notification within 72 hours. Paragraphs 193-196 of the guidance explain when the clock starts, using the language of "becoming aware" with a "reasonable degree of certainty." That explanation is framed around manufacturers and "its product."
 
-Article 14 of the CRA requires reporting actively exploited vulnerabilities within 24 hours and full notification within 72 hours. Paragraphs 193-196 of the guidance explain when the clock starts: "becoming aware" with a "reasonable degree of certainty." The problem is that every word of that explanation is framed around manufacturers and "its product."
+A steward does not necessarily have a single product in that sense. The FreeBSD Foundation supports software that runs in many products made by other organizations. When a vulnerability is discovered in FreeBSD, it is not obvious which product starts the clock, or who counts as "aware": the volunteer security team, the Foundation staff member on that team, or the Foundation as an organization.
 
-A steward doesn't have "a product." The FreeBSD Foundation supports software that runs in thousands of products made by other organizations. When a vulnerability is discovered in FreeBSD, which product triggers the clock? Who is "aware" - the volunteer security team, the Foundation staff member on that team, the Foundation as an organization?
+The guidance does not address that situation directly. I left a comment on the Google Doc at paragraphs 193-195. Juan from the Eclipse Foundation created [issue #261](https://github.com/orcwg/orcwg/issues/261) in the ORC WG repo with proposed text that aligns closely with the same concern.
 
-The guidance simply doesn't address this. I left a comment on the Google Doc at paragraphs 193-195. Juan from the Eclipse Foundation created [issue #261](https://github.com/orcwg/orcwg/issues/261) in the ORC WG repo with proposed text that aligns closely with the concern. But as of today, there's no guidance at all for stewards on this point.
+A foundation that gets this wrong could end up over-reporting to ENISA with premature notifications or under-reporting and missing the 24-hour window. Neither outcome is clearly addressed for stewards in the current draft.
 
-I think this is the gap most likely to cause real operational problems. A foundation that guesses wrong about when the clock starts could either over-report (flooding ENISA with premature notifications) or under-report (missing the 24-hour window). Neither is good.
-
-## The three-tier steward model is vague
+## Three-tier steward model
 
 Paragraphs 76-79 introduce three tiers of stewards based on their capabilities: non-technical foundations, IT infrastructure providers, and organizations with engineering resources. Your tier determines your obligations, including whether Article 14's 24-hour/72-hour reporting is mandatory.
 
-The problem: real foundations don't fit neatly into one tier. The FreeBSD Foundation provides IT infrastructure AND employs developers AND coordinates engineering work. That's at least two tiers, arguably all three. The guidance doesn't say what happens when a single entity spans multiple tiers. Are the obligations cumulative? Does the most demanding tier apply?
+Real foundations do not fit neatly into one tier. The FreeBSD Foundation provides IT infrastructure, employs developers, and coordinates engineering work. The guidance does not say what happens when one entity spans multiple tiers. It is not clear whether the obligations are cumulative or whether the highest tier governs the whole organization.
 
-At the ORC WG meeting on March 18, someone called the three-tier model "nebulous." I think that's accurate. The concept isn't wrong - different foundations have different capabilities - but the boundaries need work.
+At the ORC WG meeting on March 18, someone called the three-tier model "nebulous." Different foundations do have different capabilities, but the boundaries between the tiers are still hard to apply.
 
-## Upstream reporting needs a deduplication step
+## Upstream reporting and duplicate reports
 
-This one is more practical. Article 13(6) requires manufacturers to report vulnerabilities in integrated components upstream and share fixes. Paragraph 205 already says manufacturers should follow the maintainer's guidelines - good. But there's no guidance telling manufacturers to check if a vulnerability is already known upstream before filing a new report.
+Article 13(6) requires manufacturers to report vulnerabilities in integrated components upstream and share fixes. Paragraph 205 already says manufacturers should follow the maintainer's guidelines. The guidance does not tell manufacturers to verify whether a vulnerability is already known upstream before filing a new report.
 
-For a project like FreeBSD that gets embedded in a lot of products, this could mean dozens of manufacturers independently reporting the same vulnerability. The security team (volunteers, remember) would spend more time triaging duplicate reports than fixing the actual problem.
+For a project like FreeBSD, which is embedded in many downstream products, that could mean multiple manufacturers independently reporting the same vulnerability. The security team would spend time triaging duplicate reports instead of working on the underlying issue.
 
-I left a comment suggesting the guidance add a step: verify with the upstream project whether the vulnerability is already known before filing a new report. Simple, but it needs to be written down.
+I left a comment suggesting that the guidance add an explicit verification step: check with the upstream project whether the vulnerability is already known before filing a new report.
 
-## What I'm doing about it
-
-I'm not writing this as a policy expert. I'm a compliance practitioner with 16 years in IT governance (IBM, Kyndryl) who also happened to maintain an open source project for 9 years. I think that combination is useful here: I understand both the regulatory framework and what it's like to be the person who gets the vulnerability report at 11 PM.
+## Current feedback process
 
 All the feedback is going through the ORC WG's formal channels - [GitHub issues](https://github.com/orcwg/orcwg/issues/252) and the Cyber Resilience SIG meetings. The consultation deadline has been extended to **April 13, 2026**. If you work with or for an open source foundation, there's still time to read the draft and comment. The ORC WG's [cra-hub repository](https://github.com/orcwg/cra-hub) has the full text and the process for submitting feedback.
-
-The guidance is a draft. It can change. But only if the people who understand how open source actually works tell the EC where the gaps are.
 
 ---
 
