@@ -1,5 +1,5 @@
 ---
-title: "FreeBSD Has Everything It Needs for Container Orchestration. So Why Doesn't It Exist Yet?"
+title: "Testing FreeBSD Jails for Container Orchestration"
 layout: post
 permalink: /freebsd-jail-orchestration/
 tags:
@@ -12,8 +12,8 @@ tags:
   - cloud
 category: blog
 author: antenore
-description: "FreeBSD got official OCI support in November 2025. Jails, ZFS, VNET are all there. I'm testing whether they actually work together for container orchestration - starting with what's broken."
-excerpt: "Every time I searched for 'containers on FreeBSD', I ended up reading about Linux VMs on bhyve. With OCI spec v1.3 making FreeBSD official, I'm testing whether its own primitives can do the job. Spoiler: networking is going to hurt."
+description: "FreeBSD got official OCI support in November 2025. This series tests what happens when you try to build container orchestration around jails, ZFS, VNET, pf, and the existing OCI tooling."
+excerpt: "Every time I searched for containers on FreeBSD, I ended up reading about Linux VMs on bhyve. With OCI spec v1.3 adding FreeBSD, I want to see how far its own primitives go before the rough edges show up."
 keywords:
   - freebsd container orchestration
   - freebsd jails kubernetes
@@ -41,65 +41,57 @@ donation_context: "Running FreeBSD test nodes for this series has a real cost. I
 donation_context_title: "Keep the Test Nodes Running"
 ---
 
-This post starts from a frustration. Every time I searched for "containers on FreeBSD", I ended up reading about running Linux VMs on top of FreeBSD via bhyve. That may be practical, but it was not the question I was interested in. I wanted to know whether FreeBSD's own primitives - jails, ZFS, VNET, pf - are enough to run something orchestration-shaped without pretending to be Linux.
-
-I don't have a definitive answer yet. This series is me finding out.
+Every time I searched for "containers on FreeBSD", I ended up reading about Linux VMs on top of FreeBSD via bhyve. That may be practical, but it was not what I wanted to test. I wanted to see how far FreeBSD could go using jails with ZFS, VNET, and pf. This series follows that attempt.
 
 ## What changed: OCI spec v1.3
 
-The reason I'm starting now and not two years ago: on November 4, 2025, FreeBSD was [officially added to the OCI Runtime Specification v1.3](https://opencontainers.org/posts/blog/2025-11-04-oci-runtime-spec-v1-3/). Unanimous vote, 9-0. The spec now has a `freebsd` object that defines how to implement containers using jails. The Foundation [called it a watershed moment](https://freebsdfoundation.org/blog/freebsd-officially-supported-in-oci-runtime-specification-v1-3/). For me, that's the point where this stopped feeling purely experimental. FreeBSD containers are in the spec now - not a side project someone could drop.
+On November 4, 2025, FreeBSD was [officially added to the OCI Runtime Specification v1.3](https://opencontainers.org/posts/blog/2025-11-04-oci-runtime-spec-v1-3/). The spec now has a `freebsd` object that defines how to implement containers using jails. The Foundation [called it a watershed moment](https://freebsdfoundation.org/blog/freebsd-officially-supported-in-oci-runtime-specification-v1-3/). That was enough to make this worth testing as current infrastructure rather than as a historical curiosity.
 
 On the implementation side, [ocijail](https://github.com/dfr/ocijail) by Doug Rabson is the OCI runtime that makes this work: it uses jails as the isolation mechanism, and it's required by the Podman and Buildah ports on FreeBSD. Think of it as the FreeBSD equivalent of crun/runc. FreeBSD also ships [official OCI images](https://download.freebsd.org/releases/OCI-IMAGES/) since 14.2-RELEASE, both amd64 and arm64.
 
-So the foundation layer exists. The question is what happens when you try to build on top of it.
+The foundation layer exists. The next question is what happens when you try to build on top of it.
 
-## Where I expect this to fall apart
+## Where I expect trouble
 
-I want to be upfront about the parts that concern me, because they're going to shape the entire series.
+Networking is the biggest unknown. VNET gives each jail its own network stack, and pf gives you filtering and NAT, but there is no equivalent to the Linux CNI plugin ecosystem. If I want inter-jail service discovery or load balancing, I am wiring that together myself. The [2024 Developer Summit](https://freebsdfoundation.org/blog/2024-freebsd-developer-summit-oci-containers-on-freebsd/) kept coming back to networking, which matches what I have seen so far.
 
-**Networking is the biggest unknown.** VNET gives each jail its own network stack, pf gives you filtering and NAT, and that sounds like it should be enough. But there's no equivalent to Linux CNI plugins. No Calico, no Cilium, no Flannel. If I need inter-jail service discovery and load balancing, I build it myself. The [2024 Developer Summit](https://freebsdfoundation.org/blog/2024-freebsd-developer-summit-oci-containers-on-freebsd/) flagged networking repeatedly. This is where I expect to lose the most time.
+Everything also runs as root. Rootless containers are not there yet on FreeBSD. The Foundation's own [Podman testing report](https://freebsdfoundation.org/blog/advancing-cloud-native-containers-on-freebsd-podman-testing-highlights/) calls that out directly. For a test series I can live with it. For something people would want to adopt widely, it matters much more.
 
-**Everything runs as root.** Rootless containers are not a thing on FreeBSD yet. The Foundation's own [Podman testing report](https://freebsdfoundation.org/blog/advancing-cloud-native-containers-on-freebsd-podman-testing-highlights/) calls it a known gap. For a test series this is acceptable, but it's the kind of thing that blocks real adoption.
+The OCI image catalog is still small on the FreeBSD side. You can run FreeBSD OCI images, and Linux images through Linuxulator, but the pool of ready-made FreeBSD images is limited. The moment you need something specific, you are probably building it yourself.
 
-**The OCI image world is tiny.** You can run FreeBSD OCI images, and Linux images via Linuxulator, but the catalog of pre-built FreeBSD container images is small. If you need something specific, you're building it yourself.
+The same [testing report](https://freebsdfoundation.org/blog/advancing-cloud-native-containers-on-freebsd-podman-testing-highlights/) describes Podman on FreeBSD as suitable for evaluation and non-critical production. That seems fair given the networking stability issues and orchestration gaps it lists.
 
-**Podman on FreeBSD is "evaluation and non-critical production."** That's a direct quote from the same [testing report](https://freebsdfoundation.org/blog/advancing-cloud-native-containers-on-freebsd-podman-testing-highlights/). They found networking stability issues and orchestration integration gaps. Honest assessment. I respect that more than marketing.
+Resource limits are another difference. `rctl` works, but it is not `cgroups v2`, and it does not expose the same hierarchy or level of control. That is less important for a proof of concept than it would be for a production scheduler, but it is still part of the picture.
 
-**rctl is not cgroups.** Resource limits work, but the granularity is different. cgroups v2 gives you hierarchical CPU/memory/IO control with pressure stall information. rctl is flatter. For a proof of concept this probably doesn't matter. I think for production orchestration, it will.
+## Looking past the usual verdict
 
-These are not reasons to stop. They're reasons to pay attention.
+The usual search loop is familiar by now: someone tries to reproduce the Linux container experience on FreeBSD, runs into the gaps, and decides the platform is not ready. After enough forum threads and blog posts, the pattern is hard to miss.
 
-## What search results won't tell you
+The [f3s project](https://foo.zone/gemfeed/2024-11-17-f3s-kubernetes-with-freebsd-part-1.html) tried "Kubernetes with FreeBSD" and ended up running Linux VMs via bhyve because the networking was not there. [The Register](https://www.theregister.com/2024/12/05/freebsd_142/) pointed to the rootless gap. FreeBSD forums in 2025 still have people [asking about Docker Compose](https://forums.freebsd.org/threads/linux-docker-docker-compose-in-2025.99100/) and getting pointed toward Linuxulator workarounds.
 
-The usual search loop goes like this: someone tries to replicate the Linux container experience on FreeBSD 1:1, hits the gaps listed above, and concludes FreeBSD isn't ready. I've read enough forum threads and blog posts to recognize the pattern.
+What gets lost in that conclusion is that FreeBSD already has most of the underlying mechanisms. Jails have been in the kernel since 2000, with process, filesystem, and network isolation exposed through `jail(2)`, years before Docker existed. Linux container infrastructure grew by layering namespaces, cgroups, and image plumbing on top of each other. FreeBSD's model started from a more unified base. ZFS also gives you copy-on-write snapshots and instant cloning without needing an extra storage layer to fake it.
 
-The [f3s project](https://foo.zone/gemfeed/2024-11-17-f3s-kubernetes-with-freebsd-part-1.html) tried "Kubernetes with FreeBSD" and ended up running Linux VMs via bhyve because the networking wasn't there. [The Register](https://www.theregister.com/2024/12/05/freebsd_142/) flagged the rootless gap. Both fair assessments. FreeBSD forums in 2025 still have people [asking about Docker Compose](https://forums.freebsd.org/threads/linux-docker-docker-compose-in-2025.99100/) and getting pointed to Linuxulator workarounds.
+There are already two serious jail management tools. [Bastille](https://github.com/BastilleBSD/bastille) is a jail manager with Bastillefiles and a deliberately simple shell-based design. [Pot](https://codeberg.org/bsdpot/pot) builds around ZFS and already has a [Nomad driver](https://klarasystems.com/articles/cluster-provisioning-with-nomad-and-pot-on-freebsd/) for HashiCorp Nomad orchestration.
 
-But I think this misses something. Jails have been in the FreeBSD kernel since 2000 - that is, process, filesystem, and network isolation through a single `jail(2)` system call, years before Linux had cgroups or Docker existed. Where Linux bolted on namespaces piece by piece, FreeBSD had a coherent isolation model from the start. The subtractive approach (start with a full system, restrict) is, at least on paper, simpler to audit than the additive one (start with nothing, add capabilities). ZFS gives you copy-on-write snapshots and instant cloning natively - the primitives you'd want for container layers, without the OverlayFS complexity.
+There is even a working Kubernetes demo. Doug Rabson got a FreeBSD native K8s node running with CRI-O, with `kubectl describe node freebsd0` showing `os: freebsd`. It exists, but it sits far enough off the usual path that most people never see it.
 
-And there are already two serious jail management tools: [Bastille](https://github.com/BastilleBSD/bastille), a jail manager with Bastillefiles (think Dockerfile), pure shell, zero dependencies. And [Pot](https://codeberg.org/bsdpot/pot), which has ZFS integration and a [Nomad driver](https://klarasystems.com/articles/cluster-provisioning-with-nomad-and-pot-on-freebsd/) for HashiCorp Nomad orchestration.
-
-There's even a working Kubernetes demo. Doug Rabson got a FreeBSD native K8s node running with CRI-O - `kubectl describe node freebsd0` showing `os: freebsd`. That demo has 4 stars on GitHub. Almost nobody knows it exists.
-
-My reading is that the primitives are mostly there, but they don't line up cleanly yet. Storage looks good. Isolation is solid. Networking is where I expect to get stuck.
+What is still missing looks more like glue code and operational tooling than missing kernel primitives.
 
 ## Why now
 
-Two things beyond the OCI spec pushed me to start.
+The [EU Cyber Resilience Act](https://freebsdfoundation.org/blog/getting-ready-for-the-cyber-resilience-act/) (in force since December 2024, full requirements by December 2027) is pushing the software supply chain toward SBOM compliance and auditable security practices. Organizations embedding FreeBSD need container workflows that work. Right now, the mature tooling still lives on the Linux side, which matters if you are running FreeBSD in production and need to show how your build and deployment path is controlled.
 
-The [EU Cyber Resilience Act](https://freebsdfoundation.org/blog/getting-ready-for-the-cyber-resilience-act/) (in force since December 2024, full requirements by December 2027) is pushing the software supply chain toward SBOM compliance and auditable security practices. Organizations embedding FreeBSD need container workflows that work. Right now, the only option with mature tooling is Linux. That's a problem if you're running FreeBSD in production and need to demonstrate compliance.
-
-And visibility. The people doing this work - Doug Rabson, Dave Cottlehuber, Ed Maste, the Bastille and Pot teams - are building solid infrastructure. But it's invisible outside the BSD community. A 6-hour tutorial at EuroBSDCon 2024 that most people will never watch. I think the lack of documentation is holding things back as much as any missing code, actually maybe more.
+There is also a visibility problem. People like Doug Rabson, Dave Cottlehuber, Ed Maste, and the Bastille and Pot teams have already done a lot of the groundwork, but much of it stays inside BSD circles. Good material exists, including long conference tutorials, but it does not surface easily if you come at the topic from the usual cloud-native search path. Documentation and discoverability look like part of the problem, not just missing code.
 
 ## What I'm going to try
 
-The constraints for this series:
+For this series I am sticking to:
 
-- FreeBSD only. No bhyve, no Linuxulator. Jails, ZFS, VNET, pf, rctl.
-- OCI-compatible. ocijail as the runtime, standard OCI images.
-- Simple first. Single-node before multi-node. Real services, not just `echo hello`.
+- FreeBSD only, using jails, ZFS, VNET, pf, and `rctl`, without falling back to bhyve or Linuxulator.
+- OCI-compatible, with `ocijail` as the runtime and standard OCI images where possible.
+- Single-node first, then multi-node, with real services instead of toy examples.
 
-I'm not building a Kubernetes replacement. K8s is a 4-million-line codebase with a decade of production hardening. I want to find out whether FreeBSD's primitives are enough for orchestration, and document what actually happens along the way.
+The goal is not to build a Kubernetes replacement. I want to see whether FreeBSD's own primitives are enough to support orchestration-shaped workflows, and to document what actually happens when you try.
 
 ## What's next
 
@@ -109,9 +101,9 @@ I'm not building a Kubernetes replacement. K8s is a 4-million-line codebase with
 4. **Deep dives**: [Bastille with VNET jails](/freebsd-bastille-vnet-jails/) for single-node deployments, Pot+Nomad+Consul for orchestration with service discovery.
 5. **Real workload**: Deploy a multi-service application and stress test it.
 
-I'm an infrastructure engineer, not a FreeBSD committer. I maintained [Remmina](https://remmina.org/) for 9 years and spent 16 years in IT compliance and cloud governance. FreeBSD deserves better cloud tooling than "just run Linux in a VM" - that is, tooling that actually uses its own primitives. I could be wrong about how close it is. That's what this series is for.
+I am not approaching this as a FreeBSD committer. What interests me is whether the whole thing can be made repeatable, documented, and boring enough to run on purpose. I also think FreeBSD is better served by tooling that uses its own primitives instead of defaulting to Linux in a VM. I may be overestimating how close that is, and I would rather test it than argue about it in the abstract.
 
-If you've done work in this space, or you think I'm wrong about something, I want to hear about it.
+If you have already worked in this area, or if I am missing something obvious, send it my way.
 
 ---
 
