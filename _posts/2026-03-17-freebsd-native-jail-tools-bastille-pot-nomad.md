@@ -14,8 +14,8 @@ tags:
   - ZFS
 category: blog
 author: antenore
-description: "I tested Bastille and Pot on FreeBSD 15.0 with real VNET jails, ZFS, and a working Nomad+Consul orchestration stack. Here's what actually works and which tool fits which job."
-excerpt: "After hitting the limits of Podman's CNI on FreeBSD, I tested the native tools instead. Bastille for single-node simplicity, Pot+Nomad+Consul for orchestration. I think one of these is the right path forward - maybe both."
+description: "Testing Bastille and Pot on FreeBSD 15.0 with VNET jails, ZFS, and a working Nomad plus Consul stack, to see how the native jail tools compare for single-node and orchestration use."
+excerpt: "After running into the limits of Podman's CNI stack on FreeBSD, I tested the native jail tools instead: Bastille for direct jail management, and Pot with Nomad and Consul for scheduled workloads and service discovery."
 keywords:
   - freebsd bastille jails
   - freebsd pot nomad consul
@@ -40,15 +40,11 @@ tech_entities:
   - nomad-pot-driver
 original_research: true
 code_density: high
-donation_context: "Three tools tested, dozens of jails created and destroyed, one full orchestration stack stood up. All on a single VM running real FreeBSD 15.0. If these results save you a weekend of testing, consider keeping the lab running."
+donation_context: "This post comes from hands-on testing on a FreeBSD 15.0 VM, including Bastille, Pot, and a working Nomad plus Consul stack. If it saves you a weekend of trial and error, consider keeping the lab running."
 donation_context_title: "Keep the Lab Running"
 ---
 
-After spending a post documenting everything that doesn't work with [Podman's CNI networking on FreeBSD](/freebsd-container-networking/), the obvious question was: is there a better way? Turns out FreeBSD has had its own jail management tools for years. I tested two of them - Bastille and Pot - and then stood up a full Nomad+Consul orchestration stack. The results surprised me.
-
-## TL;DR
-
-Bastille gives you VNET jails with a Dockerfile-like config in under 5 minutes. Pot gives you exportable jail images and a Nomad driver. Pot + Nomad + Consul gives you scheduled jails with service discovery and health checks. Both work on FreeBSD 15.0, neither needs CNI. I think Bastille is the right choice for single-node, Pot+Nomad for anything bigger.
+After spending a post on the limits of [Podman's CNI networking on FreeBSD](/freebsd-container-networking/), I wanted to compare that with the native jail tools. This post covers Bastille first, then Pot, and finally a Nomad plus Consul stack running on top of Pot.
 
 ## The environment
 
@@ -63,9 +59,9 @@ NAME    SIZE  ALLOC   FREE  HEALTH
 zroot  28.5G  3.58G  24.9G  ONLINE
 ```
 
-## Bastille: single-node jail management done right
+## Bastille
 
-[Bastille](https://bastillebsd.org/) is a jail automation framework. One package, one config file, and you're creating VNET jails with ZFS-backed storage. I was genuinely surprised how little friction there was.
+[Bastille](https://bastillebsd.org/) is a jail automation framework. The setup is short and it gets you to VNET jails with ZFS-backed storage quickly.
 
 ### Setup
 
@@ -92,7 +88,7 @@ Extracting archive: base.txz
 Bootstrap successful.
 ```
 
-That's it. You're ready to create jails.
+After the bootstrap, you can start creating jails.
 
 ### Creating VNET jails
 
@@ -103,7 +99,7 @@ $ bastille create -V jail1 15.0-RELEASE 192.168.122.50/24 vtnet0
 $ bastille create -V jail2 15.0-RELEASE 192.168.122.51/24 vtnet0
 ```
 
-Bastille creates epair interfaces, bridges them to `vtnet0bridge`, sets the default route, copies the host's resolv.conf, and applies default templates. The jails are up and running:
+Bastille creates the epair interfaces, attaches them to `vtnet0bridge`, sets the default route, copies the host's `resolv.conf`, and applies its default templates. The jails come up like this:
 
 ```bash
 $ bastille list
@@ -112,9 +108,9 @@ $ bastille list
  4    jail2  Up     thin   192.168.122.51  15.0-RELEASE
 ```
 
-### Networking: it just works
+### Networking
 
-Jail-to-jail, jail-to-host, jail-to-internet: all sub-millisecond on the bridge, no configuration beyond what Bastille already did.
+Jail traffic worked to other jails, to the host, and out to the internet without extra network configuration beyond what Bastille had already done.
 
 ```bash
 $ bastille cmd jail1 ping -c 2 192.168.122.51
@@ -125,7 +121,7 @@ $ bastille cmd jail1 ping -c 2 8.8.8.8
 64 bytes from 8.8.8.8: icmp_seq=0 ttl=116 time=11.877 ms
 ```
 
-External DNS works out of the box (resolv.conf points to the libvirt gateway's dnsmasq). Jail-to-jail by name does NOT work: Bastille has no built-in service discovery. That's the same DNS gap as CNI, but here it's the only gap. Everything else just works without touching pf rules, without NAT configuration, without CNI plugins. Which kind of proves the point.
+External DNS works out of the box because `resolv.conf` points to the libvirt gateway's `dnsmasq`. Jail-to-jail name resolution does not work because Bastille does not provide built-in service discovery. The rest of the network setup worked without manual pf rules, NAT configuration, or CNI plugins.
 
 VNET jails sit directly on the bridge as first-class network citizens. From the Linux host:
 
@@ -134,7 +130,7 @@ $ curl http://192.168.122.50/
 Hello from jail1
 ```
 
-No port forwarding needed. The jails are on the same subnet as the VM.
+No port forwarding was needed because the jails sit on the same subnet as the VM.
 
 ### Bastillefiles
 
@@ -163,7 +159,7 @@ $ fetch -qo - http://192.168.122.52/
 Hello from Bastillefile jail
 ```
 
-From zero to a running nginx jail in two commands. I think this is where Bastille really shines. Bastillefile supports PKG, SYSRC, CMD, SERVICE, CP, MOUNT, and more. It's not trying to be Docker: it's jail-native and it fits the FreeBSD model.
+That was enough to get nginx running in a new jail with the template applied. Bastillefile supports `PKG`, `SYSRC`, `CMD`, `SERVICE`, `CP`, `MOUNT`, and more. It is a jail provisioning format built around the FreeBSD model rather than around OCI containers.
 
 ### ZFS integration
 
@@ -177,11 +173,11 @@ zroot/bastille/jails/jail1           76.2M         /usr/local/bastille/jails/jai
 zroot/bastille/jails/jail1/root      76.1M         /usr/local/bastille/jails/jail1/root
 ```
 
-Default jails are "thin" (shared base via nullfs mounts). Snapshots, clones, rollback: all the ZFS primitives are there.
+Default jails are "thin" and share the base through `nullfs` mounts. Snapshots, clones, and rollback are all available on top of that.
 
-## Pot: built for orchestration
+## Pot
 
-[Pot](https://github.com/bsdpot/pot) is a different animal. Where Bastille optimizes for single-node simplicity, Pot is designed from the start to work with Nomad and Consul. It manages its own internal network, supports image export/import, and has an official Nomad driver.
+[Pot](https://github.com/bsdpot/pot) takes a different approach from Bastille. It comes with its own network model, supports image export and import, and has an official Nomad driver.
 
 ### Setup
 
@@ -244,11 +240,11 @@ Addresses already taken:
     10.192.0.4  pot2
 ```
 
-This is already more structured than anything CNI gives you on FreeBSD.
+Pot makes the addressing and topology more explicit than the default Podman setup on FreeBSD.
 
 ### Networking
 
-Same result as Bastille: full connectivity between pots, to the gateway, to the internet. The difference is the network model. Pot uses an isolated 10.192.0.0/10 subnet with PF NAT for internet access, while Bastille puts jails directly on the host bridge.
+The pots had full connectivity to each other, to the gateway, and to the internet. The main difference is the network model: Pot uses an isolated 10.192.0.0/10 subnet with PF NAT for outbound access, while Bastille puts jails directly on the host bridge.
 
 ```bash
 $ jexec pot1 ping -c 2 10.192.0.4
@@ -281,9 +277,9 @@ The exported image is 239 MB compressed. It includes a `.skein` checksum for ver
 
 One gotcha: only `single`-type pots can be exported. The default `multi` type uses nullfs mounts to share the base, which can't be packed into a portable image. Create with `-t single` if you plan to export.
 
-## Pot + Nomad + Consul: the full stack
+## Pot + Nomad + Consul
 
-Nomad is HashiCorp's workload scheduler. Consul is their service discovery and health check system. The `nomad-pot-driver` connects them to Pot. Together, they give FreeBSD something it's been missing: a real orchestration stack.
+Nomad is HashiCorp's workload scheduler. Consul provides service discovery and health checks. The `nomad-pot-driver` connects both of them to Pot.
 
 ### Setup
 
@@ -347,7 +343,7 @@ driver.pot                = 1
 driver.pot.version        = v0.10.0
 ```
 
-Nomad sees the pot driver, Consul is running. The stack is up.
+Nomad sees the pot driver, and Consul is running.
 
 ### Scheduling a pot via Nomad
 
@@ -437,7 +433,7 @@ $ fetch -qo - http://127.0.0.1:8500/v1/catalog/service/web-nginx | python3 -m js
 ]
 ```
 
-`external-source: nomad` confirms it - that's the whole thing working end-to-end. Nomad scheduled the pot, Consul registered the service, and the whole thing is queryable via the API. For DNS-based discovery, Consul listens on port 8600, but you'll need to configure PF to allow UDP on loopback or set up dnsmasq forwarding. The API path works immediately.
+`external-source: nomad` shows that Consul registered the service through Nomad. The pot was scheduled, the service appeared in Consul, and the record was available through the API. For DNS-based discovery, Consul listens on port 8600, but you'll still need PF rules for UDP on loopback or some form of dnsmasq forwarding. The API path works immediately.
 
 And the pot serves its content:
 
@@ -463,7 +459,7 @@ Hello from Nomad-scheduled pot
 | Setup complexity | high | low | medium-high |
 | OCI compatibility | yes | no | no |
 
-I think the comparison undersells Bastille a bit - for most single-node use cases, the simplicity alone is worth it.
+For most single-node use cases, Bastille's simpler model still counts for a lot.
 
 ## Watch Out
 
