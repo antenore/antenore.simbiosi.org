@@ -1,5 +1,5 @@
 ---
-title: "Your First OCI Container on FreeBSD Is a Jail"
+title: "Running an OCI Container on FreeBSD with Podman and ocijail"
 layout: post
 permalink: /freebsd-first-oci-container/
 tags:
@@ -12,8 +12,8 @@ tags:
   - orchestration
 category: blog
 author: antenore
-description: "One pkg install, 4 config steps, and OCI containers run as native FreeBSD jails. ZFS backs the rootfs, VNET owns the network, no Docker daemon in sight."
-excerpt: "Podman, ocijail, ZFS storage, pf NAT: all it takes to run OCI containers natively on FreeBSD 15.0. The container shows up in jls. Nginx serves pages from inside a jail. Here's the full setup with fresh gotchas."
+description: "How to run OCI containers on FreeBSD 15.0 with Podman and ocijail, using ZFS for storage, pf for NAT, and the standard FreeBSD container networking stack."
+excerpt: "This setup uses Podman with ocijail on FreeBSD 15.0. The container shows up in `jls`, storage lives on ZFS, and networking goes through pf."
 keywords:
   - freebsd oci container jail
   - podman freebsd 15
@@ -40,34 +40,30 @@ donation_context: "This series runs on real hardware and real hours of debugging
 donation_context_title: "Keep the Lab Running"
 ---
 
-Post 0 laid out the question: can FreeBSD's own primitives handle container orchestration? Before getting anywhere near that, I needed a container running. The actual install turned out to be the easy part - the interesting discovery is what happens underneath.
+Post 0 laid out the question: can FreeBSD's own primitives handle container orchestration? Before getting anywhere near that, I needed a container running. This post covers the first working setup with Podman and ocijail on FreeBSD.
 
 If you don't have a FreeBSD box yet, start with the [headless VM setup guide](/freebsd-vm-headless-linux/).
 
-## TL;DR
-
-One `pkg install`, 4 config steps, and you're running OCI containers that show up as jails in `jls`. ZFS backs the rootfs, VNET owns the network. The whole stack is native FreeBSD - no Docker daemon, no containerd.
-
 ## Install the Tooling
 
-Three packages, 34 dependencies, one command:
+The install itself is short:
 
 ```bash
 sudo pkg install -y ocijail podman buildah
 ```
 
-What you actually get:
-- **ocijail 0.4.0**: the OCI-compatible runtime that creates jails. Think of it as the FreeBSD equivalent of runc/crun.
-- **Podman 5.7.1**: container lifecycle management. Same CLI as Docker, no daemon.
-- **Buildah 1.42.2**: OCI image builder. Same role as `docker build`, but standalone.
+The packages install:
+- **ocijail 0.4.0**: the OCI-compatible runtime that creates jails.
+- **Podman 5.7.1**: container lifecycle management.
+- **Buildah 1.42.2**: OCI image builder.
 
 Plus: conmon (container monitor), containernetworking-plugins (CNI for FreeBSD, uses pf), containers-common (shared config including storage.conf and registries.conf).
 
-Both Podman and Buildah are marked "experimental, for evaluation and testing purposes" on FreeBSD. I respect the honesty. The FreeBSD Foundation doesn't ship things with a "production ready" label until they mean it.
+Both Podman and Buildah are marked "experimental, for evaluation and testing purposes" on FreeBSD. That label matches the current state of the tooling.
 
-## Four Things to Configure Before Your First Container
+## Before the First Container
 
-The `pkg install` output tells you everything, but you have to actually read it. Here are the 4 steps, in order.
+The `pkg install` output already points to the pieces that need to be configured. These are the ones that mattered on a fresh system.
 
 ### 1. ZFS Dataset for Container Storage
 
@@ -75,7 +71,7 @@ The `pkg install` output tells you everything, but you have to actually read it.
 sudo zfs create -o mountpoint=/var/db/containers zroot/containers
 ```
 
-Podman's storage driver on FreeBSD defaults to ZFS (configured in `/usr/local/etc/containers/storage.conf`). Each image layer becomes a separate ZFS dataset. When you pull an image, Podman creates ZFS clones for each layer: copy-on-write, instant, checksummed. This is where FreeBSD's container story gets interesting: on Linux, you'd use OverlayFS or devicemapper. Here, ZFS is native and better at the job.
+Podman's storage driver on FreeBSD defaults to ZFS (configured in `/usr/local/etc/containers/storage.conf`). Each image layer becomes a separate ZFS dataset. When you pull an image, Podman creates ZFS clones for each layer.
 
 ### 2. fdescfs for conmon
 
@@ -150,13 +146,13 @@ Project:   https://github.com/containers/podman
 Website:   https://podman.io
 ```
 
-That image comes from Doug Rabson's registry (he's the ocijail author). It pulled, ran, and exited. Under the hood: Podman asked ocijail to create a jail, ran the hello binary inside it, and destroyed the jail on exit.
+That image comes from Doug Rabson's registry (he's the ocijail author). Podman pulled it, created a jail through ocijail, ran the hello binary, and removed the jail again on exit.
 
 Everything runs as root. Rootless Podman is not available on FreeBSD yet: it's a known gap that the Foundation has documented.
 
 ## FreeBSD OCI Images
 
-FreeBSD ships official OCI images on Docker Hub. Fair warning - the tag naming will trip you up:
+FreeBSD ships official OCI images on Docker Hub. The tag naming is easy to get wrong:
 
 | Image | Tag | Size | What's in it |
 |-------|-----|------|-------------|
@@ -182,17 +178,17 @@ $ sudo podman run --rm docker.io/freebsd/freebsd-runtime:15.0 uname -a
 FreeBSD 8c79045701db 15.0-RELEASE FreeBSD 15.0-RELEASE releng/15.0-n280995-7aedc8de6446 GENERIC amd64
 ```
 
-FreeBSD 15.0-RELEASE running inside a jail, managed by Podman, pulled from Docker Hub as an OCI image.
+That is a FreeBSD 15.0 userspace running inside a jail created through the OCI stack.
 
-## The Proof: Container = Jail
+## Looking at the Result
 
-This is what I was looking for. Run a container in the background:
+Run a container in the background:
 
 ```bash
 $ sudo podman run -d --name test-jail docker.io/freebsd/freebsd-runtime:15.0 sleep 300
 ```
 
-Now look at it from both sides:
+Now check it from Podman and from the host:
 
 ```bash
 $ sudo podman ps
@@ -204,7 +200,7 @@ $ sudo jls
      5              498077d3948c  /var/db/containers/storage/zfs/graph/e005dd...
 ```
 
-The Podman container IS a FreeBSD jail. JID 5. The hostname matches the container ID. The path points to a ZFS dataset. Run `zfs list -r zroot/containers` and you'll see datasets for each image layer.
+The Podman container shows up directly in `jls`. The hostname matches the container ID, and the path points into the ZFS-backed container storage. If you run `zfs list -r zroot/containers`, you'll see datasets for the image layers as well.
 
 The networking:
 
@@ -220,7 +216,7 @@ Each container gets its own VNET network stack with an epair interface. `eth0` i
 
 ## Running a Real Service: Nginx in a Jail
 
-The `freebsd-runtime` image is too minimal for real testing: no `pkg`, no DNS tools. Use `freebsd-notoolchain` for anything practical:
+The `freebsd-runtime` image is too minimal for real testing because it does not include `pkg` or basic DNS tools. For anything practical, `freebsd-notoolchain` is easier to work with:
 
 ```bash
 sudo podman run -d --name nginx-jail \
@@ -243,11 +239,11 @@ $ fetch -qo- http://$NGINX_IP
 FreeBSD jail-based container serving via OCI
 ```
 
-Nginx, running inside a FreeBSD jail, managed by Podman, pulled as an OCI image from Docker Hub, stored on ZFS, with pf-based networking. Every layer of this stack is native FreeBSD.
+At that point nginx is running inside a jail created by Podman and ocijail, with storage on ZFS and networking handled through pf.
 
-## The Full Stack
+## Stack Layout
 
-Here's what the architecture looks like:
+The stack looks like this:
 
 ```
 Podman CLI
@@ -260,9 +256,9 @@ Podman CLI
             └── Monitor: conmon (restart policy, logging)
 ```
 
-Podman talks OCI. ocijail translates OCI operations into jail operations. The jail gets a ZFS-backed filesystem, a VNET network stack, and pf-managed connectivity. conmon watches the process and handles restarts.
+Podman speaks OCI. ocijail translates OCI operations into jail operations. The jail gets storage from ZFS, network connectivity through VNET and pf, and `conmon` handles monitoring and restart behavior.
 
-The entire stack is Podman, ocijail, and the FreeBSD kernel. There's no Docker daemon, no containerd, no shim processes in between.
+The stack here is Podman, ocijail, and the FreeBSD kernel, without a Docker daemon or containerd in the middle.
 
 ## Watch Out
 
@@ -272,16 +268,16 @@ More gotchas, on top of the [VM setup ones](/freebsd-vm-headless-linux/):
 
 2. **Image tags are `15.0`, not `15.0-RELEASE`.** Every FreeBSD user will try `15.0-RELEASE` first (because that's what `freebsd-version` prints). The error message ("manifest unknown") doesn't tell you it's a tag problem. Save yourself 5 minutes: the tag matches the release number without the `-RELEASE` suffix.
 
-3. **Both Podman and Buildah are experimental.** The pkg install messages say it explicitly: "should be used for evaluation and testing purposes only." This is honest engineering from the FreeBSD team, not a disclaimer to ignore. Expect rough edges.
+3. **Both Podman and Buildah are experimental.** The pkg install messages say it explicitly: "should be used for evaluation and testing purposes only." Take that at face value and expect rough edges.
 
 ## What's Next
 
-The container runs. It has network access. It can serve traffic. But everything is single-node and single-container. The next posts tackle the hard parts:
+At this point there is a working container with network access and a simple service on top of it. What is still missing is everything beyond a single host and a single container. The next posts tackle those parts:
 
 - **Networking**: [Container networking on FreeBSD](/freebsd-container-networking/) - IP connectivity, port forwarding, pods, and why DNS service discovery doesn't work out of the box with CNI.
 - **Native tools**: [Bastille, Pot, and the Nomad stack](/freebsd-native-jail-tools/) - FreeBSD-native jail tools that solve the networking gaps without CNI. Bastille for single-node, Pot+Nomad+Consul for orchestration.
 
-Next up: can these containers actually talk to each other?
+Next up is container-to-container networking.
 
 ---
 
