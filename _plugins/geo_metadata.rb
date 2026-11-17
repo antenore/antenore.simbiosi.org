@@ -1,8 +1,29 @@
 # frozen_string_literal: true
 
 require 'json'
+require 'fileutils'
 
 module GeoMetadata
+  # URL for the clean Markdown version of a page or post.
+  # Directory-style URLs get an index.md, file-style URLs get a .md suffix.
+  def self.mirror_url(url)
+    return "#{url}index.md" if url.end_with?('/')
+
+    "#{url}.md"
+  end
+
+  # Markdown body for a mirror file, without front matter.
+  def self.markdown_source(document)
+    content = document.content.to_s
+    content = content.gsub(/\{%\s*highlight\s+([A-Za-z0-9_-]+)\s*%\}/) { "```#{$1}" }
+    content = content.gsub(/\{%\s*endhighlight\s*%\}/, '```')
+    content = content.gsub(/\{%\s*raw\s*%\}/, '')
+    content = content.gsub(/\{%\s*endraw\s*%\}/, '')
+
+    title = document.data['title'].to_s
+    title.empty? ? content : "# #{title}\n\n#{content}"
+  end
+
   # Component A: Pre-calculate GEO metrics for each post
   class GeoMetadataEnricher < Jekyll::Generator
     priority :high
@@ -25,6 +46,7 @@ module GeoMetadata
         post.data['geo_code_blocks'] = code_blocks
         post.data['geo_word_count'] = word_count
         post.data['geo_tech_density'] = tech_density
+        post.data['geo_markdown_source'] = GeoMetadata.markdown_source(post)
       end
     end
   end
@@ -135,7 +157,8 @@ module GeoMetadata
 
       posts.each do |post|
         title = post.data['title']
-        url = "#{config['url']}#{post.url}"
+        mirror = GeoMetadata.mirror_url(post.url)
+        url = "#{config['url']}#{mirror}"
         date = post.data['date']&.strftime('%Y-%m-%d')
         desc = post.data['description'] || post.data['excerpt']&.to_s&.strip
         # Truncate description to 200 chars
@@ -156,9 +179,31 @@ module GeoMetadata
       site.pages << page
     end
   end
+
+  # Component D: Write clean Markdown mirrors into the built site.
+  class MarkdownMirrorWriter
+    def self.write(site)
+      site.posts.docs.each do |post|
+        next if post.data['hidden']
+
+        mirror = GeoMetadata.mirror_url(post.url).sub(%r{\A/}, '')
+        dest = File.join(site.dest, mirror)
+        FileUtils.mkdir_p(File.dirname(dest))
+        source = post.data['geo_markdown_source']
+        next if source.nil? || source.empty?
+
+        File.write(dest, source)
+      end
+    end
+  end
 end
 
 # Register the hook for JSON-LD injection (post_render)
 Jekyll::Hooks.register :documents, :post_render do |document|
   GeoMetadata::GeoJsonLdInjector.process(document, document.site)
+end
+
+# Register the hook for Markdown mirrors (after the site is written)
+Jekyll::Hooks.register :site, :post_write do |site|
+  GeoMetadata::MarkdownMirrorWriter.write(site)
 end

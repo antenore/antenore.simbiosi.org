@@ -60,6 +60,10 @@ layout: compress
     </script>
 
     <link rel="alternate" type="application/rss+xml" title="{{ site.title }}" href="{{ site.url }}{{ "/feed.xml" }}" />
+    {% if page.layout == "post" %}
+    <link rel="alternate" type="text/markdown" href="{{ site.url }}{{ page.url }}index.md">
+    {% endif %}
+    <link rel="describedby" href="{{ site.url }}/llms.txt">
     <link rel="license" href="https://creativecommons.org/licenses/by-nc/4.0/">
 
     <!-- Main stylesheet -->
