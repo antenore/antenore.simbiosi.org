@@ -1,13 +1,13 @@
 ---
 title: ""
 layout: post
-permalink: /your-slug/
 tags:
   - tag1
   - tag2
 category: blog
 author: antenore
 description: ""
+permalink: /your-slug/
 excerpt: ""
 keywords:
   - keyword1
@@ -17,9 +17,10 @@ tech_entities:
   - Technology2
 original_research: false
 code_density: low  # low / medium / high
+updated_date: YYYY-MM-DD
+donation_context: ""
 # image: /assets/images/your-image.webp
 # headerImage: true
-# updated_date: 2025-01-01
 ---
 
 ## TL;DR
