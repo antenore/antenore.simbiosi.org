@@ -118,6 +118,48 @@ module GeoMetadata
     end
   end
 
+  # Component B2: Inject Person/ProfilePage JSON-LD into pages marked with `person: true`.
+  class GeoPersonJsonLdInjector
+    def self.process(page, site)
+      return unless page.output
+      return unless page.output.include?('</head>')
+      return unless page.data['person']
+
+      config = site.config
+      page_url = "#{config['url']}#{page.url}"
+      name = config['geo_author_name'] || config.dig('author', 'name')
+      bio = config['geo_author_bio'] || config.dig('author', 'bio') || ''
+      job_title = config['geo_author_jobTitle']
+      works_for = config['geo_author_worksFor']
+      same_as = config['geo_author_sameAs'] || []
+      expertise = config['geo_expertise'] || []
+      author_url = config['geo_author_url'] || page_url
+
+      person = {
+        '@type' => 'Person',
+        '@id' => author_url,
+        'name' => name,
+        'url' => author_url
+      }
+      person['description'] = bio unless bio.to_s.empty?
+      person['sameAs'] = same_as unless same_as.empty?
+      person['jobTitle'] = job_title if job_title
+      person['worksFor'] = { '@type' => 'Organization', 'name' => works_for } if works_for
+      person['knowsAbout'] = expertise unless expertise.empty?
+
+      jsonld = {
+        '@context' => 'https://schema.org',
+        '@type' => 'ProfilePage',
+        '@id' => page_url,
+        'url' => page_url,
+        'mainEntity' => person
+      }
+
+      tag = "<script type=\"application/ld+json\">#{JSON.generate(jsonld)}</script>"
+      page.output = page.output.sub('</head>', "#{tag}\n</head>")
+    end
+  end
+
   # Component C: Generate llms.txt
   class LlmsTxtGenerator < Jekyll::Generator
     priority :low
@@ -201,6 +243,10 @@ end
 # Register the hook for JSON-LD injection (post_render)
 Jekyll::Hooks.register :documents, :post_render do |document|
   GeoMetadata::GeoJsonLdInjector.process(document, document.site)
+end
+
+Jekyll::Hooks.register :pages, :post_render do |page|
+  GeoMetadata::GeoPersonJsonLdInjector.process(page, page.site)
 end
 
 # Register the hook for Markdown mirrors (after the site is written)

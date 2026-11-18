@@ -1,14 +1,15 @@
 ---
 title: About
 layout: page
+person: true
 permalink: /about/
 ---
 
 ## Who I am
 
-Antenore Gatta. Italian-Swiss. Father of five. Senior Lead Cloud Governance & Security Engineer at Kyndryl. Powerlifter. Hacker in the original sense.
+Antenore Gatta. Italian-Swiss. Father of five. Senior Lead, Site Reliability Engineer at Kyndryl. Powerlifter. Hacker in the original sense.
 
-30 years in IT. I started with GNU projects in the early 2000s, co-administered [GNU Herds](https://savannah.nongnu.org/projects/gnuherds-app/) with the [Free Software Foundation Europe](https://fsfe.org/), got [Richard Stallman](https://en.wikipedia.org/wiki/Richard_Stallman)'s attention with an idea about building a company entirely on free software. Then life, kids, and paying rent took over.
+25+ years in IT. I started with GNU projects in the early 2000s, co-administered [GNU Herds](https://savannah.nongnu.org/projects/gnuherds-app/) with the [Free Software Foundation Europe](https://fsfe.org/), got [Richard Stallman](https://en.wikipedia.org/wiki/Richard_Stallman)'s attention with an idea about building a company entirely on free software. Then life, kids, and paying rent took over.
 
 ## What I do for a living
 
@@ -22,7 +23,7 @@ Core areas:
 - Infrastructure as Code (CloudFormation, Terraform)
 - Linux/UNIX systems, OpenShift, CI/CD
 
-Certifications: AWS Solutions Architect Associate, AWS Cloud Practitioner, Red Hat OpenShift Administration (DO180/280, DO425).
+Certifications: AWS Certified Cloud Practitioner (valid until 2028), AWS Partner Technical Accredited. Red Hat OpenShift courses DO180/280 and DO425 completed.
 
 ## What I do for free
 
@@ -44,6 +45,7 @@ Currently I volunteer on [FreeBSD](https://www.freebsd.org/) CRA compliance thro
 - **Advocacy**: [simbiosi.org](https://simbiosi.org)
 - **Code**: [GitLab](https://gitlab.com/antenore), [GitHub](https://github.com/antenore)
 - **Professional**: [LinkedIn](https://www.linkedin.com/in/antenore)
+- **Proof**: [What I've solved](/proof/)
 
 ## Support my work
 

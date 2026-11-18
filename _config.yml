@@ -149,11 +149,13 @@ compress_html:
 # GEO Metadata configuration
 geo_author_name: "Antenore Gatta"
 geo_author_url: "https://antenore.simbiosi.org/about/"
-geo_author_bio: "Senior Lead Cloud Governance & Security Engineer at Kyndryl. 25+ years in IT, former Remmina lead maintainer (2014-2023), sustainability advocate."
+geo_author_bio: "Senior Lead, Site Reliability Engineer at Kyndryl. 25+ years in IT, former Remmina lead maintainer (2014-2023), sustainability advocate."
+geo_author_jobTitle: "Senior Lead, Site Reliability Engineer"
+geo_author_worksFor: "Kyndryl"
 geo_author_sameAs:
   - "https://gitlab.com/antenore"
   - "https://github.com/antenore"
-  - "https://linkedin.com/in/antenore"
+  - "https://www.linkedin.com/in/antenore"
 geo_expertise:
   - "AWS Cloud Governance & Security"
   - "Open source project sustainability"
