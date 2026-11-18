@@ -41,7 +41,7 @@ Moving forward, I'll be focusing on several interconnected areas that reflect my
 
 ### 1. AWS Governance & Security
 
-As a Senior Lead Cloud Governance & Security Engineer, I spend my days designing and implementing security frameworks across complex AWS Organizations structures. Expect posts covering:
+As a Senior Lead, Site Reliability Engineer at Kyndryl, I spend my days designing and implementing security frameworks across complex AWS Organizations structures. Expect posts covering:
 
 - Service Control Policies (SCPs) - designing effective guardrails
 - AWS Control Tower - customizing and extending landing zones
