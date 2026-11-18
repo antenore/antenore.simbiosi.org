@@ -11,10 +11,12 @@ require 'yaml'
 require 'net/http'
 require 'uri'
 require 'date'
+require 'json'
 
 POSTS_DIR = '_posts'
 CONFIG_FILE = '_config.yml'
 MAX_STATUS_CHARS = 500
+DRY_RUN = ENV['PROMOTE_DRY_RUN'] == '1'
 
 def load_yaml(path)
   YAML.safe_load(File.read(path), permitted_classes: [Time, Date]) || {}
@@ -73,15 +75,44 @@ def post_status(instance, token, status)
   raise "Mastodon HTTP #{response.code}: #{response.body[0, 300]}"
 end
 
+def api_base(instance)
+  instance.end_with?('/') ? instance : "#{instance}/"
+end
+
+def api_get(instance, token, path, params = {})
+  uri = URI.join(api_base(instance), path)
+  uri.query = URI.encode_www_form(params) unless params.empty?
+  http = Net::HTTP.new(uri.host, uri.port)
+  http.use_ssl = uri.scheme == 'https'
+  request = Net::HTTP::Get.new(uri)
+  request['Authorization'] = "Bearer #{token}"
+  http.request(request)
+end
+
+def account_id(instance, token)
+  response = api_get(instance, token, 'api/v1/accounts/verify_credentials')
+  raise "verify_credentials failed: HTTP #{response.code}" unless response.code.to_i.between?(200, 299)
+
+  JSON.parse(response.body)['id']
+end
+
+def already_posted?(instance, token, account, url)
+  response = api_get(instance, token, "api/v1/accounts/#{account}/statuses", limit: 40)
+  raise "recent statuses failed: HTTP #{response.code}" unless response.code.to_i.between?(200, 299)
+
+  JSON.parse(response.body).any? { |status| status['content'].to_s.include?(url) }
+end
+
 def main
   instance = ENV['MASTODON_INSTANCE'].to_s.strip
   token = ENV['MASTODON_ACCESS_TOKEN'].to_s.strip
 
-  if instance.empty? || token.empty?
+  if !DRY_RUN && (instance.empty? || token.empty?)
     warn 'Skipping promotion: MASTODON_INSTANCE or MASTODON_ACCESS_TOKEN is not set.'
     return 0
   end
 
+  account = DRY_RUN ? nil : account_id(instance, token)
   config = load_yaml(CONFIG_FILE)
   base_url = config['url'].to_s.sub(%r{/\z}, '')
   today = Date.today
@@ -98,8 +129,27 @@ def main
 
     title = front_matter['title'].to_s
     url = "#{base_url}/#{slug_for(front_matter, path)}/"
+
+    unless DRY_RUN
+      begin
+        if already_posted?(instance, token, account, url)
+          puts "SKIP (already promoted): #{title}"
+          next
+        end
+      rescue StandardError => e
+        warn "SKIP (cannot verify promotion state): #{title}: #{e.message}"
+        next
+      end
+    end
+
     status = [title, excerpt_for(front_matter, body), url].reject(&:empty?).join("\n\n")
     status = status[0, MAX_STATUS_CHARS]
+
+    if DRY_RUN
+      puts "WOULD PROMOTE: #{title} -> #{url}"
+      promoted += 1
+      next
+    end
 
     post_status(instance, token, status)
     puts "PROMOTED: #{title} -> #{url}"
