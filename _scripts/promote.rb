@@ -79,13 +79,13 @@ def api_base(instance)
   instance.end_with?('/') ? instance : "#{instance}/"
 end
 
-def api_get(instance, token, path, params = {})
+def api_get(instance, token, path, params = {}, authenticated: true)
   uri = URI.join(api_base(instance), path)
   uri.query = URI.encode_www_form(params) unless params.empty?
   http = Net::HTTP.new(uri.host, uri.port)
   http.use_ssl = uri.scheme == 'https'
   request = Net::HTTP::Get.new(uri)
-  request['Authorization'] = "Bearer #{token}"
+  request['Authorization'] = "Bearer #{token}" if authenticated
   http.request(request)
 end
 
@@ -97,7 +97,7 @@ def account_id(instance, token)
 end
 
 def already_posted?(instance, token, account, url)
-  response = api_get(instance, token, "api/v1/accounts/#{account}/statuses", limit: 40)
+  response = api_get(instance, token, "api/v1/accounts/#{account}/statuses", { limit: 40 }, authenticated: false)
   raise "recent statuses failed: HTTP #{response.code}" unless response.code.to_i.between?(200, 299)
 
   JSON.parse(response.body).any? { |status| status['content'].to_s.include?(url) }
@@ -112,7 +112,15 @@ def main
     return 0
   end
 
-  account = DRY_RUN ? nil : account_id(instance, token)
+  account = nil
+  unless DRY_RUN
+    begin
+      account = account_id(instance, token)
+    rescue StandardError => e
+      warn "Cannot resolve account for idempotency check: #{e.message}; posting without it"
+    end
+  end
+
   config = load_yaml(CONFIG_FILE)
   base_url = config['url'].to_s.sub(%r{/\z}, '')
   today = Date.today
@@ -130,15 +138,14 @@ def main
     title = front_matter['title'].to_s
     url = "#{base_url}/#{slug_for(front_matter, path)}/"
 
-    unless DRY_RUN
+    unless DRY_RUN || account.nil?
       begin
         if already_posted?(instance, token, account, url)
           puts "SKIP (already promoted): #{title}"
           next
         end
       rescue StandardError => e
-        warn "SKIP (cannot verify promotion state): #{title}: #{e.message}"
-        next
+        warn "Cannot verify promotion state for #{title}: #{e.message}; posting anyway"
       end
     end
 
