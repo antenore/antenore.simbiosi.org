@@ -321,7 +321,7 @@
 ### SBOM Project (connected)
 - Sovereign Tech Agency commissioned, April-December 2025
 - Goal: automated SBOM generation as release artifacts
-- Follow-on project for early 2026 to build full robust SBOM solution
+- Follow-on project for early 2026 to build a full SBOM solution
 
 ---
 

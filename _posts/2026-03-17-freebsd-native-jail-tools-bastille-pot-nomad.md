@@ -177,7 +177,7 @@ Default jails are "thin" and share the base through `nullfs` mounts. Snapshots, 
 
 ## Pot
 
-[Pot](https://github.com/bsdpot/pot) takes a different approach from Bastille. It comes with its own network model, supports image export and import, and has an official Nomad driver.
+[Pot](https://codeberg.org/bsdpot/pot) takes a different approach from Bastille. It comes with its own network model, supports image export and import, and has an official Nomad driver.
 
 ### Setup
 
@@ -483,7 +483,7 @@ The [Bastille deep dive](/freebsd-bastille-vnet-jails/) covers the full multi-se
 
 **Sources and references:**
 - [Bastille](https://bastillebsd.org/) - jail automation framework
-- [Pot](https://github.com/bsdpot/pot) - container framework for FreeBSD
+- [Pot](https://codeberg.org/bsdpot/pot) - container framework for FreeBSD
 - [potnet](https://github.com/bsdpot/potnet) - Pot network management utility
 - [nomad-pot-driver](https://github.com/bsdpot/nomad-pot-driver) - Nomad driver for Pot
 - [Nomad by HashiCorp](https://www.nomadproject.io/) - workload scheduler

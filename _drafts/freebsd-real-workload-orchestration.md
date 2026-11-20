@@ -13,7 +13,7 @@ tags:
 category: blog
 author: antenore
 description: "Deploying a multi-service application on FreeBSD using Bastille jails and the Pot+Nomad stack. The final test: does it hold up under a real workload?"
-excerpt: "Blog posts and proof of concepts are nice, but the real question is whether FreeBSD's jail tools can run a production-like workload. Web frontend, PostgreSQL, Redis - all in jails, managed by Bastille or Nomad."
+excerpt: "Can FreeBSD's jail tools run a production-like workload? Web frontend, PostgreSQL, Redis - all in jails, managed by Bastille or Nomad."
 keywords:
   - freebsd container production workload
   - freebsd jail postgresql container
@@ -67,6 +67,15 @@ The [orchestration series](/freebsd-jail-orchestration/) has tested the primitiv
 - Build one from freebsd-notoolchain + pkg install postgresql
 - Persistent storage via ZFS volume
 - Test data persistence across container restart
+-->
+
+## Storage: ZFS volumes
+
+<!-- Folded in from the ZFS storage outline. Most ZFS basics are already covered in
+posts 2, 4 and 5. Test only what is still open:
+- Named volume vs bind mount: which one is a real ZFS dataset, which is just a directory
+- Snapshot and rollback a running Podman named volume
+- zfs send | zfs receive as a migration building block for multi-node
 -->
 
 ## Performance: FreeBSD Jails vs Linux Containers
