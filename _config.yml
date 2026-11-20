@@ -26,6 +26,8 @@ url: https://antenore.simbiosi.org
 permalink: /:title/
 
 # Analytics: removed GTM/GA in favor of Google Search Console (no JS, no cookies)
+# Privacy-friendly analytics (GoatCounter): cookie-less, no personal data.
+goatcounter: https://antenore.goatcounter.com/count
 
 # Search engine verification (via jekyll-seo-tag)
 webmaster_verifications:

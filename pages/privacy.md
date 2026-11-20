@@ -16,17 +16,9 @@ This Privacy Policy describes how your personal information is collected, used, 
 
 We collect minimal personal information to provide and improve our services. The information we collect includes:
 
-### Google Analytics
+### Analytics
 
-This Site uses Google Analytics to help us understand how visitors interact with our content. Google Analytics collects standard internet log information and visitor behavior information. This information is processed in a way that does not identify individual users. We do not make any attempt to find out the identities of those visiting our website.
-
-The data collected includes:
-- Pages visited and time spent on the Site
-- Browser type and operating system
-- Approximate geographic location (country/city level)
-- Referral source
-
-Google Analytics stores this information on servers in the United States. Google may transfer this information to third parties where required to do so by law, or where such third parties process the information on Google's behalf.
+This Site uses GoatCounter for privacy-friendly analytics. GoatCounter is cookie-less and does not collect personal data or build visitor profiles. It records aggregate page view counts, the referring page, and basic technical information such as browser type and approximate location, without identifying individual visitors.
 
 ### Comment System
 
@@ -44,23 +36,19 @@ When comments are approved, email notifications are sent through Amazon Simple E
 
 ## Cookies
 
-This Site uses cookies to enhance your browsing experience. Cookies are small text files that are placed on your computer by websites that you visit. They are widely used to make websites work more efficiently and to provide information to the owners of the site.
-
-We use cookies for the following purposes:
-- To enable Google Analytics tracking (these cookies are only set after you consent)
-- To remember your cookie consent preferences
+This Site does not use tracking cookies. Our analytics (GoatCounter) does not set cookies. Your theme preference (light or dark) is stored locally in your browser and is never sent to us.
 
 ## Your Rights
 
 If you are a European resident, you have the right to access personal information we hold about you and to ask that your personal information be corrected, updated, or deleted. If you would like to exercise this right, please contact us through the contact information below.
 
-Additionally, if you are a European resident, we note that we are processing your information to fulfill our legitimate business interests as described above. Please note that your information will be transferred outside of Europe, including to Canada and the United States.
+Additionally, if you are a European resident, we note that we process your information to operate and improve the Site as described above. Please note that your information may be transferred outside of Europe, including to Canada and the United States.
 
 ## Data Retention
 
 When you leave a comment on the Site, the comment and its metadata are retained indefinitely. This is so we can recognize and approve any follow-up comments automatically instead of holding them in a moderation queue.
 
-For Google Analytics, user and event data is retained for 26 months.
+GoatCounter retains only aggregate counts, not personal data.
 
 ## Changes
 
