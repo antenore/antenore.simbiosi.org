@@ -13,3 +13,5 @@ package.json
 CLAUDE.mdvenv
 CLAUDE.md
 _ai-publishing/
+.codex/
+.claude/
