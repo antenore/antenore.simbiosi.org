@@ -109,6 +109,13 @@ def api_base(instance)
   instance.end_with?('/') ? instance : "#{instance}/"
 end
 
+def normalize_instance(instance)
+  instance = instance.to_s.strip
+  return instance if instance.empty? || instance =~ %r{\Ahttps?://}i
+
+  "https://#{instance}"
+end
+
 def api_get(instance, token, path, params = {}, authenticated: true)
   uri = URI.join(api_base(instance), path)
   uri.query = URI.encode_www_form(params) unless params.empty?
@@ -135,7 +142,7 @@ def already_posted?(instance, token, account, url)
 end
 
 def main
-  instance = ENV['MASTODON_INSTANCE'].to_s.strip
+  instance = normalize_instance(ENV['MASTODON_INSTANCE'])
   token = ENV['MASTODON_ACCESS_TOKEN'].to_s.strip
 
   if !DRY_RUN && (instance.empty? || token.empty?)
