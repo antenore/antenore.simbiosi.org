@@ -29,6 +29,14 @@ updated_date: 2026-11-23
 donation_context: "If this saved you days on an org-wide tag compliance build, consider a small contribution."
 ---
 
+> **Update (23 November 2026):** the sentence below, "Everything the report listed that still
+> existed was really untagged," is no longer right. Config returns `tags: []` for some resource
+> types even when the live resource is tagged. CodePipeline was the concrete case: Config showed
+> zero tagged pipelines while `list-tags-for-resource` confirmed the ones we flagged already carried
+> the key. The fix was to let the tag policy report's `Tags` column override Config and drop any row
+> whose ARN carries the key there. The same check had a second trap: `MissingTagKeys` is empty for
+> types the policy does not enforce, so "key not in `MissingTagKeys`" does not mean "key is present".
+
 A single AWS service won't give you the complete list of resources missing a tag across an
 organization. Every source we tried had a different blind spot.
 
