@@ -6,6 +6,11 @@
 # Reads _posts/*.md, promotes the ones whose effective date is today, and skips
 # posts marked `promote: false` or `hidden: true`. Runs from GitLab CI on the
 # daily scheduled pipeline; the job sets TZ=Europe/Zurich.
+#
+# Manual/forced runs:
+#   PROMOTE_SLUGS=slug-a,slug-b  promote only these slugs, ignoring the date gate
+#   PROMOTE_MAX=1                hard cap on posts per run (default 1)
+#   PROMOTE_DRY_RUN=1            print what would be posted, post nothing
 
 require 'yaml'
 require 'net/http'
@@ -16,6 +21,7 @@ require 'json'
 POSTS_DIR = '_posts'
 CONFIG_FILE = '_config.yml'
 MAX_STATUS_CHARS = 500
+MAX_HASHTAGS = 4
 DRY_RUN = ENV['PROMOTE_DRY_RUN'] == '1'
 
 def load_yaml(path)
@@ -56,6 +62,30 @@ def excerpt_for(front_matter, body)
     .gsub(/[#*_`>~]/m, '')
     .split(/\s+/)
     .first(40)
+    .join(' ')
+end
+
+def to_hashtag(tag)
+  words = tag.to_s.scan(/[[:alnum:]]+/)
+  return '' if words.empty?
+
+  hashtag = if words.size == 1
+              words.first
+            else
+              words.map { |w| w =~ /[A-Z]/ ? w : w.capitalize }.join
+            end
+  "##{hashtag}"
+end
+
+def hashtags_for(front_matter)
+  tags = front_matter['tags']
+  return '' unless tags.is_a?(Array)
+
+  tags
+    .map { |tag| to_hashtag(tag) }
+    .reject(&:empty?)
+    .uniq
+    .first(MAX_HASHTAGS)
     .join(' ')
 end
 
@@ -100,7 +130,8 @@ def already_posted?(instance, token, account, url)
   response = api_get(instance, token, "api/v1/accounts/#{account}/statuses", { limit: 40 }, authenticated: false)
   raise "recent statuses failed: HTTP #{response.code}" unless response.code.to_i.between?(200, 299)
 
-  JSON.parse(response.body).any? { |status| status['content'].to_s.include?(url) }
+  target = url.sub(/\?.*\z/, '').sub(%r{/\z}, '')
+  JSON.parse(response.body).any? { |status| status['content'].to_s.include?(target) }
 end
 
 def main
@@ -125,6 +156,9 @@ def main
   base_url = config['url'].to_s.sub(%r{/\z}, '')
   today = Date.today
   promoted = 0
+  force_slugs = ENV['PROMOTE_SLUGS'].to_s.split(',').map(&:strip).reject(&:empty?)
+  max_promote = (ENV['PROMOTE_MAX'] || '1').to_i
+  max_promote = 1 if max_promote < 1
 
   Dir.glob(File.join(POSTS_DIR, '*.md')).sort.each do |path|
     parsed = parse_post(path)
@@ -133,10 +167,13 @@ def main
     front_matter, body = parsed
     next if front_matter['promote'] == false
     next if front_matter['hidden']
-    next unless effective_date(front_matter, path) == today
+
+    slug = slug_for(front_matter, path)
+    in_force_list = force_slugs.include?(slug)
+    next unless !force_slugs.empty? ? in_force_list : effective_date(front_matter, path) == today
 
     title = front_matter['title'].to_s
-    url = "#{base_url}/#{slug_for(front_matter, path)}/"
+    url = "#{base_url}/#{slug}/?ref=mastodon"
 
     unless DRY_RUN || account.nil?
       begin
@@ -149,18 +186,20 @@ def main
       end
     end
 
-    status = [title, excerpt_for(front_matter, body), url].reject(&:empty?).join("\n\n")
+    status = [title, excerpt_for(front_matter, body), url, hashtags_for(front_matter)].reject(&:empty?).join("\n\n")
     status = status[0, MAX_STATUS_CHARS]
 
     if DRY_RUN
       puts "WOULD PROMOTE: #{title} -> #{url}"
       promoted += 1
+      break if promoted >= max_promote
       next
     end
 
     post_status(instance, token, status)
     puts "PROMOTED: #{title} -> #{url}"
     promoted += 1
+    break if promoted >= max_promote
   end
 
   puts "Done. #{promoted} post(s) promoted."
