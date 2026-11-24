@@ -1,6 +1,6 @@
 # Distribution Template: A "tag-only" IAM role is never tag-only
 
-**Source**: 2026-11-30-central-tagging-role-traps.md
+**Source**: 2026-12-04-central-tagging-role-traps.md
 **Words**: ~400 | **Code blocks**: 0 | **Tone**: IAM gotchas
 **Original research**: No
 **Priority**: skip (bundled)

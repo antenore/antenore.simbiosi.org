@@ -1,6 +1,6 @@
 # Distribution Template: AWS ReadOnlyAccess reads data
 
-**Source**: 2026-11-26-readonly-access-reads-data.md
+**Source**: 2026-12-08-readonly-access-reads-data.md
 **Words**: ~330 | **Code blocks**: 0 | **Tone**: short practitioner warning, policy facts
 **Original research**: No (live policy documents read during a permission set build)
 **Priority**: high
