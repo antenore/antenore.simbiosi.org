@@ -9,6 +9,7 @@ tags:
   - compliance
 category: blog
 author: antenore
+ai_assisted: true
 description: "Tag policy report, Config, and Resource Explorer each have blind spots. Compare them, say the gaps out loud, and validate against live APIs before mailing owners."
 permalink: /no-single-aws-source-sees-untagged/
 excerpt: "Every AWS-native source for tag compliance has a different blind spot. Pick one knowing what it misses and validate a few accounts against the live APIs."

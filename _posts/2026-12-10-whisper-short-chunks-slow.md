@@ -8,6 +8,7 @@ tags:
   - audio-processing
 category: blog
 author: antenore
+ai_assisted: true
 description: "Whisper always encodes a fixed 30-second window, so short audio chunks cost nearly as much as 30 seconds each."
 permalink: /whisper-short-chunks-slow/
 excerpt: "Tiny chunks felt like the fast path for live transcription, but Whisper's fixed 30-second encode window made them the slow path."

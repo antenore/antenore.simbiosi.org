@@ -10,6 +10,7 @@ tags:
   - billing
 category: blog
 author: antenore
+ai_assisted: true
 permalink: /cost-allocation-tags-no-history/
 excerpt: "A newly activated cost allocation tag makes CUR dashboards report 'untagged' for the whole month. Use live reads or latest-line status, not per-line CUR status."
 keywords:

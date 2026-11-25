@@ -8,6 +8,7 @@ tags:
   - compliance
 category: blog
 author: antenore
+ai_assisted: true
 description: "The Tagging API is a pass-through, so TagResources also needs each service's own tag action. And a TagKeys condition can fail open."
 permalink: /central-tagging-role-traps/
 excerpt: "TagResources alone can't tag anything. The pass-through permissions, fail-open conditions, and per-service exceptions decide what a tag-only role can really do."

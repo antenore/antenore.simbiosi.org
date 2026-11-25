@@ -12,6 +12,7 @@ tags:
   - orchestration
 category: blog
 author: antenore
+ai_assisted: true
 description: "How to run OCI containers on FreeBSD 15.0 with Podman and ocijail, using ZFS for storage, pf for NAT, and the standard FreeBSD container networking stack."
 excerpt: "This setup uses Podman with ocijail on FreeBSD 15.0. The container shows up in `jls`, storage lives on ZFS, and networking goes through pf."
 keywords:

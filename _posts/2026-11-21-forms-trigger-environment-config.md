@@ -9,6 +9,7 @@ tags:
   - Dataverse
 category: blog
 author: antenore
+ai_assisted: true
 description: "Promoting a Forms-triggered flow breaks on the form ID. Use two forms and one text environment variable."
 permalink: /forms-trigger-environment-config/
 excerpt: "Move a form to a group and its ID changes. Put the ID in an environment variable with an empty default."

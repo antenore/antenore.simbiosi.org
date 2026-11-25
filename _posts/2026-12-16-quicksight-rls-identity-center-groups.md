@@ -9,6 +9,7 @@ tags:
   - aws
 category: blog
 author: antenore
+ai_assisted: true
 permalink: /quicksight-rls-identity-center-groups/
 excerpt: "Identity Center groups show up in QuickSight as groups and work as GroupName in an RLS rules dataset. Reuse the groups you already govern."
 keywords:

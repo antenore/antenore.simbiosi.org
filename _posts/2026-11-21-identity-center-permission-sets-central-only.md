@@ -9,6 +9,7 @@ tags:
   - governance
 category: blog
 author: antenore
+ai_assisted: true
 description: "An account owner cannot edit an IAM Identity Center permission set. Read-only by default plus owner-managed roles stops the group pile-up."
 permalink: /identity-center-permission-sets-central-only/
 excerpt: "Permission sets live in the management account, so every access nuance becomes a ticket. One read-only set plus owner-managed roles is the way out."

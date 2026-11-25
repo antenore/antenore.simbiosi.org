@@ -8,6 +8,7 @@ tags:
   - compliance
 category: blog
 author: antenore
+ai_assisted: true
 description: "A required-key tag policy doesn't cover 14 services or every snapshot. Know that before you plan a mandatory tag rollout."
 permalink: /tag-policy-required-key-gotchas/
 excerpt: "The tag policy, the compliance report, and the CloudFormation hook each failed once on rollout day. Here are the gotchas."

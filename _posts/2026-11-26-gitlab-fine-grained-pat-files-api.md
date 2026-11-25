@@ -8,6 +8,7 @@ tags:
   - cloudflare-workers
 category: blog
 author: antenore
+ai_assisted: true
 description: "GitLab 19.x now refuses classic api tokens on the Repository Files API and requires the granular project permission Repository: Create."
 permalink: /gitlab-fine-grained-pat-files-api/
 excerpt: "A 403 insufficient_granular_scope on file creation is fixed by creating a new fine-grained token that grants Repository: Create."

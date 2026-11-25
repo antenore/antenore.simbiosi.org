@@ -24,6 +24,10 @@ layout: page
     </div>
 {% endif %}
 
+{% if page.ai_assisted %}
+    {% include ai-disclaimer.html %}
+{% endif %}
+
 {% unless page.no_toc %}
 {% include toc.html %}
 {% endunless %}

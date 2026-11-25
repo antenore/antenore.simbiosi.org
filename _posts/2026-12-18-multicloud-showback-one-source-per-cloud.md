@@ -11,6 +11,7 @@ tags:
   - showback
 category: blog
 author: antenore
+ai_assisted: true
 permalink: /multicloud-showback-one-source-per-cloud/
 excerpt: "Names and labels decay. Classify spend by owner using one authoritative source per cloud."
 keywords:

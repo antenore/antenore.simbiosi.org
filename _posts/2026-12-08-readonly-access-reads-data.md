@@ -9,6 +9,7 @@ tags:
   - sso
 category: blog
 author: antenore
+ai_assisted: true
 description: "The AWS managed ReadOnlyAccess policy includes data-read actions. ViewOnlyAccess does not, which is what a read-only SSO baseline should use."
 permalink: /readonly-access-reads-data/
 excerpt: "ReadOnlyAccess reads S3 objects, DynamoDB rows, logs, and query results. ViewOnlyAccess lists and describes only."

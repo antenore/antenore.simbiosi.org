@@ -9,6 +9,7 @@ tags:
   - debugging
 category: blog
 author: antenore
+ai_assisted: true
 description: "A throttled CORS preflight fails with no status the app shows, so the error lands on whatever runs next. Stage throttling counts preflights too."
 permalink: /api-gateway-throttles-cors-preflights/
 excerpt: "Stage throttling counts preflights, so a fan-out of N requests can cost 2N, and the 429 on OPTIONS looks like the next test is broken."

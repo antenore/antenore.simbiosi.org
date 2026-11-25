@@ -10,6 +10,7 @@ tags:
   - monitoring
 category: blog
 author: antenore
+ai_assisted: true
 permalink: /glue-job-succeeded-nothing-written/
 excerpt: "A Glue job can succeed and write nothing. Alert on the age of the data, not the run state."
 keywords:

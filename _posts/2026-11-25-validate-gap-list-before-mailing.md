@@ -9,6 +9,7 @@ tags:
   - aws
 category: blog
 author: antenore
+ai_assisted: true
 description: "Config hands you ARNs you can't tag, ghost snapshots, and org-owned resources. A five-account live diff catches them before 40 teams hit them."
 permalink: /validate-gap-list-before-mailing/
 excerpt: "Owners judge a tagging campaign by the first wrong line. A one-hour live diff on five accounts catches bad ARNs and ghost snapshots before 40 teams do."

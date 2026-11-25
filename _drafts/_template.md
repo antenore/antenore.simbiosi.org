@@ -6,6 +6,7 @@ tags:
   - tag2
 category: blog
 author: antenore
+ai_assisted: true
 description: ""
 permalink: /your-slug/
 excerpt: ""

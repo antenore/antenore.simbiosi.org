@@ -10,6 +10,7 @@ tags:
   - data freshness
 category: blog
 author: antenore
+ai_assisted: true
 permalink: /spice-refresh-after-source/
 excerpt: "Time SPICE refreshes after the source, not before. Walk each dataset to its base tables and set one refresh time per source."
 keywords:

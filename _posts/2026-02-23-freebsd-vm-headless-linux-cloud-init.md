@@ -12,6 +12,7 @@ tags:
   - ZFS
 category: blog
 author: antenore
+ai_assisted: true
 description: "How to get FreeBSD 15.0 running on a headless Linux host with libvirt, nuageinit, nftables, and ZFS, including the firewall rules that can block DHCP and outbound traffic."
 excerpt: "I needed a FreeBSD box and my only server is a headless Linux machine. This guide covers the FreeBSD cloud image, libvirt, nuageinit, and the host firewall rules that blocked DHCP and outbound traffic."
 keywords:

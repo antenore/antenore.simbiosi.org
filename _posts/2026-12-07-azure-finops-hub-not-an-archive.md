@@ -9,6 +9,7 @@ tags:
   - cost management
 category: blog
 author: antenore
+ai_assisted: true
 permalink: /azure-finops-hub-not-an-archive/
 excerpt: "The Azure FinOps hub keeps 13 months and deletes the raw CSVs it ingests. Read the ingestion container, not msexports, and keep your own copy as the archive."
 keywords:

@@ -8,6 +8,7 @@ tags:
   - LinkedIn
 category: blog
 author: antenore
+ai_assisted: true
 description: "Answer engines read your LinkedIn headline as your actual job title. Keep one canonical title everywhere."
 permalink: /headline-is-your-title/
 excerpt: "Claude read my headline as my job title. One title everywhere beats a clever headline."

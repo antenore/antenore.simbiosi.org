@@ -9,6 +9,7 @@ tags:
   - compliance
 category: blog
 author: antenore
+ai_assisted: true
 description: "We swept about 100 resource types and over 90 days only about 2% of create events carried the tag. Fix the creator first, and know where inheritance breaks."
 permalink: /tag-at-the-source/
 excerpt: "A mandatory tag only holds if the thing that creates resources carries it. The breakpoints are the derived resources nobody declares: volumes, snapshots, backups, log groups."

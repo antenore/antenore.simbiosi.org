@@ -13,6 +13,7 @@ tags:
   - CNI
 category: blog
 author: antenore
+ai_assisted: true
 description: "Notes from testing container networking on FreeBSD 15.0 with Podman and CNI, including IP connectivity, published ports, pods, DNS limitations, and the Netavark gap."
 excerpt: "This post covers container-to-container IP connectivity, published ports, pods, missing DNS service discovery, and the limits of the current CNI-based stack on FreeBSD."
 keywords:

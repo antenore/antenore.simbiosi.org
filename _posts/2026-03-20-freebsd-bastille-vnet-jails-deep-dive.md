@@ -11,6 +11,7 @@ tags:
   - containers
 category: blog
 author: antenore
+ai_assisted: true
 description: "Notes from setting up Bastille on FreeBSD 15.0 with two VNET jails on a bridge, Bastillefiles, thin vs thick jails, ZFS snapshots, clone, export, and the PF work needed to make the network usable."
 excerpt: "Bastille handled the jail side cleanly enough. The time sink was VNET networking: creating the bridge, fixing the default route, and adjusting PF so two jails on the same bridge could talk to each other and get out."
 keywords:

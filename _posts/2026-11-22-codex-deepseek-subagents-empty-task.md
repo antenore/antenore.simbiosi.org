@@ -8,6 +8,7 @@ tags:
   - troubleshooting
 category: blog
 author: antenore
+ai_assisted: true
 description: "Why spawn_agent in OpenAI Codex CLI hands DeepSeek sub-agents an empty task, and the three workarounds available today."
 permalink: /codex-deepseek-subagents-empty-task/
 excerpt: "Codex wraps the task in a message type DeepSeek ignores. The bug is open upstream, and you can work around it in three ways."

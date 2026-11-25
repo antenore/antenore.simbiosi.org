@@ -9,6 +9,7 @@ tags:
   - AWS Marketplace
 category: blog
 author: antenore
+ai_assisted: true
 description: "A model can answer in Bedrock while the Marketplace AccessDenied banner is on screen. Prove it with one real prompt."
 permalink: /bedrock-banner-is-not-the-verdict/
 excerpt: "CloudTrail showed no error on a stream that then failed. A one-word prompt was the only real proof."

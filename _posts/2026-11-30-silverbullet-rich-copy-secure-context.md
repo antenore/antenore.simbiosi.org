@@ -8,6 +8,7 @@ tags:
   - browser-security
 category: blog
 author: antenore
+ai_assisted: true
 description: "Why SilverBullet's rich-text clipboard export does nothing over plain HTTP, and how a secure context fixes it."
 permalink: /silverbullet-rich-copy-secure-context/
 excerpt: "The built-in rich-text export needs navigator.clipboard.write, which browsers only expose on HTTPS or localhost."

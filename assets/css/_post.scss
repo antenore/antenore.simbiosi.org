@@ -77,6 +77,14 @@
   color: var(--text-light);
 }
 
+// AI assistance disclaimer
+.ai-disclaimer {
+  margin: var(--space-1) 0 var(--space-2);
+  font-size: 1.3rem;
+  font-style: italic;
+  color: var(--text-light);
+}
+
 // Blog navigation (prev/next)
 .blog-navigation {
   display: flex;

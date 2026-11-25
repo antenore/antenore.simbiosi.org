@@ -10,6 +10,7 @@ tags:
   - policy
 category: blog
 author: antenore
+ai_assisted: true
 description: "Notes from reviewing the European Commission's CRA draft guidance with the FreeBSD Foundation, focusing on steward definition, reporting deadlines, tiering, and upstream reporting."
 excerpt: "I reviewed the EC's CRA draft guidance with the FreeBSD Foundation and the ORC Working Group. Four points stood out around steward classification, reporting timelines, tiering, and duplicate upstream reporting."
 keywords:

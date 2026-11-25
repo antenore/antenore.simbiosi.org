@@ -14,6 +14,7 @@ tags:
   - ZFS
 category: blog
 author: antenore
+ai_assisted: true
 description: "Testing Bastille and Pot on FreeBSD 15.0 with VNET jails, ZFS, and a working Nomad plus Consul stack, to see how the native jail tools compare for single-node and orchestration use."
 excerpt: "After running into the limits of Podman's CNI stack on FreeBSD, I tested the native jail tools instead: Bastille for direct jail management, and Pot with Nomad and Consul for scheduled workloads and service discovery."
 keywords:

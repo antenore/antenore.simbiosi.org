@@ -9,6 +9,7 @@ tags:
   - least privilege
 category: blog
 author: antenore
+ai_assisted: true
 description: "A trust policy that names an SSO permission-set role lets everyone assigned to that permission set assume it, not just the one requester."
 permalink: /permission-set-trust-grants-the-whole-group/
 excerpt: "An SSO permission set is one IAM role per account, shared by everyone assigned. A trust on that role is a trust on the whole group."

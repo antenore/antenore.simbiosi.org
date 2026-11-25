@@ -12,6 +12,7 @@ tags:
   - cloud
 category: blog
 author: antenore
+ai_assisted: true
 description: "FreeBSD got official OCI support in November 2025. This series tests what happens when you try to build container orchestration around jails, ZFS, VNET, pf, and the existing OCI tooling."
 excerpt: "Every time I searched for containers on FreeBSD, I ended up reading about Linux VMs on bhyve. With OCI spec v1.3 adding FreeBSD, I want to see how far its own primitives go before the rough edges show up."
 keywords:

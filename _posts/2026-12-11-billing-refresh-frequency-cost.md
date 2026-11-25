@@ -10,6 +10,7 @@ tags:
   - FinOps
 category: blog
 author: antenore
+ai_assisted: true
 permalink: /billing-refresh-frequency-cost/
 excerpt: "Billing dashboards don't need real-time refreshes. Measure scan per refresh group before adding refreshes."
 keywords:

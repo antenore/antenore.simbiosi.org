@@ -9,6 +9,7 @@ tags:
   - IAM Identity Center
 category: blog
 author: antenore
+ai_assisted: true
 description: "A cross-account role switch needs both the trust policy and the caller's identity policy. Test both sides in the same change."
 permalink: /switch-role-both-sides/
 excerpt: "The trust policy was fine. The caller's permission set pointed at a different role. One read, one write, one reprovision."

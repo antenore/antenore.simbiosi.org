@@ -12,6 +12,7 @@ tags:
   - GCP
 category: blog
 author: antenore
+ai_assisted: true
 permalink: /savings-numbers-that-were-wrong/
 excerpt: "Almost every first attempt at a savings view was wrong. Fix the definitions, then cross-check against a number someone else owns."
 keywords:
