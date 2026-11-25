@@ -8,9 +8,10 @@
 # daily scheduled pipeline; the job sets TZ=Europe/Zurich.
 #
 # Manual/forced runs:
-#   PROMOTE_SLUGS=slug-a,slug-b  promote only these slugs, ignoring the date gate
+#   PROMOTE_SLUGS=slug-a,slug-b  promote only these slugs; when set, the date gate is ignored
 #   PROMOTE_MAX=1                hard cap on posts per run (default 1)
 #   PROMOTE_DRY_RUN=1            print what would be posted, post nothing
+#   PROMOTE_FORCE=1              skip the "already promoted" check for a re-post
 
 require 'yaml'
 require 'net/http'
@@ -163,9 +164,12 @@ def main
   base_url = config['url'].to_s.sub(%r{/\z}, '')
   today = Date.today
   promoted = 0
+  force_mode = ENV.key?('PROMOTE_SLUGS')
   force_slugs = ENV['PROMOTE_SLUGS'].to_s.split(',').map(&:strip).reject(&:empty?)
+  force_repost = ENV['PROMOTE_FORCE'] == '1'
   max_promote = (ENV['PROMOTE_MAX'] || '1').to_i
   max_promote = 1 if max_promote < 1
+  matched_slugs = []
 
   Dir.glob(File.join(POSTS_DIR, '*.md')).sort.each do |path|
     parsed = parse_post(path)
@@ -176,13 +180,13 @@ def main
     next if front_matter['hidden']
 
     slug = slug_for(front_matter, path)
-    in_force_list = force_slugs.include?(slug)
-    next unless !force_slugs.empty? ? in_force_list : effective_date(front_matter, path) == today
+    next unless force_mode ? force_slugs.include?(slug) : effective_date(front_matter, path) == today
+    matched_slugs << slug
 
     title = front_matter['title'].to_s
     url = "#{base_url}/#{slug}/?ref=mastodon"
 
-    unless DRY_RUN || account.nil?
+    unless DRY_RUN || account.nil? || force_repost
       begin
         if already_posted?(instance, token, account, url)
           puts "SKIP (already promoted): #{title}"
@@ -207,6 +211,12 @@ def main
     puts "PROMOTED: #{title} -> #{url}"
     promoted += 1
     break if promoted >= max_promote
+  end
+
+  if force_mode
+    warn 'PROMOTE_SLUGS is set but empty; nothing will be promoted.' if force_slugs.empty?
+    unknown = force_slugs - matched_slugs
+    warn "Unknown slug(s), skipped: #{unknown.join(', ')}" unless unknown.empty?
   end
 
   puts "Done. #{promoted} post(s) promoted."
