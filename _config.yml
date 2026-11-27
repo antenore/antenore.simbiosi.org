@@ -133,6 +133,11 @@ plugins:
   - jekyll-feed
   - jekyll-archives
 
+# RSS feed settings: keep more history so new subscribers and follow.it can
+# pick up slightly older posts as new entries.
+feed:
+  posts_limit: 12
+
 # Tag/category archive pages
 jekyll-archives:
   enabled:
