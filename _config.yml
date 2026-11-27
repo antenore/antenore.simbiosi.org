@@ -45,7 +45,8 @@ disqus:
 
 # if you don't have any of social below, comment the line
 #facebook: myfacebook
-twitter: agatta
+twitter:
+  username: agatta
 # google: mygoogle
 # instagram: myinstagram
 # pinterest: mypinterest
@@ -120,6 +121,11 @@ defaults:
       # setting all post to not hidden by default,
       # can be overridden in the front matter for a specific post
       hidden: false
+  - scope:
+      path: ""
+    values:
+      # Default social preview image for Open Graph and Twitter cards.
+      image: /assets/images/Antenore.webp
 
 plugins:
   - jekyll-seo-tag

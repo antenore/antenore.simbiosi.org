@@ -16,8 +16,8 @@ layout: compress
 
     {% seo %}
 
+    <meta name="follow.it-verification-code" content="SVbMpX5AYwGdxVcahrSS" />
     {% include favicon.html %}
-    {% include open-graph.html %}
     {% include analytics.html %}
 
     <!-- Prevent theme flickering by setting theme immediately -->
@@ -60,7 +60,7 @@ layout: compress
         })();
     </script>
 
-    <link rel="alternate" type="application/rss+xml" title="{{ site.title }}" href="{{ site.url }}{{ "/feed.xml" }}" />
+    <link rel="alternate" type="application/rss+xml" title="{{ site.name }}" href="{{ site.url }}{{ "/feed.xml" }}" />
     {% if page.layout == "post" %}
     <link rel="alternate" type="text/markdown" href="{{ site.url }}{{ page.url }}index.md">
     {% endif %}
