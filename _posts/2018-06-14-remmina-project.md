@@ -32,7 +32,7 @@ original_research: false
 code_density: low
 ---
 
-![Screenshot](https://antenore.simbiosi.org/assets/images/remmina-project-ss.webp)
+![Screenshot](https://antenore.simbiosi.org/assets/images/remmina-project-ss.webp){: width="1886" height="705"}
 
 Remmina is a remote desktop client written in GTK, aiming to be useful for system administrators and travellers, who need to work with lots of remote computers in front of either large monitors or tiny netbooks.
 Remmina supports multiple network protocols in an integrated and consistent user interface. Currently RDP, VNC, NX, XDMCP and SSH are supported.

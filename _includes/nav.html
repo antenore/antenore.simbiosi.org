@@ -11,6 +11,10 @@
         {% endif %}
 
         <li class="item">
+            <a class="link {% if page.title == 'Tags' %}active{% endif %}" href="{{ site.url }}/tags/" {% if page.title == 'Tags' %}aria-current="page"{% endif %}>Tags</a>
+        </li>
+
+        <li class="item">
             <a class="link" href="{{ site.url }}/feed.xml" aria-label="Subscribe via RSS">RSS</a>
         </li>
 

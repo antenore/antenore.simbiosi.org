@@ -20,6 +20,8 @@ module GeoMetadata
     content = content.gsub(/\{%\s*endhighlight\s*%\}/, '```')
     content = content.gsub(/\{%\s*raw\s*%\}/, '')
     content = content.gsub(/\{%\s*endraw\s*%\}/, '')
+    # Kramdown attribute lists after images ({: width=".." height=".."}) are noise here.
+    content = content.gsub(/(!\[[^\]]*\]\([^)\s]+\))\{:[^}\n]*\}/, '\\1')
 
     title = document.data['title'].to_s
     title.empty? ? content : "# #{title}\n\n#{content}"
@@ -52,6 +54,35 @@ module GeoMetadata
     JSON.generate(data).gsub('</', '<\\/')
   end
 
+  # jekyll-seo-tag's JSON-LD block in <head>.
+  SEO_JSON_LD = %r{<script type="application/ld\+json">\s*(\{.*?\})\s*</script>}m
+
+  # Fields of seo-tag's block worth keeping when the plugin's block replaces it.
+  SEO_MERGE_KEYS = %w[image publisher url mainEntityOfPage].freeze
+
+  # Pages that get the plugin's JSON-LD would otherwise carry two blocks for the
+  # same entity (seo-tag's BlogPosting/WebSite and ours, with different authors
+  # and dates). Copy the seo-tag fields ours lacks, then drop seo-tag's block.
+  def self.absorb_seo_json_ld(output, jsonld)
+    head_end = output.index('</head>')
+    match = head_end && SEO_JSON_LD.match(output[0...head_end])
+    return output unless match
+
+    seo = JSON.parse(match[1])
+    SEO_MERGE_KEYS.each { |key| jsonld[key] = seo[key] if jsonld[key].nil? && !seo[key].nil? }
+    jsonld['dateModified'] = seo['dateModified'] if jsonld['dateModified'].nil? && seo['dateModified']
+    output[0...match.begin(0)] + output[match.end(0)..]
+  rescue JSON::ParserError
+    output
+  end
+
+  # Replace seo-tag's block with the plugin's one, placed just before </head>.
+  def self.inject_json_ld(output, jsonld)
+    output = absorb_seo_json_ld(output, jsonld)
+    tag = "<script type=\"application/ld+json\">#{script_json(jsonld.compact)}</script>"
+    output.sub('</head>') { "#{tag}\n</head>" }
+  end
+
   # Tags that differ only in case or punctuation ("AWS"/"aws", "AI agents"/"ai-agents")
   # map to the same /tags/<slug>/ archive and overwrite each other. Rewrite every
   # variant to the most used spelling before jekyll-archives runs (priority :normal).
@@ -69,6 +100,26 @@ module GeoMetadata
         next unless post.data['tags'].is_a?(Array)
 
         post.data['tags'] = post.data['tags'].map { |t| canonical[Jekyll::Utils.slugify(t.to_s)] || t }.uniq
+      end
+    end
+  end
+
+  # Posts with `ai_assisted: true` carry the disclosure inside their content, so
+  # feed.xml and the Markdown mirror include it too (post.html no longer adds it).
+  # Runs before GeoMetadataEnricher (priority :high), which snapshots the content.
+  class AiDisclaimerAppender < Jekyll::Generator
+    priority :highest
+
+    def generate(site)
+      path = site.in_source_dir('_includes', 'ai-disclaimer.html')
+      return unless File.exist?(path)
+
+      disclaimer = File.read(path).strip
+      site.posts.docs.each do |post|
+        next unless post.data['ai_assisted']
+        next if post.content.to_s.include?(disclaimer)
+
+        post.content = "#{post.content.to_s.rstrip}\n\n#{disclaimer}\n"
       end
     end
   end
@@ -148,7 +199,9 @@ module GeoMetadata
       jsonld = {
         '@context' => 'https://schema.org',
         '@type' => schema_type,
-        '@id' => canonical,
+        # '#article' keeps this node apart from the WebPage that seo-tag's
+        # mainEntityOfPage (merged in below) puts at the bare URL.
+        '@id' => "#{canonical}#article",
         'headline' => document.data['title'],
         'author' => author,
         'datePublished' => GeoMetadata.to_time(document.data['date'])&.iso8601,
@@ -169,8 +222,7 @@ module GeoMetadata
         jsonld['creativeWorkStatus'] = 'Original Research'
       end
 
-      tag = "<script type=\"application/ld+json\">#{GeoMetadata.script_json(jsonld)}</script>"
-      document.output = document.output.sub('</head>', "#{tag}\n</head>")
+      document.output = GeoMetadata.inject_json_ld(document.output, jsonld)
     end
   end
 
@@ -193,7 +245,7 @@ module GeoMetadata
 
       person = {
         '@type' => 'Person',
-        '@id' => author_url,
+        '@id' => "#{author_url.sub(%r{#.*\z}, '')}#person",
         'name' => name,
         'url' => author_url
       }
@@ -211,8 +263,7 @@ module GeoMetadata
         'mainEntity' => person
       }
 
-      tag = "<script type=\"application/ld+json\">#{GeoMetadata.script_json(jsonld)}</script>"
-      page.output = page.output.sub('</head>', "#{tag}\n</head>")
+      page.output = GeoMetadata.inject_json_ld(page.output, jsonld)
     end
   end
 
@@ -315,5 +366,10 @@ end
 Jekyll::Hooks.register :pages, :pre_render do |page|
   next unless defined?(Jekyll::Archives::Archive) && page.is_a?(Jekyll::Archives::Archive)
 
-  page.data['image'] ||= page.site.config['default_img']
+  # default_img is relative ("assets/..."); seo-tag would resolve it under /tags/<tag>/.
+  default_img = page.site.config['default_img'].to_s
+  next if default_img.empty?
+
+  default_img = "/#{default_img.delete_prefix('/')}" unless default_img.match?(%r{\A(https?:)?//})
+  page.data['image'] ||= default_img
 end

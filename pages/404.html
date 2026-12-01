@@ -6,7 +6,11 @@ permalink: /404.html
 <section class="lost-container">
   <h1>Uh oh!</h1>
   <div class="link">
-    <img class="selfie" alt="{{ site.title }}" src="{{ site.url }}/assets/images/error.gif" />
+    <video class="selfie" autoplay loop muted playsinline width="450" height="378" aria-label="{{ site.title }}">
+      <source src="{{ site.url }}/assets/images/error.webm" type="video/webm">
+      <source src="{{ site.url }}/assets/images/error.mp4" type="video/mp4">
+      <img class="selfie" alt="{{ site.title }}" src="{{ site.url }}/assets/images/error.gif" width="450" height="379" />
+    </video>
   </div>
   <br />
   <br />

@@ -67,7 +67,7 @@ Some years ago, I switched from Bash to Zsh. At first, I felt lost - just as any
 
 The following animation demonstrates Zsh's intelligent completion and auto-correction capabilities:
 
-![Zsh auto-suggestions in action](/assets/images/svg/zsh-auto-suggestion.svg)
+![Zsh auto-suggestions in action](/assets/images/svg/zsh-auto-suggestion.svg){: width="656" height="648"}
 
 ### Powerful Globbing
 
