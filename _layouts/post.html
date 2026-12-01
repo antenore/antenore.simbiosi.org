@@ -9,9 +9,13 @@ layout: page
 <h1 class="title">{{ page.title }}</h1>
 
 <span class="date">
-    <time datetime="{{ page.date | date:"%d-%m-%Y" }}">{{ page.date | date: "%A. %B %d, %Y" }}</time>
+    <time datetime="{{ page.date | date: "%Y-%m-%d" }}">{{ page.date | date: "%A, %B %d, %Y" }}</time>
     {% if page.updated_date %}
-    <span class="updated-date">(Updated: <time datetime="{{ page.updated_date | date:"%d-%m-%Y" }}">{{ page.updated_date | date: "%B %d, %Y" }}</time>)</span>
+    {% assign upd = page.updated_date | date: '%Y%m%d' | plus: 0 %}
+    {% assign pub = page.date | date: '%Y%m%d' | plus: 0 %}
+    {% if upd > pub %}
+    <span class="updated-date">(Updated: <time datetime="{{ page.updated_date | date: "%Y-%m-%d" }}">{{ page.updated_date | date: "%B %d, %Y" }}</time>)</span>
+    {% endif %}
     {% endif %}
     {% if site.read-time %} - {% include read-time.html %}{% endif %}
 </span>
@@ -32,7 +36,9 @@ layout: page
 {% include toc.html %}
 {% endunless %}
 
-{{content}}
+<div class="post-body">
+{{ content }}
+</div>
 
 {% if site.post-advance-links contains page.category %}
     <div class="blog-navigation">
@@ -66,209 +72,104 @@ layout: page
 
 {% if site.no_comment_url %}
     <h2>Post comment</h2>
-    <form method="POST" action="{{ site.no_comment_url }}" id="comment-form" autocomplete="off">
-        <em><a href="https://www.markdownguide.org/">Markdown</a> is allowed, HTML is not. All comments are moderated.</em>
-        <br />
+    <form method="POST" action="{{ site.no_comment_url }}" id="comment-form">
+        <p><em><a href="https://www.markdownguide.org/">Markdown</a> is allowed, HTML is not. All comments are moderated.</em></p>
         <input name="options[redirect]" type="hidden" value="{{ site.no_comment_redirect }}?from={{ page.url | url_encode }}">
         <input name="options[slug]" type="hidden" value="{{ page.slug }}">
-        
-        <div style="display:none;" class="checkthis">
+
+        <div style="display:none;" class="checkthis" aria-hidden="true">
             <input name="website" type="text" autocomplete="off" tabindex="-1">
         </div>
-        
-        <div style="display:none;" class="checkthis">
-            <input type="hidden" id="form-timestamp" value="{{ site.time | date: '%s' }}">
-            {% assign num1 = site.time | date: '%s' | modulo: 10 | plus: 1 %}
-            {% assign num2 = site.time | date: '%M' | modulo: 10 | plus: 1 %}
-            {% assign sum = num1 | plus: num2 %}
-            <input type="hidden" id="math-expected" value="{{ sum }}">
-        </div>
-        
+
+        <noscript><p>Comments need JavaScript enabled in your browser.</p></noscript>
+
         <div class="challenge">
-            <label for="math-answer">Verify you're human: {{ num1 }} + {{ num2 }} = </label>
-            <input type="number" id="math-answer" required>
+            <label for="math-answer" id="math-label">Anti-spam check</label>
+            <input type="text" inputmode="numeric" pattern="[0-9]*" id="math-answer" autocomplete="off" required aria-required="true">
         </div>
-        
-        <input name="fields[name]" type="text" autocomplete="off" placeholder="Name" required>
-        <br/>
-        <input name="fields[email]" type="email" autocomplete="off" placeholder="Email" required>
-        <br/>
-        <textarea rows="40" cols="80" name="fields[message]" autocomplete="off" placeholder="Message" required></textarea>
-        <br/>
-        <button type="submit">Post</button>
+
+        <p>
+            <label for="cf-name" class="visually-hidden">Name</label>
+            <input id="cf-name" name="fields[name]" type="text" autocomplete="name" placeholder="Name" required aria-required="true">
+        </p>
+        <p>
+            <label for="cf-email" class="visually-hidden">Email (encrypted in your browser, never shown)</label>
+            <input id="cf-email" name="fields[email]" type="email" autocomplete="email" placeholder="Email" required aria-required="true">
+        </p>
+        <p>
+            <label for="cf-message" class="visually-hidden">Message</label>
+            <textarea id="cf-message" rows="8" cols="80" name="fields[message]" placeholder="Message" required aria-required="true"></textarea>
+        </p>
+        <button type="submit" id="cf-submit" disabled>Post</button>
+        <p id="cf-status" role="alert"></p>
     </form>
-    
-    <!-- Load email encryption script -->
+
+    <!-- Provides window.NoCommentCrypto.encryptEmail() -->
     <script src="{{ site.baseurl }}/assets/js/email-encryption.js" defer></script>
-    
-    <!-- Add anti-spam validation script that doesn't modify the form submission -->
+
+    <!-- Single submit handler: honeypot, timing, math check, email encryption, submit -->
     <script>
     document.addEventListener('DOMContentLoaded', function() {
-        const form = document.getElementById('comment-form');
+        var form = document.getElementById('comment-form');
         if (!form) return;
-        
-        /* Store the expected math answer when the page loads */
-        const mathExpected = document.getElementById('math-expected');
-        const expectedValue = mathExpected ? parseInt(mathExpected.value, 10) : null;
-        
-        /* Get the RSA public key from the email-encryption.js script */
-        const publicKeyPem = `-----BEGIN PUBLIC KEY-----
-MIICIjANBgkqhkiG9w0BAQEFAAOCAg8AMIICCgKCAgEA1HkoughjOBPXuA7k5F8V
-1u3W8A2J5S66Drcp39e9gfCeAfIkaiNzxTc+AOR/4nN4n7cwO1Q5Ma2q3GcOXkdY
-BkR7Rn0MYia+FUrDch84CHFjehURYyk0ho+YqLH8M3yEBLVZ38XngrgA8ZaOi7nT
-pLpvncDNOlMnmB8EkdtCybY+FqRf1+tpsIqQPzJqYNOC3HXDI//MSBu4mCEQIFad
-QKMCDzNFv3DmKBROB5b5Na8hvq+CSztFexBvHwVbnLV4QOhDrLYRj7eKMDecEajY
-La+AqwmY8Zkwd6UbKD+8rqHVa9EPJZpd3u8KvjemnyoJoYo3E0CzscMP5vOK2B3N
-n9a1ejMFWxSmGw12Qsit5Nf6HHBAJ3CctSOMi6+gnf0jqF01altfFnmmb/BIeZa+
-TDhw7lp/P4MKH91BVESgozd6GBFoTf+YjqdFbchYrBZvUk6fiaGKyKcTINKdXJpF
-IqcfJV+pky/0HBYHaK1kdrucU5yhFmcRXLkOHs3gtcybMi0eAKZtICQ86Dc50aVH
-SalJ+DdWHnqs7xb/9fWZLaHWdUhr+8F/HHdH2Ifv7ThGh6mgrxDoOJYh045kwyxm
-q88SPCndKcYpZd4/WOhgWtRG+d2IjixcvrgZlzCIUd8zcUj7zWJN6cmY5T9NVdCC
-vkWLihGtrHqVRreErdFKlj0CAwEAAQ==
------END PUBLIC KEY-----`;
-        
-        /* Import the RSA public key */
-        let publicKey = null;
-        importPublicKey(publicKeyPem).then(key => {
-            publicKey = key;
-            console.log('RSA public key imported successfully');
-        }).catch(error => {
-            console.error('Error importing RSA public key:', error);
-        });
-        
-        /* Replace the form's submit event with our own handler */
+
+        var status = document.getElementById('cf-status');
+        var mathInput = document.getElementById('math-answer');
+        var submitBtn = document.getElementById('cf-submit');
+        var num1 = Math.floor(Math.random() * 10) + 1;
+        var num2 = Math.floor(Math.random() * 10) + 1;
+        var expected = num1 + num2;
+        var t0 = Date.now();
+        var busy = false;
+
+        document.getElementById('math-label').textContent =
+            'Anti-spam check: what is ' + num1 + ' plus ' + num2 + '?';
+        submitBtn.disabled = false;
+
+        function say(msg) { status.textContent = msg; }
+
         form.addEventListener('submit', async function(e) {
             e.preventDefault();
-            
-            /* Run anti-spam checks */
-            let isValid = true;
-            
-            /* Check honeypot field */
-            const honeypot = document.querySelector('.checkthis input[name="website"]');
-            if (honeypot && honeypot.value) {
-                console.log('Honeypot triggered');
-                isValid = false;
-                return false;
+            if (busy) return;
+            say('');
+            mathInput.removeAttribute('aria-invalid');
+
+            /* 1. honeypot: bots only, fail silently */
+            var honeypot = form.querySelector('input[name="website"]');
+            if (honeypot && honeypot.value) return;
+
+            /* 2. timing */
+            if (Date.now() - t0 < 3000) {
+                say('Please wait a few seconds and press Post again.');
+                return;
             }
-            
-            /* Check math challenge */
-            const mathAnswer = document.getElementById('math-answer');
-            if (mathAnswer && expectedValue !== null) {
-                const userAnswer = parseInt(mathAnswer.value, 10);
-                if (isNaN(userAnswer) || userAnswer !== expectedValue) {
-                    alert('Please solve the math problem correctly.');
-                    isValid = false;
-                    return false;
-                }
+
+            /* 3. math */
+            if (parseInt(mathInput.value, 10) !== expected || !/^\s*\d+\s*$/.test(mathInput.value)) {
+                mathInput.setAttribute('aria-invalid', 'true');
+                say('That answer is not right. Please solve the anti-spam question and try again.');
+                mathInput.focus();
+                return;
             }
-            
-            /* Check timing */
-            const timestamp = document.getElementById('form-timestamp');
-            if (timestamp) {
-                const submissionTime = Math.floor(Date.now() / 1000);
-                const formLoadTime = parseInt(timestamp.value, 10);
-                const timeDiff = submissionTime - formLoadTime;
-                
-                if (timeDiff < 3) {
-                    console.log('Time check failed');
-                    isValid = false;
-                    return false;
-                }
+
+            /* 4. encrypt the email; never send it in plaintext */
+            var emailField = form.querySelector('input[name="fields[email]"]');
+            busy = true;
+            submitBtn.disabled = true;
+            try {
+                if (!window.NoCommentCrypto) throw new Error('encryption script not loaded');
+                emailField.value = await window.NoCommentCrypto.encryptEmail(emailField.value);
+            } catch (err) {
+                console.error('Email encryption failed:', err);
+                say('Sorry, your email could not be encrypted, so the comment was not sent. Please reload the page and try again.');
+                busy = false;
+                submitBtn.disabled = false;
+                return;
             }
-            
-            /* If all anti-spam checks pass, proceed with email encryption */
-            if (isValid) {
-                try {
-                    /* Get the email field */
-                    const emailField = form.querySelector('input[name="fields[email]"]');
-                    if (emailField && emailField.value && publicKey) {
-                        console.log('Encrypting email...');
-                        /* Encrypt the email */
-                        const encryptedBase64 = await encryptEmail(emailField.value, publicKey);
-                        /* Replace the email value with the encrypted version */
-                        emailField.value = encryptedBase64;
-                        console.log('Email encrypted successfully');
-                    }
-                    
-                    /* Submit the form */
-                    console.log('All checks passed, submitting form');
-                    form.submit();
-                } catch (error) {
-                    console.error('Error during form processing:', error);
-                    /* If there's an error, still submit the form */
-                    form.submit();
-                }
-            }
+
+            /* 5. submit (programmatic submit does not fire this handler again) */
+            form.submit();
         });
-        
-        /**
-         * Convert PEM format public key to a CryptoKey object
-         */
-        async function importPublicKey(pem) {
-            /* Remove header, footer, and newlines to get the base64 encoded key */
-            const pemContents = pem.replace(/(-----BEGIN PUBLIC KEY-----|-----END PUBLIC KEY-----)/g, '')
-                                  .replace(/\s/g, '');
-            
-            /* Convert base64 to ArrayBuffer */
-            const binaryDer = base64ToArrayBuffer(pemContents);
-            
-            /* Import the key */
-            return window.crypto.subtle.importKey(
-                'spki',
-                binaryDer,
-                {
-                    name: 'RSA-OAEP',
-                    hash: { name: 'SHA-256' }
-                },
-                false, /* not extractable */
-                ['encrypt'] /* can only be used for encryption */
-            );
-        }
-
-        /**
-         * Convert base64 string to ArrayBuffer
-         */
-        function base64ToArrayBuffer(base64) {
-            const binaryString = window.atob(base64);
-            const bytes = new Uint8Array(binaryString.length);
-            for (let i = 0; i < binaryString.length; i++) {
-                bytes[i] = binaryString.charCodeAt(i);
-            }
-            return bytes.buffer;
-        }
-
-        /**
-         * Encrypt email using RSA-OAEP
-         */
-        async function encryptEmail(email, publicKey) {
-            /* Convert email string to ArrayBuffer */
-            const encoder = new TextEncoder();
-            const data = encoder.encode(email);
-            
-            /* Encrypt the data */
-            const encryptedData = await window.crypto.subtle.encrypt(
-                {
-                    name: 'RSA-OAEP'
-                },
-                publicKey,
-                data
-            );
-            
-            /* Convert encrypted ArrayBuffer to base64 string */
-            return arrayBufferToBase64(encryptedData);
-        }
-
-        /**
-         * Convert ArrayBuffer to base64 string
-         */
-        function arrayBufferToBase64(buffer) {
-            const bytes = new Uint8Array(buffer);
-            let binary = '';
-            for (let i = 0; i < bytes.byteLength; i++) {
-                binary += String.fromCharCode(bytes[i]);
-            }
-            return window.btoa(binary);
-        }
     });
     </script>
 {% endif %}
@@ -276,8 +177,12 @@ vkWLihGtrHqVRreErdFKlj0CAwEAAQ==
 {% if site.data.comments[page.slug] %}
   <h2>Comments</h2>
   <div>
+    {% assign all_comments = "" | split: "" %}
     {% for comment_entry in site.data.comments[page.slug] %}
-    {% assign comment = comment_entry[1] %}
+      {% assign all_comments = all_comments | push: comment_entry[1] %}
+    {% endfor %}
+    {% assign sorted_comments = all_comments | sort: "date" %}
+    {% for comment in sorted_comments %}
       <div>
         {{comment.date | date: "%Y-%m-%d"}} {{comment.name | strip_html}}
         <br />

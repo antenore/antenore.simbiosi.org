@@ -32,7 +32,8 @@
     text-decoration: none;
     color: var(--accent);
 
-    &:hover {
+    &:hover,
+    &:focus {
       text-decoration: underline;
     }
   }
@@ -43,6 +44,8 @@
 .theme-switcher-container {
   display: flex;
   justify-content: flex-end;
+  align-items: center;
+  min-height: 5rem;
   margin: var(--space-2) 0;
   padding: 0 var(--space-1);
 }
@@ -78,26 +81,26 @@
   position: relative;
   display: inline-block;
   width: 44px;
-  height: 22px;
+  height: 24px;
+  min-width: 44px;
+  min-height: 24px;
   margin: 0 var(--space-1);
-
-  input {
-    opacity: 0;
-    width: 0;
-    height: 0;
-  }
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
 }
 
 .slider {
   position: absolute;
-  cursor: pointer;
   top: 0;
   left: 0;
   right: 0;
   bottom: 0;
   background-color: var(--background);
+  border: 1px solid var(--text-light);
   transition: all 0.3s ease;
-  border-radius: 22px;
+  border-radius: 24px;
   box-shadow: inset 0 0 2px rgba(0,0,0,0.2);
 
   &::before {
@@ -106,7 +109,7 @@
     height: 18px;
     width: 18px;
     left: 2px;
-    bottom: 2px;
+    top: 1px;
     background-color: var(--accent-color);
     border-radius: 50%;
     transition: all 0.3s ease;
@@ -114,19 +117,15 @@
   }
 }
 
-input:checked + .slider {
+.theme-switch[aria-checked="true"] .slider {
   background-color: rgba(61, 128, 185, 0.3);
 
   &::before {
-    transform: translateX(22px);
+    transform: translateX(18px);
   }
 }
 
-input:focus + .slider {
-  box-shadow: 0 0 0 2px rgba(61, 128, 185, 0.3);
-}
-
-.theme-switch:focus-within .slider {
+.theme-switch:focus-visible .slider {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
@@ -224,7 +223,7 @@ a:hover .simple-icon {
 .social-share {
   margin: var(--space-3) 0;
 
-  h4 {
+  .share-title {
     margin-bottom: var(--space-2);
     font-size: 1.6rem;
     color: var(--text-main);
@@ -242,7 +241,8 @@ a:hover .simple-icon {
       margin-bottom: var(--space-1);
     }
 
-    a {
+    a,
+    button {
       display: inline-flex;
       align-items: center;
       padding: var(--space-1) var(--space-2);
@@ -252,6 +252,9 @@ a:hover .simple-icon {
       border-radius: var(--border-radius);
       background-color: var(--background-alt);
       box-shadow: var(--elevation-1);
+      font: inherit;
+      border: 0;
+      cursor: pointer;
 
       &:hover,
       &:focus {
@@ -302,8 +305,17 @@ a:hover .simple-icon {
   padding: 10px 20px;
   border-radius: var(--border-radius);
   z-index: 1000;
-  opacity: 1;
+  opacity: 0;
+  pointer-events: none;
   transition: opacity 0.5s ease;
+
+  &.is-visible {
+    opacity: 1;
+  }
+
+  &:empty {
+    display: none;
+  }
 }
 
 .dark-theme .copy-notification {
@@ -324,7 +336,7 @@ a:hover .simple-icon {
 .support-content {
   text-align: center;
 
-  h4 {
+  .support-title {
     margin-bottom: var(--space-2);
     color: var(--text-main);
     font-size: 2rem;
@@ -370,30 +382,38 @@ a:hover .simple-icon {
   }
 }
 
-.more-options-button {
-  background-color: var(--accent-color);
+.more-options-button,
+.codeium-button {
+  background-color: var(--button-bg);
+  color: #FFFFFF;
+}
+
+// .content a sets colour at higher specificity, so repeat under .content
+.content .more-options-button,
+.content .codeium-button {
   color: #FFFFFF;
 
   &:hover,
   &:focus {
-    background-color: var(--accent);
+    background-color: var(--button-bg-hover);
     color: #FFFFFF;
   }
 }
 
-.dark-theme .more-options-button {
-  background-color: var(--accent-color);
+.more-options-button:hover,
+.more-options-button:focus,
+.codeium-button:hover,
+.codeium-button:focus {
+  background-color: var(--button-bg-hover);
   color: #FFFFFF;
-
-  &:hover,
-  &:focus {
-    background-color: #2A6A9E;
-    color: #FFFFFF;
-  }
 }
 
 .coffee-button {
   background-color: #FFDD00;
+  color: #1a1a00;
+}
+
+.content .coffee-button {
   color: #1a1a00;
 
   &:hover,
@@ -401,6 +421,12 @@ a:hover .simple-icon {
     background-color: #E5C700;
     color: #1a1a00;
   }
+}
+
+.coffee-button:hover,
+.coffee-button:focus {
+  background-color: #E5C700;
+  color: #1a1a00;
 }
 
 @media (max-width: 480px) {
@@ -426,7 +452,7 @@ a:hover .simple-icon {
     flex: 1 1 240px;
     max-width: 320px;
     padding: var(--space-1) var(--space-2);
-    border: 1px solid var(--border);
+    border: 1px solid var(--border-input);
     border-radius: var(--border-radius);
     background-color: var(--background);
     color: var(--text-main);
@@ -496,15 +522,6 @@ a:hover .simple-icon {
 
   p {
     color: var(--primary);
-  }
-}
-
-.codeium-button {
-  background-color: var(--accent-color);
-  color: var(--background);
-
-  &:hover {
-    background-color: var(--accent-hover);
   }
 }
 
@@ -708,6 +725,7 @@ a:hover .simple-icon {
 
     .name {
       margin: 0 0 var(--space-1);
+      font-size: 1.8rem;
     }
 
     .bio {
@@ -751,7 +769,7 @@ a:hover .simple-icon {
     width: 100%;
     padding: var(--space-1);
     margin-bottom: var(--space-2);
-    border: 1px solid var(--border);
+    border: 1px solid var(--border-input);
     border-radius: var(--border-radius);
     background-color: var(--background);
     color: var(--text-main);
@@ -765,7 +783,7 @@ a:hover .simple-icon {
 
   button[type="submit"] {
     padding: var(--space-1) var(--space-3);
-    background-color: var(--accent);
+    background-color: var(--button-bg);
     color: white;
     border: none;
     border-radius: var(--border-radius);
@@ -773,7 +791,7 @@ a:hover .simple-icon {
     transition: background-color var(--transition-speed) ease;
 
     &:hover {
-      background-color: var(--accent-hover);
+      background-color: var(--button-bg-hover);
     }
   }
 

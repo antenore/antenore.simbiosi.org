@@ -1,19 +1,19 @@
-<div class="header-wrapper">
+<header class="header-wrapper">
     {% include theme-switcher.html %}
-    <header class="header animated" role="banner">
+    <div class="header animated">
         {% if site.about %}
-            <a class="link" href="{{ site.url }}/about" aria-label="About {{ site.name }}">
-                <img class="selfie" alt="{{ site.name }}" src="{% if site.external-image %}{{ site.picture }}{% else %}{{ site.url }}/{{ site.picture }}{% endif %}" />
+            <a class="link" href="{{ site.url }}/about/" aria-label="About {{ site.name }}">
+                <img class="selfie" width="140" height="140" fetchpriority="high" alt="{{ site.name }}" src="{% if site.external-image %}{{ site.picture }}{% else %}{{ site.url }}/{{ site.picture }}{% endif %}" />
             </a>
         {% else %}
             <span class="link">
-                <img class="selfie" alt="{{ site.name }}" src="{% if site.external-image %}{{ site.picture }}{% else %}{{ site.url }}/{{ site.picture }}{% endif %}" />
+                <img class="selfie" width="140" height="140" fetchpriority="high" alt="{{ site.name }}" src="{% if site.external-image %}{{ site.picture }}{% else %}{{ site.url }}/{{ site.picture }}{% endif %}" />
             </span>
         {% endif %}
 
         <div class="header-content">
-            <h1 class="title">{{ site.name }}</h1>
-            <h2 class="description">{{ site.bio }}</h2>
+            {% if page.url == "/" or include.page_has_h1 != true %}<h1 class="title">{{ site.name }}</h1>{% else %}<p class="title">{{ site.name }}</p>{% endif %}
+            <p class="description">{{ site.bio }}</p>
         </div>
-    </header>
-</div>
+    </div>
+</header>

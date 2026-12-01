@@ -26,7 +26,7 @@ tech_entities:
   - Amazon Athena
 original_research: false
 code_density: medium
-updated_date: 2026-12-01
+updated_date: 2026-12-21
 donation_context: "If this kept a renewal report honest, consider a small contribution."
 ---
 

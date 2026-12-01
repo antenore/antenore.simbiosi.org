@@ -2,10 +2,10 @@
 <div class="support-section">
     <div class="support-content">
         {% if page.donation_context %}
-        <h4>{{ page.donation_context_title | default: "Support This Work" }}</h4>
+        <h2 class="support-title">{{ page.donation_context_title | default: "Support This Work" }}</h2>
         <p>{{ page.donation_context }}</p>
         {% else %}
-        <h4>Independent Research, Freely Shared</h4>
+        <h2 class="support-title">Independent Research, Freely Shared</h2>
         {% if page.geo_word_count %}
         <p class="research-effort">This article contains {{ page.geo_word_count }} words of independent analysis based on publicly available data.</p>
         {% endif %}
@@ -13,10 +13,10 @@
         <p>Most readers scroll past. <strong>Less than 3% of readers contribute</strong> to keeping independent technical content free and accessible.</p>
         <div class="support-buttons">
             {% if site.support_url %}
-            <a href="{{ site.support_url }}" class="support-button more-options-button" aria-label="Support options">Support Options</a>
+            <a href="{{ site.support_url }}" class="support-button more-options-button">Support Options</a>
             {% endif %}
             {% if site.donation_url %}
-            <a href="{{ site.donation_url }}" class="support-button coffee-button" target="_blank" rel="noopener" aria-label="Buy me a coffee">Buy Me a Coffee</a>
+            <a href="{{ site.donation_url }}" class="support-button coffee-button" target="_blank" rel="noopener">Buy Me a Coffee</a>
             {% endif %}
         </div>
     </div>

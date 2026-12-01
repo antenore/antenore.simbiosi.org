@@ -87,7 +87,10 @@ pre {
 
 // Tables
 table {
-  width: 100%;
+  display: block;
+  overflow-x: auto;
+  max-width: 100%;
+  width: max-content;
   margin: var(--space-2) 0;
   font-size: 1.5rem;
 }

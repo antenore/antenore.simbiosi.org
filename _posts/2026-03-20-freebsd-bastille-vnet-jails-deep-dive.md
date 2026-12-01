@@ -288,8 +288,6 @@ The missing pieces were all around VNET networking. I still had to create the br
 
 Once that was in place, the two-jail setup behaved normally.
 
-Next up: [Pot + Nomad + Consul](/freebsd-pot-nomad-consul/). That setup shifts from local jail networking to scheduling and service-to-service plumbing.
-
 ---
 
 **Sources and references:**

@@ -1,52 +1,29 @@
-document.addEventListener('DOMContentLoaded', function() {
-  /* DOM elements */
-  const themeToggle = document.getElementById('checkbox');
-  if (!themeToggle) return;
+/* Theme switcher. The inline script in <head> applies the initial theme
+   (stored choice, else the OS preference) without flicker; this script only
+   syncs the switch state and stores a choice on an explicit user toggle. */
+(function() {
+  var toggle = document.getElementById('theme-toggle');
+  if (!toggle) return;
 
-  try {
-    /* Check for saved theme preference and set checkbox state */
-    const savedTheme = localStorage.getItem('theme');
-    
-    /* Set checkbox state based on current theme */
-    if (savedTheme === 'dark') {
-      themeToggle.checked = true;
-    } else {
-      themeToggle.checked = false;
-    }
+  var root = document.documentElement;
 
-    /* Toggle theme when the checkbox is clicked */
-    themeToggle.addEventListener('change', function() {
-      try {
-        if (this.checked) {
-          document.documentElement.classList.add('dark-theme');
-          document.documentElement.classList.remove('light-theme');
-          localStorage.setItem('theme', 'dark');
-        } else {
-          document.documentElement.classList.remove('dark-theme');
-          document.documentElement.classList.add('light-theme');
-          localStorage.setItem('theme', 'light');
-        }
-      } catch (e) {
-        /* Handle case where localStorage is not available */
-        if (this.checked) {
-          document.documentElement.classList.add('dark-theme');
-          document.documentElement.classList.remove('light-theme');
-        } else {
-          document.documentElement.classList.remove('dark-theme');
-          document.documentElement.classList.add('light-theme');
-        }
-      }
-    });
-  } catch (e) {
-    /* If localStorage is not available, just set up the toggle without persistence */
-    themeToggle.addEventListener('change', function() {
-      if (this.checked) {
-        document.documentElement.classList.add('dark-theme');
-        document.documentElement.classList.remove('light-theme');
-      } else {
-        document.documentElement.classList.remove('dark-theme');
-        document.documentElement.classList.add('light-theme');
-      }
-    });
+  function isDark() {
+    if (root.classList.contains('dark-theme')) return true;
+    if (root.classList.contains('light-theme')) return false;
+    return window.matchMedia('(prefers-color-scheme: dark)').matches;
   }
-});
+
+  toggle.setAttribute('aria-checked', isDark() ? 'true' : 'false');
+
+  toggle.addEventListener('click', function() {
+    var dark = !isDark();
+    root.classList.toggle('dark-theme', dark);
+    root.classList.toggle('light-theme', !dark);
+    toggle.setAttribute('aria-checked', dark ? 'true' : 'false');
+    try {
+      localStorage.setItem('theme', dark ? 'dark' : 'light');
+    } catch (e) {
+      /* Storage unavailable: the choice applies for this page only */
+    }
+  });
+})();

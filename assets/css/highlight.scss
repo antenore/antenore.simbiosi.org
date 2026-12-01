@@ -2,39 +2,39 @@
 //
 // Uses CSS custom properties so both .dark-theme class and
 // prefers-color-scheme media query get the right palette.
-// All contrast ratios verified against respective --code-bg values.
+// Contrast ratios (WCAG, computed) are noted per token against --code-bg.
 
 // ── Light palette (default) ──
 // Code background: #F5F5F5
 :root {
-  --hl-comment:    #6a737d;  // 4.7:1 on #F5F5F5
-  --hl-keyword:    #d73a49;  // 5.5:1
-  --hl-keyword-type: #6f42c1; // 6.1:1
+  --hl-comment:    #5a626b;  // 5.7:1 on #F5F5F5
+  --hl-keyword:    #b31d28;  // 6.2:1
+  --hl-keyword-type: #6f42c1; // 6.0:1
   --hl-operator:   #24292e;  // 13.5:1
-  --hl-string:     #032f62;  // 11.8:1
-  --hl-string-regex: #22863a; // 4.6:1
-  --hl-string-symbol: #8b2252; // 6.8:1
-  --hl-number:     #005cc5;  // 7.0:1
-  --hl-function:   #6f42c1;  // 6.1:1
-  --hl-tag:        #22863a;  // 4.6:1
-  --hl-attribute:  #005cc5;  // 7.0:1
-  --hl-builtin:    #005cc5;  // 7.0:1
-  --hl-builtin-pseudo: #6a737d; // 4.7:1
-  --hl-class:      #6f42c1;  // 6.1:1
-  --hl-constant:   #005cc5;  // 7.0:1
-  --hl-variable:   #e36209;  // 4.6:1
-  --hl-entity:     #6f42c1;  // 6.1:1
-  --hl-exception:  #d73a49;  // 5.5:1
-  --hl-namespace:  #6f42c1;  // 6.1:1
-  --hl-prompt:     #555555;  // 5.9:1
+  --hl-string:     #032f62;  // 12.1:1
+  --hl-string-regex: #1a7f37; // 4.7:1
+  --hl-string-symbol: #8b2252; // 7.9:1
+  --hl-number:     #005cc5;  // 5.8:1
+  --hl-function:   #6f42c1;  // 6.0:1
+  --hl-tag:        #1a7f37;  // 4.7:1
+  --hl-attribute:  #005cc5;  // 5.8:1
+  --hl-builtin:    #005cc5;  // 5.8:1
+  --hl-builtin-pseudo: #5a626b; // 5.7:1
+  --hl-class:      #6f42c1;  // 6.0:1
+  --hl-constant:   #005cc5;  // 5.8:1
+  --hl-variable:   #b34700;  // 5.0:1
+  --hl-entity:     #6f42c1;  // 6.0:1
+  --hl-exception:  #b31d28;  // 6.2:1
+  --hl-namespace:  #6f42c1;  // 6.0:1
+  --hl-prompt:     #555555;  // 6.8:1
   --hl-deleted-fg: #b31d28;
   --hl-deleted-bg: #ffeef0;
-  --hl-inserted-fg: #22863a;
+  --hl-inserted-fg: #1a7f37;
   --hl-inserted-bg: #f0fff4;
   --hl-error:      #b31d28;
   --hl-heading:    #005cc5;
-  --hl-subheading: #6a737d;
-  --hl-output:     #6a737d;
+  --hl-subheading: #5a626b;
+  --hl-output:     #5a626b;
   --hl-traceback:  #b31d28;
   --hl-whitespace: #bbbbbb;
 }
@@ -45,24 +45,24 @@
 
 @mixin dark-highlight-vars {
   --hl-comment:    #6a9955;  // 5.0:1 on #1e1e1e
-  --hl-keyword:    #c586c0;  // 5.6:1
-  --hl-keyword-type: #4ec9b0; // 8.1:1
-  --hl-operator:   #d4d4d4;  // 11.1:1
-  --hl-string:     #ce9178;  // 5.8:1
-  --hl-string-regex: #d16969; // 4.6:1
-  --hl-string-symbol: #b5cea8; // 9.0:1
-  --hl-number:     #b5cea8;  // 9.0:1
-  --hl-function:   #dcdcaa;  // 10.5:1
-  --hl-tag:        #569cd6;  // 5.2:1
-  --hl-attribute:  #9cdcfe;  // 9.5:1
-  --hl-builtin:    #4ec9b0;  // 8.1:1
+  --hl-keyword:    #c586c0;  // 6.0:1
+  --hl-keyword-type: #4ec9b0; // 8.2:1
+  --hl-operator:   #d4d4d4;  // 11.3:1
+  --hl-string:     #ce9178;  // 6.3:1
+  --hl-string-regex: #d16969; // 4.7:1
+  --hl-string-symbol: #b5cea8; // 9.8:1
+  --hl-number:     #b5cea8;  // 9.8:1
+  --hl-function:   #dcdcaa;  // 11.8:1
+  --hl-tag:        #569cd6;  // 5.7:1
+  --hl-attribute:  #9cdcfe;  // 11.2:1
+  --hl-builtin:    #4ec9b0;  // 8.2:1
   --hl-builtin-pseudo: #858585; // 4.5:1
-  --hl-class:      #4ec9b0;  // 8.1:1
-  --hl-constant:   #4fc1ff;  // 8.5:1
-  --hl-variable:   #9cdcfe;  // 9.5:1
-  --hl-entity:     #c586c0;  // 5.6:1
-  --hl-exception:  #f44747;  // 4.8:1
-  --hl-namespace:  #4ec9b0;  // 8.1:1
+  --hl-class:      #4ec9b0;  // 8.2:1
+  --hl-constant:   #4fc1ff;  // 8.3:1
+  --hl-variable:   #9cdcfe;  // 11.2:1
+  --hl-entity:     #c586c0;  // 6.0:1
+  --hl-exception:  #f44747;  // 4.6:1
+  --hl-namespace:  #4ec9b0;  // 8.2:1
   --hl-prompt:     #858585;  // 4.5:1
   --hl-deleted-fg: #f44747;
   --hl-deleted-bg: #3c1f1e;

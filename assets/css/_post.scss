@@ -48,6 +48,8 @@
 
   .item {
     display: inline-block;
+    min-height: 24px;
+    min-width: 24px;
     padding: 0.2rem 0.8rem;
     margin: 0.2rem;
     background-color: var(--background-alt);
@@ -64,6 +66,15 @@
       border-color: var(--accent);
     }
   }
+}
+
+// Tag chips (tag cloud on /tags/)
+.list > a.item {
+  display: inline-block;
+  min-height: 24px;
+  min-width: 24px;
+  padding: 0.2rem 0.8rem;
+  margin: 0.2rem;
 }
 
 // Date display
@@ -112,8 +123,9 @@
   padding-top: var(--space-2);
   border-top: 1px solid var(--border);
 
-  h4 {
+  .related-title {
     margin-bottom: var(--space-1);
+    font-size: 1.8rem;
   }
 
   ul {

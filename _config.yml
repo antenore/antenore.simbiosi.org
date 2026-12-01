@@ -1,9 +1,10 @@
 # main text of home
 name: Antenore Gatta
-bio: A proud and busy Hacker, Father and Kyndrol.
+title: Antenore Gatta
+bio: A proud and busy Hacker, Father and Kyndryl.
 
 # twitter summary info
-description: A blog about technology and stuff related
+description: Notes from a site reliability engineer on AWS, FinOps, FreeBSD and open source, written after real work.
 
 # if it's an external image, update below for true
 # better with square images
@@ -67,7 +68,7 @@ email: antenore@simbiosi.org
 authors:
   antenore:
     name: Antenore Gatta
-    bio: A proud and busy Hacker, Father and Kyndrol
+    bio: A proud and busy Hacker, Father and Kyndryl
     external-image: false
     picture: assets/images/Antenore.webp
     twitter: agatta
@@ -126,6 +127,11 @@ defaults:
     values:
       # Default social preview image for Open Graph and Twitter cards.
       image: /assets/images/Antenore.webp
+  - scope:
+      path: "assets"
+    values:
+      # Redirect stubs such as /assets/css/ and /assets/js/ stay out of the sitemap.
+      sitemap: false
 
 plugins:
   - jekyll-seo-tag
@@ -194,12 +200,33 @@ exclude:
     "_backups",
     "_reports",
     "_scripts",
-    "_distro"
+    "_distro",
+    "CLAUDE.md",
+    "AGENTS.md",
+    "ctags",
+    "docs",
+    "scripts",
+    "node_modules",
+    "package.json",
+    "package-lock.json",
+    "freebsd-vm-journal.md",
+    "freebsd-test-sessions",
+    "Rakefile",
+    "travis.sh",
+    "styles.css",
+    "aria_policy.yml",
+    "frontmatter.json",
+    "compound-lifts-data.json",
+    "assets/data/exercise-update-plan.md"
   ]
+
+# Dates in posts, feed and JSON-LD use this zone on every machine (CI runs in UTC).
+timezone: Europe/Zurich
 
 sass:
   sass_dir: assets/css
   style: compressed # You can use expanded for debugging
+  sourcemap: never
 
 markdown: kramdown
 highlighter: rouge

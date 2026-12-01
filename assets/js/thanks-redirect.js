@@ -1,21 +1,15 @@
+/* Point the "Back to the post" link at the page the comment was posted from. */
 document.addEventListener('DOMContentLoaded', function() {
-  let seconds = 5;
-  const countdownElement = document.getElementById('countdown');
-  
-  /* Get the 'from' parameter from the URL query string */
-  const urlParams = new URLSearchParams(window.location.search);
-  const fromUrl = urlParams.get('from');
-  const targetUrl = fromUrl ? (window.location.origin + fromUrl) : (document.referrer || site_url);
-  
-  /* Set up countdown interval */
-  const interval = setInterval(function() {
-    seconds--;
-    countdownElement.textContent = seconds;
-    
-    /* Redirect when countdown reaches zero */
-    if (seconds <= 0) {
-      clearInterval(interval);
-      window.location.href = targetUrl;
-    }
-  }, 1000);
+  const link = document.getElementById('back-link');
+  if (!link) return;
+
+  /* Only same-origin paths from the 'from' parameter are accepted */
+  const fromUrl = new URLSearchParams(window.location.search).get('from');
+  if (fromUrl && fromUrl.charAt(0) === '/' && fromUrl.charAt(1) !== '/' && fromUrl.charAt(1) !== '\\') {
+    link.href = window.location.origin + fromUrl;
+  } else if (document.referrer) {
+    link.href = document.referrer;
+  } else if (typeof site_url !== 'undefined') {
+    link.href = site_url;
+  }
 });

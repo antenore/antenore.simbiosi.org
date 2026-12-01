@@ -35,7 +35,8 @@ pages:
     - if: $CI_COMMIT_REF_NAME == $CI_DEFAULT_BRANCH
 
 promote:
-  stage: deploy
+  # .post runs after the deploy stage, so the toot never links a page that is not live yet.
+  stage: .post
   before_script: []
   variables:
     TZ: "Europe/Zurich"

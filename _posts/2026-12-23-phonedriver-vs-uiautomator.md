@@ -27,7 +27,7 @@ tech_entities:
   - Model Context Protocol
 original_research: true
 code_density: low
-updated_date: 2026-12-01
+updated_date: 2026-12-23
 donation_context: "If phonedriver saves you time, its author has said help with costs matters more than help with time."
 ---
 

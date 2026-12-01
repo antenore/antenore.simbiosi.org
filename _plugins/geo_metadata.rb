@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require 'json'
+require 'time'
 require 'fileutils'
 
 module GeoMetadata
@@ -22,6 +23,54 @@ module GeoMetadata
 
     title = document.data['title'].to_s
     title.empty? ? content : "# #{title}\n\n#{content}"
+  end
+
+  # Front matter dates can be Date, Time or String ("2026-11-30" in quotes, or a
+  # leftover template placeholder). Return a Time, or nil when unparseable.
+  def self.to_time(value)
+    return nil if value.nil?
+    return value if value.is_a?(Time)
+    return value.to_time if value.respond_to?(:to_time) && !value.is_a?(String)
+
+    Time.parse(value.to_s)
+  rescue ArgumentError, TypeError
+    nil
+  end
+
+  # updated_date only counts when it is later than the publish date.
+  def self.modified_time(document)
+    published = to_time(document.data['date'])
+    updated = to_time(document.data['updated_date']) || to_time(document.data['last_modified_at'])
+    return published if updated.nil?
+    return updated if published.nil?
+
+    updated.to_date > published.to_date ? updated : published
+  end
+
+  # JSON for an inline <script>: a "</script>" in front matter must not close the tag.
+  def self.script_json(data)
+    JSON.generate(data).gsub('</', '<\\/')
+  end
+
+  # Tags that differ only in case or punctuation ("AWS"/"aws", "AI agents"/"ai-agents")
+  # map to the same /tags/<slug>/ archive and overwrite each other. Rewrite every
+  # variant to the most used spelling before jekyll-archives runs (priority :normal).
+  class TagNormalizer < Jekyll::Generator
+    priority :highest
+
+    def generate(site)
+      counts = Hash.new { |h, k| h[k] = Hash.new(0) }
+      site.posts.docs.each do |post|
+        Array(post.data['tags']).each { |t| counts[Jekyll::Utils.slugify(t.to_s)][t.to_s] += 1 }
+      end
+      canonical = counts.transform_values { |spellings| spellings.max_by { |name, n| [n, name] }.first }
+
+      site.posts.docs.each do |post|
+        next unless post.data['tags'].is_a?(Array)
+
+        post.data['tags'] = post.data['tags'].map { |t| canonical[Jekyll::Utils.slugify(t.to_s)] || t }.uniq
+      end
+    end
   end
 
   # Component A: Pre-calculate GEO metrics for each post
@@ -47,6 +96,13 @@ module GeoMetadata
         post.data['geo_word_count'] = word_count
         post.data['geo_tech_density'] = tech_density
         post.data['geo_markdown_source'] = GeoMetadata.markdown_source(post)
+
+        # Let jekyll-seo-tag and jekyll-sitemap see a real update date.
+        modified = GeoMetadata.modified_time(post)
+        published = GeoMetadata.to_time(post.data['date'])
+        if modified && published && modified.to_date > published.to_date
+          post.data['last_modified_at'] ||= modified
+        end
       end
     end
   end
@@ -95,8 +151,8 @@ module GeoMetadata
         '@id' => canonical,
         'headline' => document.data['title'],
         'author' => author,
-        'datePublished' => document.data['date']&.iso8601,
-        'dateModified' => (document.data['updated_date'] || document.data['last_modified_at'] || document.data['date'])&.iso8601,
+        'datePublished' => GeoMetadata.to_time(document.data['date'])&.iso8601,
+        'dateModified' => GeoMetadata.modified_time(document)&.iso8601,
         'keywords' => keywords.join(', '),
         'isPartOf' => {
           '@type' => 'WebSite',
@@ -113,7 +169,7 @@ module GeoMetadata
         jsonld['creativeWorkStatus'] = 'Original Research'
       end
 
-      tag = "<script type=\"application/ld+json\">#{JSON.generate(jsonld)}</script>"
+      tag = "<script type=\"application/ld+json\">#{GeoMetadata.script_json(jsonld)}</script>"
       document.output = document.output.sub('</head>', "#{tag}\n</head>")
     end
   end
@@ -155,7 +211,7 @@ module GeoMetadata
         'mainEntity' => person
       }
 
-      tag = "<script type=\"application/ld+json\">#{JSON.generate(jsonld)}</script>"
+      tag = "<script type=\"application/ld+json\">#{GeoMetadata.script_json(jsonld)}</script>"
       page.output = page.output.sub('</head>', "#{tag}\n</head>")
     end
   end
@@ -252,4 +308,12 @@ end
 # Register the hook for Markdown mirrors (after the site is written)
 Jekyll::Hooks.register :site, :post_write do |site|
   GeoMetadata::MarkdownMirrorWriter.write(site)
+end
+
+# jekyll-archives pages (/tags/<tag>/) get no front-matter defaults, so they had
+# no og:image. Give them the site default image.
+Jekyll::Hooks.register :pages, :pre_render do |page|
+  next unless defined?(Jekyll::Archives::Archive) && page.is_a?(Jekyll::Archives::Archive)
+
+  page.data['image'] ||= page.site.config['default_img']
 end

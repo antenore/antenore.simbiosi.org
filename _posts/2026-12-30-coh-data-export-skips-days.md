@@ -25,7 +25,7 @@ tech_entities:
   - Amazon Athena
 original_research: false
 code_density: low
-updated_date: 2026-12-01
+updated_date: 2026-12-30
 donation_context: "If this explains a hole in your history table, consider a small contribution."
 ---
 

@@ -1,5 +1,6 @@
 ---
 title: About
+description: "Antenore Gatta: site reliability engineer at Kyndryl, former Remmina lead maintainer (2014-2023), open source sustainability advocate."
 layout: page
 person: true
 permalink: /about/
