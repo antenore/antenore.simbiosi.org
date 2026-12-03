@@ -2,6 +2,7 @@
 title: "Fixing Broken ACPI DSDT Tables on Linux"
 layout: post
 date: 2026-04-14 10:00:00 +0200
+updated_date: 2026-12-03
 tags:
     - ACPI
     - DSDT
@@ -37,6 +38,8 @@ code_density: high
 donation_context: "Debugging ACPI tables is the kind of work that takes hours to figure out and minutes to apply. If this guide saved you that time, consider supporting the blog."
 donation_context_title: "If This Helped"
 ---
+
+> **Update (3 December 2026):** enaix linked this guide from a [write-up on a Steam Deck battery](https://enaix.github.io/2025/06/03/acpi-conspiracy.html) that Linux cannot reach, because the firmware tables lack what the kernel driver looks for. I added a note on that case under [When this still matters](#when-this-still-matters).
 
 In 2005 I ran into a broken DSDT on an HP Omnibook XE3 GF laptop. The BIOS advertised ACPI support, but Linux could not use it properly, and I ended up patching the table myself. This post was originally written in Italian as documentation of that work. It has been updated with current tooling.
 
@@ -191,6 +194,8 @@ A DSDT override is worth taking on when the problem is clearly in the firmware r
 - Fans running at full speed regardless of thermal input
 - Battery or AC state reported incorrectly
 - Devices not appearing in the ACPI enumeration at all
+
+The last case does not always come with a compiler error. enaix's [write-up on reviving a Steam Deck battery](https://enaix.github.io/2025/06/03/acpi-conspiracy.html) describes one. The smart battery controller sits on an SMBus behind the embedded controller, and the Linux `sbshc` driver looks for an ACPI device with HID `ACPI0001` or `ACPI0005` and an `_EC` method to reach it. The Deck's tables expose neither, so the driver has nothing to bind to. enaix also argues that the ACPI specification itself leaves this mechanism undefined, which shifts part of the blame from the vendor to the standard.
 
 The modern debugging tools are more usable than what was available in 2005:
 
