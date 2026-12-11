@@ -44,3 +44,16 @@ promote:
     - ruby _scripts/promote.rb
   rules:
     - if: '$CI_PIPELINE_SOURCE == "schedule"'
+
+linkedin:
+  # Same gate as promote: after the deploy, scheduled pipeline only. Text post from
+  # _distro/<slug>.md, link in the first comment. Needs LINKEDIN_ACCESS_TOKEN (masked,
+  # expires every 60 days) and optionally LINKEDIN_AUTHOR_URN.
+  stage: .post
+  before_script: []
+  variables:
+    TZ: "Europe/Zurich"
+  script:
+    - ruby _scripts/linkedin.rb
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "schedule"'

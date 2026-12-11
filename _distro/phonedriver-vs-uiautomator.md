@@ -1,6 +1,6 @@
 # Distribution Template: phonedriver reads an Android screen in 9 ms, uiautomator takes 2 seconds
 
-**Source**: 2026-12-23-phonedriver-vs-uiautomator.md
+**Source**: 2027-01-05-phonedriver-vs-uiautomator.md
 **Words**: ~550 | **Code blocks**: 0 (1 table) | **Tone**: measured review of a young OSS project
 **Original research**: Yes (benchmark on an independent setup)
 **Priority**: high

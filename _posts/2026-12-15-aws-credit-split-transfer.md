@@ -25,7 +25,7 @@ tech_entities:
   - boto3
 original_research: false
 code_density: low
-updated_date: 2026-12-28
+updated_date: 2026-12-15
 donation_context: "If this saved you a support case, consider a small contribution."
 ---
 

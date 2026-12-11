@@ -1,6 +1,6 @@
 # Distribution Template: Azure FOCUS exports count each reservation twice
 
-**Source**: 2026-12-21-azure-focus-reservations-counted-twice.md
+**Source**: 2026-12-22-azure-focus-reservations-counted-twice.md
 **Words**: ~330 | **Code blocks**: 2 | **Tone**: practitioner gotcha
 **Original research**: No
 **Priority**: low

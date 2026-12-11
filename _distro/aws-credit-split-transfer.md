@@ -1,6 +1,6 @@
 # Distribution Template: Splitting an AWS credit across accounts
 
-**Source**: 2026-12-28-aws-credit-split-transfer.md
+**Source**: 2026-12-15-aws-credit-split-transfer.md
 **Words**: ~520 | **Code blocks**: 0 | **Tone**: practitioner report on a new AWS feature
 **Original research**: No (observations from one real run, labelled)
 **Priority**: high

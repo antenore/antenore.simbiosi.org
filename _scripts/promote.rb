@@ -13,45 +13,14 @@
 #   PROMOTE_DRY_RUN=1            print what would be posted, post nothing
 #   PROMOTE_FORCE=1              skip the "already promoted" check for a re-post
 
-require 'yaml'
+require_relative 'post_source'
 require 'net/http'
 require 'uri'
-require 'date'
 require 'json'
 
-POSTS_DIR = '_posts'
-CONFIG_FILE = '_config.yml'
 MAX_STATUS_CHARS = 500
 MAX_HASHTAGS = 4
 DRY_RUN = ENV['PROMOTE_DRY_RUN'] == '1'
-
-def load_yaml(path)
-  YAML.safe_load(File.read(path), permitted_classes: [Time, Date]) || {}
-end
-
-def parse_post(path)
-  raw = File.read(path)
-  match = raw.match(/\A---\s*\n(.*?)\n---\s*\n(.*)/m)
-  return nil unless match
-
-  front_matter = YAML.safe_load(match[1], permitted_classes: [Time, Date]) || {}
-  [front_matter, match[2]]
-end
-
-def effective_date(front_matter, path)
-  date = front_matter['date']
-  return date.to_date if date.respond_to?(:to_date)
-
-  match = File.basename(path).match(/\A(\d{4})-(\d{2})-(\d{2})-/)
-  Date.new(match[1].to_i, match[2].to_i, match[3].to_i) if match
-end
-
-def slug_for(front_matter, path)
-  permalink = front_matter['permalink'].to_s.sub(%r{\A/}, '').sub(%r{/\z}, '')
-  return permalink unless permalink.empty?
-
-  File.basename(path).sub(/\A\d{4}-\d{2}-\d{2}-/, '').sub(/\.md\z/, '')
-end
 
 def excerpt_for(front_matter, body)
   text = front_matter['excerpt'] || front_matter['description']
@@ -160,8 +129,7 @@ def main
     end
   end
 
-  config = load_yaml(CONFIG_FILE)
-  base_url = config['url'].to_s.sub(%r{/\z}, '')
+  base_url = site_base_url
   today = Date.today
   promoted = 0
   force_mode = ENV.key?('PROMOTE_SLUGS')
