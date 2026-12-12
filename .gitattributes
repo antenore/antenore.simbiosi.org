@@ -1,0 +1,2 @@
+# Line endings: LF everywhere, whatever the client OS (see .editorconfig).
+* text=auto eol=lf
