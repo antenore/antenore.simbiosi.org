@@ -1,0 +1,160 @@
+// /support/ page. Reuses .deal (coupon) and .sb-btn from _post-end.scss.
+
+.support-page {
+  padding-bottom: var(--space-3);
+}
+
+.sp-hero {
+  margin: var(--space-3) 0 var(--space-5);
+}
+
+.content .sp-title {
+  margin: 0 0 var(--space-1);
+  font-size: clamp(3.2rem, 2.4rem + 2.4vw, 4.8rem);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.content .sp-lede {
+  max-width: 62ch;
+  margin: 0;
+  font-size: 1.8rem;
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+
+.sp-section {
+  margin: 0 0 var(--space-5);
+}
+
+.content .sp-h2 {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin: 0 0 var(--space-1);
+  font-size: 2.6rem;
+
+  .icon {
+    width: 2.6rem;
+    height: 2.6rem;
+    color: var(--accent);
+  }
+}
+
+.content .sp-h3 {
+  margin: 0 0 0.4rem;
+  font-size: 1.8rem;
+}
+
+.content .sp-intro {
+  max-width: 62ch;
+  margin: 0 0 var(--space-3);
+}
+
+.content .sp-deals {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+// Large coupon variant
+.content .deal-large {
+  .deal-offer {
+    min-width: 12rem;
+    padding: 2rem;
+    font-size: 3.6rem;
+  }
+
+  .deal-unit {
+    font-size: 1.3rem;
+  }
+
+  .deal-text {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    padding: 1.6rem 2rem;
+  }
+
+  .deal-name {
+    font-size: 2rem;
+  }
+
+  .deal-long {
+    color: var(--text-main);
+  }
+}
+
+.content .sp-why {
+  margin: 0.8rem 0 0;
+  padding-left: 0.4rem;
+  font-size: 1.5rem;
+  font-style: italic;
+  color: var(--text-light);
+}
+
+.content .sp-note {
+  margin: var(--space-2) 0 0;
+  font-size: 1.3rem;
+  color: var(--text-light);
+}
+
+.sp-ways {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: var(--space-3) var(--space-4);
+}
+
+.sp-way {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+
+  p {
+    flex: 1;
+  }
+}
+
+.content .sp-list {
+  max-width: 66ch;
+  padding-left: var(--space-3);
+
+  li {
+    margin-bottom: var(--space-1);
+  }
+}
+
+.sp-giveback {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--space-3);
+  align-items: center;
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--border);
+
+  p {
+    margin: 0;
+  }
+}
+
+.sp-badge img {
+  display: block;
+  border-radius: 6px;
+}
+
+@media (max-width: 600px) {
+  .content .deal-large {
+    .deal-offer {
+      min-width: 9rem;
+      padding: 1.4rem;
+      font-size: 2.4rem;
+    }
+  }
+
+  .sp-giveback {
+    grid-template-columns: 1fr;
+  }
+}

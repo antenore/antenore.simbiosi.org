@@ -1,0 +1,77 @@
+{%- comment -%}
+  One line right under the post: comments, share, subscribe, next.
+  Each disclosure opens a panel just below the bar (assets/js/post-actions.js).
+  Without JS every panel is visible, so share links and subscribe still work.
+{%- endcomment -%}
+{%- assign comment_count = site.data.comments[page.slug] | size -%}
+{%- capture page_link -%}{{ site.url }}{{ page.url }}{%- endcapture -%}
+{%- assign link_enc = page_link | url_encode -%}
+{%- assign title_enc = page.title | url_encode -%}
+{%- capture share_items -%}
+<li><a class="pa-icon" href="https://www.linkedin.com/sharing/share-offsite/?url={{ link_enc }}" target="_blank" rel="noopener" aria-label="Share on LinkedIn" data-goatcounter-click="share-linkedin" data-goatcounter-title="Share: LinkedIn" title="LinkedIn">{% include icons/linkedin.svg %}<span class="pa-icon-label">LinkedIn</span></a></li>
+<li><a class="pa-icon" href="https://news.ycombinator.com/submitlink?u={{ link_enc }}&amp;t={{ title_enc }}" target="_blank" rel="noopener" aria-label="Share on Hacker News" data-goatcounter-click="share-hackernews" data-goatcounter-title="Share: Hacker News" title="Hacker News">{% include icons/ycombinator.svg %}<span class="pa-icon-label">Hacker News</span></a></li>
+<li><a class="pa-icon" href="https://www.reddit.com/submit?url={{ link_enc }}&amp;title={{ title_enc }}" target="_blank" rel="noopener" aria-label="Share on Reddit" data-goatcounter-click="share-reddit" data-goatcounter-title="Share: Reddit" title="Reddit">{% include icons/reddit.svg %}<span class="pa-icon-label">Reddit</span></a></li>
+<li><a class="pa-icon" href="https://bsky.app/intent/compose?text={{ title_enc }}%20{{ link_enc }}" target="_blank" rel="noopener" aria-label="Share on Bluesky" data-goatcounter-click="share-bluesky" data-goatcounter-title="Share: Bluesky" title="Bluesky">{% include icons/bluesky.svg %}<span class="pa-icon-label">Bluesky</span></a></li>
+<li><a class="pa-icon" href="https://x.com/intent/tweet?url={{ link_enc }}&amp;text={{ title_enc }}{% if site.twitter.username %}&amp;via={{ site.twitter.username }}{% endif %}" target="_blank" rel="noopener" aria-label="Share on X" data-goatcounter-click="share-x" data-goatcounter-title="Share: X" title="X">{% include icons/x.svg %}<span class="pa-icon-label">X</span></a></li>
+<li><a class="pa-icon" href="mailto:?subject={{ page.title | uri_escape }}&amp;body={{ link_enc }}" aria-label="Share by email" data-goatcounter-click="share-email" data-goatcounter-title="Share: email" title="Email">{% include icons/mail.svg %}<span class="pa-icon-label">Email</span></a></li>
+<li><a class="pa-icon js-copy-link" href="{{ page_link }}" aria-label="Copy link to this post" data-goatcounter-click="share-copy-link" data-goatcounter-title="Share: copy link" title="Copy link">{% include icons/link.svg %}<span class="pa-icon-label">Copy link</span></a></li>
+{%- endcapture -%}
+
+<section class="post-actions" aria-label="Comments, sharing and subscription">
+  <div class="pa-bar">
+    {% if site.no_comment_url %}
+    <button type="button" class="pa-btn" data-panel="comments" aria-controls="comments" aria-expanded="false" data-goatcounter-click="open-comments" data-goatcounter-title="Open comments">
+      {% include icons/comment.svg %}
+      <span>{% if comment_count > 0 %}{{ comment_count }} comment{% if comment_count != 1 %}s{% endif %}{% else %}Comment{% endif %}</span>
+    </button>
+    {% endif %}
+
+    <div class="pa-share">
+      <span class="pa-share-label" aria-hidden="true">Share</span>
+      <ul class="pa-share-icons" aria-label="Share this post">{{ share_items }}</ul>
+      <button type="button" class="pa-btn pa-share-toggle" data-panel="share-panel" aria-controls="share-panel" aria-expanded="false">
+        {% include icons/share.svg %}<span>Share</span>
+      </button>
+    </div>
+
+    <button type="button" class="pa-btn" data-panel="subscribe-panel" aria-controls="subscribe-panel" aria-expanded="false" data-goatcounter-click="open-subscribe" data-goatcounter-title="Open subscribe">
+      {% include icons/bell.svg %}<span>Subscribe</span>
+    </button>
+
+    {% if site.post-advance-links contains page.category %}
+      {% if page.next and page.next.hidden != true %}
+      <a class="pa-btn pa-next" href="{{ site.url }}{{ page.next.url }}" rel="next" title="{{ page.next.title | escape }}" data-goatcounter-click="nav-next" data-goatcounter-title="Next post (bar)">
+        <span>Next post</span>{% include icons/arrow-right.svg %}
+      </a>
+      {% elsif page.previous and page.previous.hidden != true %}
+      <a class="pa-btn pa-next" href="{{ site.url }}{{ page.previous.url }}" rel="prev" title="{{ page.previous.title | escape }}" data-goatcounter-click="nav-prev" data-goatcounter-title="Previous post (bar)">
+        {% include icons/arrow-left.svg %}<span>Previous post</span>
+      </a>
+      {% endif %}
+    {% endif %}
+  </div>
+
+  <div class="pa-panels">
+    {% if site.no_comment_url %}
+    <div class="pa-panel" id="comments" role="region" aria-label="Comments">
+      {% include comments.html %}
+    </div>
+    {% endif %}
+
+    <div class="pa-panel pa-panel-share" id="share-panel" role="region" aria-label="Share this post">
+      <ul class="pa-share-list">{{ share_items }}</ul>
+    </div>
+
+    <div class="pa-panel" id="subscribe-panel" role="region" aria-label="Subscribe">
+      <p class="pa-panel-lede">New posts by email, about once a week. Unsubscribe in one click.</p>
+      <form class="pa-subscribe" action="https://api.follow.it/subscription-form/bDFWdU9CQ0ZLSXUwUjgrcUdIdjNpMUllVVJiQm5va2djNXpyanpqS3c1ZlNPR2ZmRlFoR0pyU2xFMWpMTXBKV3dYYWl3dWx4RkU4WjVvV000OUhaQ21kZ0o2djNrRE9mZ3ovd0VXcHNzYnhTeWxiQTBSYktIU1R5S20ydFg0OGV8aEJtdUVZK0Y1eEE4KzRpb3J6ckNRZEdWMWdtbUErTjF4cC9ybHVJUkRsaz0=/8" method="post">
+        <label class="visually-hidden" for="pa-subscribe-email">Email address</label>
+        <input type="email" id="pa-subscribe-email" name="email" placeholder="you@example.com" autocomplete="email" required>
+        <button type="submit" class="pa-cta" data-goatcounter-click="subscribe-submit" data-goatcounter-title="Subscribe submitted">Subscribe</button>
+      </form>
+      <p class="pa-panel-note">Prefer a reader? <a href="{{ site.url }}/feed.xml">RSS feed</a>.</p>
+    </div>
+  </div>
+
+  <p class="pa-toast" role="status" aria-live="polite"></p>
+</section>

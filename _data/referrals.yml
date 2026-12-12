@@ -1,0 +1,24 @@
+# Referral links: shown in the end-of-post support block and on /support/.
+# Only products Antenore actually uses. Every entry is rendered with a
+# disclosure line and rel="sponsored". Order = display order.
+#
+# Fields:
+#   id        stable key (CSS hooks, analytics paths)
+#   name      product name as the reader knows it
+#   offer     amount shown big on the coupon stub ("$20")
+#   offer_unit  small word under the amount ("credit", "off")
+#   offer_long  one sentence on what the reader gets and when
+#   what      what the product is, in a few words
+#   why       why I use it: first person, true, specific
+#   url       the referral link
+#   featured  true = also shown in the compact block under every post
+
+- id: proton
+  name: Proton
+  offer: "$20"
+  offer_unit: "credit"
+  offer_long: "US$20 in Proton credit when you subscribe to a paid plan through my link. Proton gives me the same."
+  what: "Encrypted email, VPN and password manager, based in Switzerland."
+  why: "My domain email moved from AWS WorkMail to Proton Mail in 2026. I use Pass and VPN every day."
+  url: "https://pr.tn/ref/87GSYZM8"
+  featured: true

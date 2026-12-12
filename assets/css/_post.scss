@@ -96,52 +96,6 @@
   color: var(--text-light);
 }
 
-// Blog navigation (prev/next)
-.blog-navigation {
-  display: flex;
-  justify-content: space-between;
-  margin: var(--space-4) 0;
-  padding: var(--space-2) 0;
-  border-top: 1px solid var(--border);
-
-  a {
-    max-width: 45%;
-  }
-
-  .prev::before {
-    content: '\00AB ';
-  }
-
-  .next::after {
-    content: ' \00BB';
-  }
-}
-
-// Related posts
-.related {
-  margin: var(--space-3) 0;
-  padding-top: var(--space-2);
-  border-top: 1px solid var(--border);
-
-  .related-title {
-    margin-bottom: var(--space-1);
-    font-size: 1.8rem;
-  }
-
-  ul {
-    list-style: disc;
-    padding-left: var(--space-3);
-  }
-}
-
-.relatedPost {
-  margin-bottom: var(--space-1);
-
-  a {
-    color: var(--accent);
-  }
-}
-
 // Blog list (tags page, blog index)
 .list {
   .item {

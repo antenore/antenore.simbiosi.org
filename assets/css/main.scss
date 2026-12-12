@@ -8,6 +8,8 @@ layout: null
 @use 'nav' as *;
 @use 'components' as *;
 @use 'post' as *;
+@use 'post-end' as *;
+@use 'support' as *;
 @use 'home' as *;
 @use 'highlight' as *;
 @use 'utilities' as *;

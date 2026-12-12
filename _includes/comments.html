@@ -1,0 +1,57 @@
+{%- comment -%} Comment list + No-Comment form. Lives in the #comments panel of post-actions.html. {%- endcomment -%}
+{% if site.data.comments[page.slug] %}
+  {% assign all_comments = "" | split: "" %}
+  {% for comment_entry in site.data.comments[page.slug] %}
+    {% assign all_comments = all_comments | push: comment_entry[1] %}
+  {% endfor %}
+  {% assign sorted_comments = all_comments | sort: "date" %}
+  <ol class="comment-list">
+    {% for comment in sorted_comments %}
+    <li class="comment">
+      <p class="comment-meta"><strong>{{ comment.name | strip_html }}</strong> <time datetime="{{ comment.date | date: '%Y-%m-%d' }}">{{ comment.date | date: "%B %d, %Y" }}</time></p>
+      <div class="comment-body">{{ comment.message | strip_html | markdownify }}</div>
+    </li>
+    {% endfor %}
+  </ol>
+{% else %}
+  <p class="pa-panel-lede">No comments yet. Questions, corrections and "this also happened to me" are all welcome.</p>
+{% endif %}
+
+<form method="POST" action="{{ site.no_comment_url }}" id="comment-form" class="comment-form">
+  <h3 class="comment-form-title">Leave a comment</h3>
+  <p class="pa-panel-note"><a href="https://www.markdownguide.org/">Markdown</a> is allowed, HTML is not. Every comment is moderated by hand.</p>
+  <input name="options[redirect]" type="hidden" value="{{ site.no_comment_redirect }}?from={{ page.url | url_encode }}">
+  <input name="options[slug]" type="hidden" value="{{ page.slug }}">
+
+  <div style="display:none;" class="checkthis" aria-hidden="true">
+    <input name="website" type="text" autocomplete="off" tabindex="-1">
+  </div>
+
+  <noscript><p>Comments need JavaScript enabled in your browser.</p></noscript>
+
+  <div class="comment-grid">
+    <p>
+      <label for="cf-name" class="visually-hidden">Name</label>
+      <input id="cf-name" name="fields[name]" type="text" autocomplete="name" placeholder="Name" required aria-required="true">
+    </p>
+    <p>
+      <label for="cf-email" class="visually-hidden">Email (encrypted in your browser, never shown)</label>
+      <input id="cf-email" name="fields[email]" type="email" autocomplete="email" placeholder="Email (never shown)" required aria-required="true">
+    </p>
+  </div>
+  <p>
+    <label for="cf-message" class="visually-hidden">Message</label>
+    <textarea id="cf-message" rows="6" cols="80" name="fields[message]" placeholder="Message" required aria-required="true"></textarea>
+  </p>
+  <div class="comment-submit-row">
+    <div class="challenge">
+      <label for="math-answer" id="math-label">Anti-spam check</label>
+      <input type="text" inputmode="numeric" pattern="[0-9]*" id="math-answer" autocomplete="off" required aria-required="true">
+    </div>
+    <button type="submit" id="cf-submit" class="pa-cta" disabled data-goatcounter-click="comment-submit" data-goatcounter-title="Comment submitted">Post comment</button>
+  </div>
+  <p id="cf-status" role="alert"></p>
+</form>
+
+<script src="{{ site.baseurl }}/assets/js/email-encryption.js" defer></script>
+<script src="{{ site.baseurl }}/assets/js/comment-form.js" defer></script>

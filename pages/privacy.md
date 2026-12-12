@@ -34,6 +34,10 @@ We only collect the information you voluntarily provide in your comments. This m
 
 When comments are approved, email notifications are sent through Amazon Simple Email Service (SES). These emails only contain the information necessary to notify you about your comment being published.
 
+### Referral Links
+
+Some links, marked as referral links on the [support page](/support/) and under each post, carry a referral code. If you follow one, the provider (for example Proton) sees that you came from this Site and may credit me if you sign up. This Site does not receive any personal information about you from those providers. Their own privacy policies apply on their sites.
+
 ## Cookies
 
 This Site does not use tracking cookies. Our analytics (GoatCounter) does not set cookies. Your theme preference (light or dark) is stored locally in your browser and is never sent to us.

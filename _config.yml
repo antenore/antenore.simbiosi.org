@@ -181,6 +181,7 @@ geo_expertise:
   - "Linux system administration"
   - "Remote desktop protocols (RDP, VNC, SSH)"
 donation_url: "https://buymeacoffee.com/f5a3yeqpu"
+liberapay_url: "https://liberapay.com/antenore/donate"
 support_url: "/support/"
 
 exclude:

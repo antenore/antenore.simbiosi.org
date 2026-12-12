@@ -1,0 +1,43 @@
+{%- comment -%}
+  Compact support block: face + ask + paid options + free (referral) options.
+  Used under every post and on the app pages. Copy can be overridden per page
+  with donation_context_title / donation_context.
+{%- endcomment -%}
+{%- assign sb_author = site.authors[page.author] | default: site.authors.antenore -%}
+<aside class="support-block" aria-labelledby="support-block-title">
+  <img class="sb-face" src="{{ site.url }}/{{ sb_author.picture }}" alt="" width="72" height="72" loading="lazy">
+  <div class="sb-body">
+    <h2 id="support-block-title" class="sb-title">{{ page.donation_context_title | default: "Saved you an afternoon?" }}</h2>
+    <p class="sb-lede">{{ page.donation_context | default: "I write these up from real work, so you don't repeat my debugging. No ads, no paywall, no tracking cookies. Readers keep it that way." }}</p>
+
+    <div class="sb-actions">
+      {% if site.donation_url %}
+      <a class="sb-btn sb-btn-coffee" href="{{ site.donation_url }}" data-goatcounter-click="support-coffee" data-goatcounter-title="Coffee (post block)" target="_blank" rel="noopener">{% include icons/buymeacoffee.svg %}<span>Buy me a coffee</span></a>
+      {% endif %}
+      {% if site.liberapay_url %}
+      <a class="sb-btn sb-btn-ghost" href="{{ site.liberapay_url }}" data-goatcounter-click="support-liberapay" data-goatcounter-title="Liberapay (post block)" target="_blank" rel="noopener">{% include icons/liberapay.svg %}<span>Back me monthly</span></a>
+      {% endif %}
+    </div>
+
+    {% assign sb_deals = site.data.referrals | where: "featured", true %}
+    {% if sb_deals.size > 0 %}
+    <div class="sb-free">
+      <p class="sb-free-title">{% include icons/gift.svg %}<span>Or support me for free</span></p>
+      <ul class="sb-deals">
+        {% for r in sb_deals %}
+        <li>
+          <a class="deal" href="{{ r.url }}" target="_blank" rel="sponsored noopener" data-referral="{{ r.id }}" data-goatcounter-click="referral-{{ r.id }}" data-goatcounter-title="{{ r.name }} referral (post block)">
+            <span class="deal-offer"><span class="deal-amount">{{ r.offer }}</span>{% if r.offer_unit %}<span class="deal-unit">{{ r.offer_unit }}</span>{% endif %}</span>
+            <span class="deal-text"><strong>{{ r.name }}</strong> <span class="deal-what">{{ r.what }}</span></span>
+            <span class="deal-cta">Get it{% include icons/arrow-right.svg %}</span>
+          </a>
+        </li>
+        {% endfor %}
+      </ul>
+      <p class="sb-disclosure">Referral links: you get the bonus, I get a credit too. Only things I use myself.</p>
+    </div>
+    {% endif %}
+
+    <a class="sb-more" href="{{ site.url }}/support/" data-goatcounter-click="support-page-link" data-goatcounter-title="All the ways to support">All the ways to support{% include icons/arrow-right.svg %}</a>
+  </div>
+</aside>

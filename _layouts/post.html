@@ -18,6 +18,9 @@ layout: page
     {% endif %}
     {% endif %}
     {% if site.read-time %} - {% include read-time.html %}{% endif %}
+    {% if site.no_comment_url %}{% assign meta_comments = site.data.comments[page.slug] | size %}
+    - <a class="meta-comments" href="#comments">{% include icons/comment.svg %}{% if meta_comments > 0 %}{{ meta_comments }} comment{% if meta_comments != 1 %}s{% endif %}{% else %}Comment{% endif %}</a>
+    {% endif %}
 </span>
 
 {% if site.show-tags %}
@@ -36,155 +39,12 @@ layout: page
 {{ content }}
 </div>
 
-{% if site.post-advance-links contains page.category %}
-    <div class="blog-navigation">
-        {% if page.previous.hidden == false and page.previous.url %}
-            <a class="prev" href="{{ site.url }}{{ page.previous.url }}">&laquo; {{ page.previous.title }}</a>
-        {% else %}
-            <a class="prev"></a>
-        {% endif %}
-        {% if page.next.hidden == false and page.next.url %}
-            <a class="next" href="{{ site.url }}{{ page.next.url }}">{{ page.next.title }} &raquo;</a>
-        {% endif %}
-    </div>
-{% endif %}
+{% include post-actions.html %}
+
+{% include support-block.html %}
 
 {% if site.related %}
-    {% include related.html %}
+    {% include keep-reading.html %}
 {% endif %}
 
-{% if site.show-author %}
-    {% include author.html %}
-{% endif %}
-
-<!-- Add social sharing buttons for blog posts -->
-{% include social-share.html %}
-
-<!-- Add donation CTA -->
-{% include cta_donation.html %}
-
-<!-- Add email subscription form -->
-{% include subscribe.html %}
-
-{% if site.no_comment_url %}
-    <h2>Post comment</h2>
-    <form method="POST" action="{{ site.no_comment_url }}" id="comment-form">
-        <p><em><a href="https://www.markdownguide.org/">Markdown</a> is allowed, HTML is not. All comments are moderated.</em></p>
-        <input name="options[redirect]" type="hidden" value="{{ site.no_comment_redirect }}?from={{ page.url | url_encode }}">
-        <input name="options[slug]" type="hidden" value="{{ page.slug }}">
-
-        <div style="display:none;" class="checkthis" aria-hidden="true">
-            <input name="website" type="text" autocomplete="off" tabindex="-1">
-        </div>
-
-        <noscript><p>Comments need JavaScript enabled in your browser.</p></noscript>
-
-        <div class="challenge">
-            <label for="math-answer" id="math-label">Anti-spam check</label>
-            <input type="text" inputmode="numeric" pattern="[0-9]*" id="math-answer" autocomplete="off" required aria-required="true">
-        </div>
-
-        <p>
-            <label for="cf-name" class="visually-hidden">Name</label>
-            <input id="cf-name" name="fields[name]" type="text" autocomplete="name" placeholder="Name" required aria-required="true">
-        </p>
-        <p>
-            <label for="cf-email" class="visually-hidden">Email (encrypted in your browser, never shown)</label>
-            <input id="cf-email" name="fields[email]" type="email" autocomplete="email" placeholder="Email" required aria-required="true">
-        </p>
-        <p>
-            <label for="cf-message" class="visually-hidden">Message</label>
-            <textarea id="cf-message" rows="8" cols="80" name="fields[message]" placeholder="Message" required aria-required="true"></textarea>
-        </p>
-        <button type="submit" id="cf-submit" disabled>Post</button>
-        <p id="cf-status" role="alert"></p>
-    </form>
-
-    <!-- Provides window.NoCommentCrypto.encryptEmail() -->
-    <script src="{{ site.baseurl }}/assets/js/email-encryption.js" defer></script>
-
-    <!-- Single submit handler: honeypot, timing, math check, email encryption, submit -->
-    <script>
-    document.addEventListener('DOMContentLoaded', function() {
-        var form = document.getElementById('comment-form');
-        if (!form) return;
-
-        var status = document.getElementById('cf-status');
-        var mathInput = document.getElementById('math-answer');
-        var submitBtn = document.getElementById('cf-submit');
-        var num1 = Math.floor(Math.random() * 10) + 1;
-        var num2 = Math.floor(Math.random() * 10) + 1;
-        var expected = num1 + num2;
-        var t0 = Date.now();
-        var busy = false;
-
-        document.getElementById('math-label').textContent =
-            'Anti-spam check: what is ' + num1 + ' plus ' + num2 + '?';
-        submitBtn.disabled = false;
-
-        function say(msg) { status.textContent = msg; }
-
-        form.addEventListener('submit', async function(e) {
-            e.preventDefault();
-            if (busy) return;
-            say('');
-            mathInput.removeAttribute('aria-invalid');
-
-            /* 1. honeypot: bots only, fail silently */
-            var honeypot = form.querySelector('input[name="website"]');
-            if (honeypot && honeypot.value) return;
-
-            /* 2. timing */
-            if (Date.now() - t0 < 3000) {
-                say('Please wait a few seconds and press Post again.');
-                return;
-            }
-
-            /* 3. math */
-            if (parseInt(mathInput.value, 10) !== expected || !/^\s*\d+\s*$/.test(mathInput.value)) {
-                mathInput.setAttribute('aria-invalid', 'true');
-                say('That answer is not right. Please solve the anti-spam question and try again.');
-                mathInput.focus();
-                return;
-            }
-
-            /* 4. encrypt the email; never send it in plaintext */
-            var emailField = form.querySelector('input[name="fields[email]"]');
-            busy = true;
-            submitBtn.disabled = true;
-            try {
-                if (!window.NoCommentCrypto) throw new Error('encryption script not loaded');
-                emailField.value = await window.NoCommentCrypto.encryptEmail(emailField.value);
-            } catch (err) {
-                console.error('Email encryption failed:', err);
-                say('Sorry, your email could not be encrypted, so the comment was not sent. Please reload the page and try again.');
-                busy = false;
-                submitBtn.disabled = false;
-                return;
-            }
-
-            /* 5. submit (programmatic submit does not fire this handler again) */
-            form.submit();
-        });
-    });
-    </script>
-{% endif %}
-
-{% if site.data.comments[page.slug] %}
-  <h2>Comments</h2>
-  <div>
-    {% assign all_comments = "" | split: "" %}
-    {% for comment_entry in site.data.comments[page.slug] %}
-      {% assign all_comments = all_comments | push: comment_entry[1] %}
-    {% endfor %}
-    {% assign sorted_comments = all_comments | sort: "date" %}
-    {% for comment in sorted_comments %}
-      <div>
-        {{comment.date | date: "%Y-%m-%d"}} {{comment.name | strip_html}}
-        <br />
-        {{comment.message | strip_html | markdownify }}
-      </div>
-      <hr>
-    {% endfor %}
-  </div>
-{% endif %}
+<script src="{{ site.baseurl }}/assets/js/post-actions.js" defer></script>

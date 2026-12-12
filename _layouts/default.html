@@ -17,6 +17,7 @@ layout: compress
 
     <!-- Prevent theme flickering by setting theme immediately -->
     <script>
+        document.documentElement.classList.add('js');
         (function() {
             try {
                 var savedTheme = localStorage.getItem('theme');

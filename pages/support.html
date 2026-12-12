@@ -1,53 +1,80 @@
 ---
 title: Support My Work
+description: "Ways to support Antenore Gatta's technical writing: referral discounts that cost you nothing, a coffee, or monthly support on Liberapay."
 layout: page
 permalink: /support/
 ---
+{%- assign sp_posts = site.posts | where_exp: "p", "p.hidden != true" -%}
 
-<h2>Support My Work</h2>
+<div class="support-page">
 
-<p>If you find my content, open-source contributions, or technical guides helpful, consider supporting my work. Your support helps me dedicate more time to creating quality content and contributing to open-source projects.</p>
+<header class="sp-hero">
+  <h1 class="sp-title">Keep the fixes coming</h1>
+  <p class="sp-lede">{{ sp_posts.size }} posts so far, each one written after solving the problem at work: AWS governance, FinOps, FreeBSD, tooling. Free to read, no ads, no paywall. If one of them saved you an afternoon, here is how to give a bit back.</p>
+</header>
 
-<h3>Ways to Support</h3>
+{% if site.data.referrals.size > 0 %}
+<section class="sp-section" aria-labelledby="sp-free">
+  <h2 id="sp-free" class="sp-h2">{% include icons/gift.svg %}Support me for free</h2>
+  <p class="sp-intro">Sign up through my link for something you were going to pay for anyway. You get a bonus, I get a credit. Only products I use myself.</p>
+  <ul class="sp-deals">
+    {% for r in site.data.referrals %}
+    <li class="sp-deal">
+      <a class="deal deal-large" href="{{ r.url }}" target="_blank" rel="sponsored noopener" data-referral="{{ r.id }}" data-goatcounter-click="referral-{{ r.id }}-page" data-goatcounter-title="{{ r.name }} referral (support page)">
+        <span class="deal-offer"><span class="deal-amount">{{ r.offer }}</span>{% if r.offer_unit %}<span class="deal-unit">{{ r.offer_unit }}</span>{% endif %}</span>
+        <span class="deal-text">
+          <strong class="deal-name">{{ r.name }}</strong>
+          <span class="deal-what">{{ r.what }}</span>
+          <span class="deal-long">{{ r.offer_long }}</span>
+        </span>
+        <span class="deal-cta">Claim it{% include icons/arrow-right.svg %}</span>
+      </a>
+      {% if r.why %}<p class="sp-why">{{ r.why }}</p>{% endif %}
+    </li>
+    {% endfor %}
+  </ul>
+  <p class="sp-note">These are referral links: if you sign up, I receive a credit from the provider. Your price is never higher than without the link.</p>
+</section>
+{% endif %}
 
-<div class="support-options">
-    <div class="support-option">
-        <h3>Buy Me a Coffee</h3>
-        <p>One-time support through Buy Me a Coffee platform.</p>
-        <a href="https://buymeacoffee.com/f5a3yeqpu" class="support-button coffee-button" target="_blank" rel="noopener">Buy Me a Coffee</a>
+<section class="sp-section" aria-labelledby="sp-chip">
+  <h2 id="sp-chip" class="sp-h2">Chip in</h2>
+  <div class="sp-ways">
+    {% if site.donation_url %}
+    <div class="sp-way">
+      <h3 class="sp-h3">Once</h3>
+      <p>A one-time thank-you for the post that got you unstuck.</p>
+      <a class="sb-btn sb-btn-coffee" href="{{ site.donation_url }}" data-goatcounter-click="support-coffee-page" data-goatcounter-title="Coffee (support page)" target="_blank" rel="noopener">{% include icons/buymeacoffee.svg %}<span>Buy me a coffee</span></a>
     </div>
-    
-    <div class="support-option">
-        <h3>Liberapay</h3>
-        <p>Recurring donations through Liberapay.</p>
-        <div class="liberapay-button">
-            <script src="https://liberapay.com/antenore/widgets/button.js"></script>
-            <noscript><a href="https://liberapay.com/antenore/donate"><img alt="Donate using Liberapay" src="https://liberapay.com/assets/widgets/donate.svg"></a></noscript>
-        </div>
+    {% endif %}
+    {% if site.liberapay_url %}
+    <div class="sp-way">
+      <h3 class="sp-h3">Every month</h3>
+      <p>Recurring support through Liberapay, a non-profit platform. You choose the amount and can stop any time.</p>
+      <a class="sb-btn sb-btn-ghost" href="{{ site.liberapay_url }}" data-goatcounter-click="support-liberapay-page" data-goatcounter-title="Liberapay (support page)" target="_blank" rel="noopener">{% include icons/liberapay.svg %}<span>Back me monthly</span></a>
     </div>
-    
-    <div class="support-option">
-        <h3>Try Codeium</h3>
-        <p>Use my referral link to try Codeium, an AI coding assistant I use and recommend.</p>
-        <a href="https://codeium.com/refer?referral_code=47cd741214" class="support-button codeium-button" target="_blank" rel="noopener">Try Codeium</a>
-    </div>
-</div>
+    {% endif %}
+  </div>
+</section>
 
-<div class="support-message">
-    <h3>Other Ways to Support</h3>
-    <p>Star or contribute to my <a href="https://github.com/antenore">GitHub</a> or <a href="https://gitlab.com/antenore">GitLab</a> projects</p>
-    <p>Share my blog posts with others who might find them helpful</p>
-    <p>Provide feedback or suggest topics for future posts</p>
+<section class="sp-section" aria-labelledby="sp-zero">
+  <h2 id="sp-zero" class="sp-h2">No money involved</h2>
+  <ul class="sp-list">
+    <li><strong>Share a post</strong> where your colleagues hang out: a team chat, Hacker News, Reddit, LinkedIn.</li>
+    <li><strong>Leave a comment</strong> with your own fix or a correction. Every post has a comment box right under it.</li>
+    <li><strong>Subscribe</strong> to new posts by email or <a href="{{ site.url }}/feed.xml">RSS</a>.</li>
+    <li><strong>Star or fork</strong> my projects on <a href="https://github.com/{{ site.github }}">GitHub</a> and <a href="https://gitlab.com/{{ site.gitlab }}">GitLab</a>.</li>
+  </ul>
+</section>
 
-    <h3 style="margin-top: 2rem;">Organizations I Support</h3>
-    <p style="margin-bottom: 1rem;">I'm proud to support the FreeBSD Foundation and their work on open-source operating systems.</p>
-    <div style="text-align: center;">
-        <a href="https://freebsdfoundation.org/donate" target="_blank" rel="noopener" aria-label="FreeBSD Foundation Donor">
-            <img src="https://freebsdfoundation.org/wp-content/uploads/2015/12/proud_donor.gif"
-                 alt="Proud FreeBSD Foundation Donor"
-                 title="FreeBSD Foundation Donor"
-                 loading="lazy"
-                 style="max-width: 200px; height: auto;">
-        </a>
-    </div>
+<section class="sp-section sp-giveback" aria-labelledby="sp-back">
+  <a class="sp-badge" href="https://freebsdfoundation.org/donate" target="_blank" rel="noopener">
+    <img src="https://freebsdfoundation.org/wp-content/uploads/2015/12/proud_donor.gif" alt="Proud FreeBSD Foundation donor" width="120" loading="lazy">
+  </a>
+  <div>
+    <h2 id="sp-back" class="sp-h2">I give back too</h2>
+    <p>I donate to the FreeBSD Foundation, which pays for work on FreeBSD, an operating system I write about. Open source runs on people deciding to chip in.</p>
+  </div>
+</section>
+
 </div>
