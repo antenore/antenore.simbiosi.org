@@ -7,8 +7,8 @@ title: Home
     <section class="home-intro">
         <h2>Latest Posts</h2>
         <div class="posts-grid">
-            {% assign posts = site.posts | where_exp: "post", "post.hidden != true" | limit: 3 %}
-            {% for post in posts %}
+            {% assign posts = site.posts | where_exp: "post", "post.hidden != true" %}
+            {% for post in posts limit: 4 %}
             <article class="post-card">
                 <div class="post-content">
                     <h3 class="post-title"><a href="{{ site.url }}{{ post.url }}">{{ post.title }}</a></h3>

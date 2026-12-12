@@ -17,19 +17,20 @@
 // Skip to content
 .skip-to-content {
   position: absolute;
-  top: -40px;
+  top: 0;
   left: 0;
+  transform: translateY(-110%);
   background: var(--background);
   color: var(--primary);
   border: 2px solid var(--accent);
   padding: var(--space-1) var(--space-2);
   z-index: 100;
-  transition: top 0.2s ease;
+  transition: transform 0.2s ease;
   font-weight: bold;
   text-decoration: underline;
 
   &:focus {
-    top: 0;
+    transform: translateY(0);
   }
 }
 
