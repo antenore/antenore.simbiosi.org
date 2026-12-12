@@ -1,47 +1,46 @@
 {%- comment -%}
-  Related posts (shared tags, max 4) and previous/next, in one compact block.
+  Keep reading: 4 posts. First the ones sharing the most tags with this post
+  (ties: newest first), then the newest posts to fill the list.
+  Previous/next live in the action bar (post-actions.html), not here.
 {%- endcomment -%}
-{%- assign kr_skip_prev = "" -%}{%- assign kr_skip_next = "" -%}
-{%- if site.post-advance-links contains page.category -%}
-  {%- if page.previous -%}{%- assign kr_skip_prev = page.previous.url -%}{%- endif -%}
-  {%- if page.next -%}{%- assign kr_skip_next = page.next.url -%}{%- endif -%}
-{%- endif -%}
-{%- assign kr_related = "" | split: "" -%}
+{%- assign kr_scored = "" | split: "" -%}
 {%- for post in site.posts -%}
-  {%- if kr_related.size >= 4 -%}{%- break -%}{%- endif -%}
   {%- if post.url == page.url or post.hidden == true -%}{%- continue -%}{%- endif -%}
-  {%- if post.url == kr_skip_prev or post.url == kr_skip_next -%}{%- continue -%}{%- endif -%}
+  {%- assign kr_n = 0 -%}
   {%- for tag in post.tags -%}
-    {%- if page.tags contains tag -%}
-      {%- assign kr_related = kr_related | push: post -%}
-      {%- break -%}
-    {%- endif -%}
+    {%- if page.tags contains tag -%}{%- assign kr_n = kr_n | plus: 1 -%}{%- endif -%}
   {%- endfor -%}
+  {%- if kr_n > 0 -%}
+    {%- capture kr_key -%}{{ 100 | minus: kr_n }}-{{ forloop.index0 | plus: 10000 }}{%- endcapture -%}
+    {%- assign kr_scored = kr_scored | push: kr_key -%}
+  {%- endif -%}
 {%- endfor -%}
-{%- assign kr_adjacent = false -%}
-{%- if site.post-advance-links contains page.category -%}
-  {%- if page.previous and page.previous.hidden != true -%}{%- assign kr_adjacent = true -%}{%- endif -%}
-  {%- if page.next and page.next.hidden != true -%}{%- assign kr_adjacent = true -%}{%- endif -%}
-{%- endif -%}
-{% if kr_related.size > 0 or kr_adjacent %}
+{%- assign kr_scored = kr_scored | sort -%}
+
+{%- assign kr_posts = "" | split: "" -%}
+{%- assign kr_seen = "|" -%}
+{%- for key in kr_scored limit: 4 -%}
+  {%- assign kr_i = key | split: "-" | last | minus: 10000 -%}
+  {%- assign kr_post = site.posts[kr_i] -%}
+  {%- assign kr_posts = kr_posts | push: kr_post -%}
+  {%- assign kr_seen = kr_seen | append: kr_post.url | append: "|" -%}
+{%- endfor -%}
+
+{%- for post in site.posts -%}
+  {%- if kr_posts.size >= 4 -%}{%- break -%}{%- endif -%}
+  {%- if post.url == page.url or post.hidden == true -%}{%- continue -%}{%- endif -%}
+  {%- capture kr_token -%}|{{ post.url }}|{%- endcapture -%}
+  {%- if kr_seen contains kr_token -%}{%- continue -%}{%- endif -%}
+  {%- assign kr_posts = kr_posts | push: post -%}
+{%- endfor -%}
+
+{% if kr_posts.size > 0 %}
 <nav class="keep-reading" aria-labelledby="keep-reading-title">
   <h2 id="keep-reading-title" class="kr-title">Keep reading</h2>
-  {% if kr_related.size > 0 %}
   <ul class="kr-list">
-    {% for post in kr_related %}
-    <li><a href="{{ site.url }}{{ post.url }}"><span class="kr-post">{{ post.title }}</span><time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: "%b %Y" }}</time></a></li>
+    {% for post in kr_posts %}
+    <li><a href="{{ site.url }}{{ post.url }}" data-goatcounter-click="keep-reading" data-goatcounter-title="Keep reading: {{ post.title | escape }}"><span class="kr-post">{{ post.title }}</span><time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: "%b %Y" }}</time></a></li>
     {% endfor %}
   </ul>
-  {% endif %}
-  {% if kr_adjacent %}
-  <div class="kr-adjacent">
-    {% if page.previous and page.previous.hidden != true %}
-    <a class="kr-prev" href="{{ site.url }}{{ page.previous.url }}" rel="prev"><span class="kr-dir">{% include icons/arrow-left.svg %}Older</span><span class="kr-post">{{ page.previous.title }}</span></a>
-    {% endif %}
-    {% if page.next and page.next.hidden != true %}
-    <a class="kr-next" href="{{ site.url }}{{ page.next.url }}" rel="next"><span class="kr-dir">Newer{% include icons/arrow-right.svg %}</span><span class="kr-post">{{ page.next.title }}</span></a>
-    {% endif %}
-  </div>
-  {% endif %}
 </nav>
 {% endif %}

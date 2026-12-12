@@ -51,7 +51,7 @@ $ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   align-items: center;
   gap: 0.7rem;
   min-height: 44px;
-  padding: 0 1.2rem;
+  padding: 0 1rem;
   border: 0;
   border-radius: 999px;
   background: transparent;
@@ -76,8 +76,12 @@ $ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   }
 }
 
-.content .pa-next {
+.pa-nav {
+  display: flex;
   margin-left: auto;
+}
+
+.content .pa-nav-btn {
   color: var(--accent);
 }
 
@@ -104,7 +108,7 @@ $ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 .content .pa-icon {
   display: inline-grid;
   place-items: center;
-  width: 40px;
+  width: 36px;
   height: 44px;
   border-radius: 8px;
   color: var(--text-light);
@@ -158,12 +162,14 @@ $ease-out: cubic-bezier(0.22, 1, 0.36, 1);
     padding: 0 0.7rem;
   }
 
-  .content .pa-next span {
+  .pa-word,
+  .pa-nav-label {
     position: absolute;
     width: 1px;
     height: 1px;
     overflow: hidden;
     clip: rect(0 0 0 0);
+    white-space: nowrap;
   }
 }
 
@@ -693,65 +699,6 @@ $ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 .kr-post {
   font-weight: var(--font-weight-bold);
   line-height: 1.35;
-}
-
-.kr-adjacent {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: var(--space-4);
-  margin-top: var(--space-1);
-
-  a {
-    display: flex;
-    flex-direction: column;
-    gap: 0.3rem;
-    padding: 1.1rem 0;
-    color: var(--text-main);
-    text-decoration: none;
-
-    &:hover .kr-post,
-    &:focus-visible .kr-post {
-      color: var(--accent);
-      text-decoration: underline;
-    }
-  }
-
-  .kr-next {
-    grid-column: 2;
-    align-items: flex-end;
-    text-align: right;
-  }
-}
-
-.content .kr-adjacent a {
-  color: var(--text-main);
-  text-decoration: none;
-}
-
-.kr-dir {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  font-size: 1.3rem;
-  color: var(--text-light);
-
-  .icon {
-    width: 1.4rem;
-    height: 1.4rem;
-  }
-}
-
-@media (max-width: 600px) {
-  .kr-adjacent {
-    grid-template-columns: 1fr;
-    gap: 0;
-
-    .kr-next {
-      grid-column: 1;
-      align-items: flex-start;
-      text-align: left;
-    }
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {

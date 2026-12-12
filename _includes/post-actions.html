@@ -22,7 +22,7 @@
     {% if site.no_comment_url %}
     <button type="button" class="pa-btn" data-panel="comments" aria-controls="comments" aria-expanded="false" data-goatcounter-click="open-comments" data-goatcounter-title="Open comments">
       {% include icons/comment.svg %}
-      <span>{% if comment_count > 0 %}{{ comment_count }} comment{% if comment_count != 1 %}s{% endif %}{% else %}Comment{% endif %}</span>
+      <span>{% if comment_count > 0 %}{{ comment_count }}<span class="pa-word"> comment{% if comment_count != 1 %}s{% endif %}</span>{% else %}<span class="pa-word">Comment</span>{% endif %}</span>
     </button>
     {% endif %}
 
@@ -39,15 +39,14 @@
     </button>
 
     {% if site.post-advance-links contains page.category %}
-      {% if page.next and page.next.hidden != true %}
-      <a class="pa-btn pa-next" href="{{ site.url }}{{ page.next.url }}" rel="next" title="{{ page.next.title | escape }}" data-goatcounter-click="nav-next" data-goatcounter-title="Next post (bar)">
-        <span>Next post</span>{% include icons/arrow-right.svg %}
-      </a>
-      {% elsif page.previous and page.previous.hidden != true %}
-      <a class="pa-btn pa-next" href="{{ site.url }}{{ page.previous.url }}" rel="prev" title="{{ page.previous.title | escape }}" data-goatcounter-click="nav-prev" data-goatcounter-title="Previous post (bar)">
-        {% include icons/arrow-left.svg %}<span>Previous post</span>
-      </a>
+    <span class="pa-nav">
+      {% if page.previous and page.previous.hidden != true %}
+      <a class="pa-btn pa-nav-btn" href="{{ site.url }}{{ page.previous.url }}" rel="prev" title="Previous: {{ page.previous.title | escape }}" aria-label="Previous post: {{ page.previous.title | escape }}" data-goatcounter-click="nav-prev" data-goatcounter-title="Previous post (bar)">{% include icons/arrow-left.svg %}<span class="pa-nav-label">Previous</span></a>
       {% endif %}
+      {% if page.next and page.next.hidden != true %}
+      <a class="pa-btn pa-nav-btn" href="{{ site.url }}{{ page.next.url }}" rel="next" title="Next: {{ page.next.title | escape }}" aria-label="Next post: {{ page.next.title | escape }}" data-goatcounter-click="nav-next" data-goatcounter-title="Next post (bar)"><span class="pa-nav-label">Next</span>{% include icons/arrow-right.svg %}</a>
+      {% endif %}
+    </span>
     {% endif %}
   </div>
 
