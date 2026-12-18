@@ -5,6 +5,8 @@ import crypto from 'crypto';
 // Configuration constants from environment variables
 const ADMIN_EMAIL = process.env.ADMIN_EMAIL || "noreply@simbiosi.org";
 const SENDER_EMAIL = process.env.SENDER_EMAIL || ADMIN_EMAIL;
+// SES region holding the verified simbiosi.org identity (moved from us-east-1 on 2026-12-18)
+const SES_REGION = process.env.SES_REGION || 'eu-central-1';
 
 /**
  * Lambda handler function for GitLab comment webhook
@@ -304,7 +306,7 @@ async function decryptEmail(encryptedEmail) {
 async function sendNotificationEmail(email, name, message) {
   try {
     console.log(`Sending notification email to: ${email}`);
-    const sesClient = new SESClient({ region: 'us-east-1' });
+    const sesClient = new SESClient({ region: SES_REGION });
     
     // Customize your email content - in first person, signed by Antenore
     const subject = "Your comment has been approved and merged";
@@ -355,7 +357,7 @@ async function sendNotificationEmail(email, name, message) {
 async function sendAdminNotification(subject, message) {
   try {
     console.log(`Sending admin notification: ${subject}`);
-    const sesClient = new SESClient({ region: 'us-east-1' });
+    const sesClient = new SESClient({ region: SES_REGION });
     
     const bodyText = `
     Admin Notification: ${subject}
